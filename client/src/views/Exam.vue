@@ -41,7 +41,7 @@
 				</div>
 				<div v-else class="row">
 					<button class="ghost previous" type="button" :disabled="current === 0" @click="current -= 1">{{ t('exam.previous') }}</button>
-					<button class="ghost forward" type="button" :disabled="current === questionIds.length - 1" @click="current += 1">{{ t('exam.next') }}</button>
+					<button class="ghost forward" type="button" @click="forward">{{ t('exam.next') }}</button>
 					<button class="primary submit" type="button" :disabled="submitting" @click="ask">{{ t('exam.submit') }}</button>
 				</div>
 				<p class="mono muted progress">{{ t('exam.progress', {n: current + 1, total: questionIds.length}) }}</p>
@@ -182,6 +182,17 @@
 
 	function choose(index: number): void {
 		if (question.value) chosen.value = new Map(chosen.value).set(question.value.id, index);
+	}
+
+	/** On to the next question; from the last one to the first still open question, or to the hand-in once nothing is open. */
+	function forward(): void {
+		if (current.value < questionIds.value.length - 1) {
+			current.value += 1;
+			return;
+		}
+		const open = questionIds.value.findIndex((id, index) => index !== current.value && !chosen.value.has(id));
+		if (open >= 0) current.value = open;
+		else confirming.value = true;
 	}
 
 	function ask(): void {

@@ -19,16 +19,13 @@
 				<section class="counts">
 					<div class="stats">
 						<div class="stat">
-							<span class="muted">{{ t('home.mastered') }}</span
-							><strong class="mastered">{{ summary.mastered }}</strong>
+							<span class="muted">{{ t('home.mastered') }}</span><strong class="mastered">{{ summary.mastered }}</strong>
 						</div>
 						<div class="stat">
-							<span class="muted">{{ t('home.inProgress') }}</span
-							><strong class="in-progress">{{ summary.inProgress }}</strong>
+							<span class="muted">{{ t('home.inProgress') }}</span><strong class="in-progress">{{ summary.inProgress }}</strong>
 						</div>
 						<div class="stat">
-							<span class="muted">{{ t('home.unseen') }}</span
-							><strong class="unseen">{{ summary.unseen }}</strong>
+							<span class="muted">{{ t('home.unseen') }}</span><strong class="unseen">{{ summary.unseen }}</strong>
 						</div>
 					</div>
 					<p class="muted hint">{{ t('home.masteredHint') }}</p>
@@ -41,12 +38,10 @@
 					<h2>{{ t('home.accuracy') }}</h2>
 					<div class="stats">
 						<div class="stat">
-							<span class="muted">{{ t('home.overall') }}</span
-							><strong class="overall">{{ percent(rates.overall.rate) }}</strong>
+							<span class="muted">{{ t('home.overall') }}</span><strong class="overall">{{ percent(rates.overall.rate) }}</strong>
 						</div>
 						<div class="stat">
-							<span class="muted">{{ t('home.lastWeek') }}</span
-							><strong class="last-week">{{ percent(rates.lastWeek.rate) }}</strong>
+							<span class="muted">{{ t('home.lastWeek') }}</span><strong class="last-week">{{ percent(rates.lastWeek.rate) }}</strong>
 						</div>
 					</div>
 				</section>

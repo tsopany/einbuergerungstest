@@ -153,11 +153,30 @@ describe('Exam', () => {
 		expect(wrapper.find('.progress').text()).toBe('Frage 2 von 3');
 		expect(wrapper.findAll('.number')[1].classes()).toContain('current');
 		await wrapper.findAll('.number')[2].trigger('click');
-		expect(wrapper.find('.forward').attributes('disabled')).toBeDefined();
-		await wrapper.find('.previous').trigger('click');
+		expect(wrapper.find('.forward').attributes('disabled')).toBeUndefined();
+		await wrapper.find('.forward').trigger('click');
 		expect(wrapper.find('.progress').text()).toBe('Frage 2 von 3');
 		await wrapper.findAll('.number')[0].trigger('click');
 		expect(options()[1].classes()).toContain('selected');
+	});
+
+	it('keeps Antwort abgeben working on the last question: to an open question, or to the hand-in when none is open', async () => {
+		const {wrapper} = await running();
+		await wrapper.findAll('.number')[2].trigger('click');
+		await wrapper.find('.forward').trigger('click');
+		expect(wrapper.find('.progress').text()).toBe('Frage 1 von 3');
+		await wrapper.findAll('.option')[0].trigger('click');
+		await wrapper.findAll('.number')[1].trigger('click');
+		await loadImages(wrapper);
+		await wrapper.findAll('.option')[0].trigger('click');
+		await wrapper.findAll('.number')[2].trigger('click');
+		await wrapper.find('.forward').trigger('click');
+		expect(wrapper.find('.confirm').text()).toContain('Es sind noch 1 Fragen offen');
+		await wrapper.find('.confirm-no').trigger('click');
+		await loadImages(wrapper);
+		await wrapper.findAll('.option')[0].trigger('click');
+		await wrapper.find('.forward').trigger('click');
+		expect(wrapper.find('.confirm').text()).toContain('Alle Fragen sind beantwortet');
 	});
 
 	it('shows pictures as options and a single picture above the text, with its credit', async () => {

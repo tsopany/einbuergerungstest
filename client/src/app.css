@@ -71,12 +71,20 @@ a:focus-visible {
 .ghost:hover {
 	border-color: var(--fg);
 }
+.ghost:disabled,
+.primary:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+.ghost:disabled:hover {
+	border-color: var(--line);
+}
 .primary {
 	border-color: var(--fg);
 	background: var(--fg);
 	color: var(--bg);
 }
-.primary:hover {
+.primary:hover:not(:disabled) {
 	opacity: 0.85;
 }
 .link {
