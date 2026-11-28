@@ -73,6 +73,12 @@ describe("exam routes", () => {
 		expect((await app.inject({ url: "/api/exams", headers: bearer(app, otherId) })).json()).toEqual([]);
 	});
 
+	it("takes a finishedAt and refuses one that is not a whole number", async () => {
+		const id = await start();
+		expect((await finish(id, { ...submission(33), finishedAt: 1.5 })).statusCode).toBe(400);
+		expect((await finish(id, { ...submission(33), finishedAt: Date.now() })).statusCode).toBe(200);
+	});
+
 	it.each([
 		["a bad exam id", "abc", submission(33)],
 		["an exam id of zero", "0", submission(33)],

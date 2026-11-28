@@ -20,7 +20,6 @@ export const QUESTION_IDS: readonly string[] = [
 	...Array.from({ length: STATE_COUNT }, (_, index) => `NW-${index + 1}`),
 ];
 
-/** Catalogue order: general questions by number, then the state questions. */
 export const compareIds = (a: string, b: string): number => {
 	const left = idNumber(a);
 	const right = idNumber(b);

@@ -15,7 +15,6 @@ const notFound = (): never => {
 };
 const newSeed = (): number => Math.floor(random() * 2 ** 31);
 
-// Lives only in this tab: a reload starts over, nothing is sent anywhere.
 let answers: Stored[] = [];
 let exams: Finished[] = [];
 const started = new Map<number, number>();
@@ -51,7 +50,6 @@ function finish(id: number, body: Body): {score: number; passed: boolean; wrong:
 	return {...result, wrong: result.wrong.map((questionId) => ({questionId, correctIndex: questionById.get(questionId)!.correct}))};
 }
 
-/** The api answered from memory, so the app can be tried without a server or a database. */
 export async function demoApi<T>(path: string, {method = 'GET', body}: {method?: string; body?: unknown}): Promise<T> {
 	const given = body as Body;
 	const route = `${method} ${path.replace(/\/\d+(\/|$)/, '/:id$1')}`;

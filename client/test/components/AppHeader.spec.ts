@@ -4,6 +4,7 @@ import {createMemoryHistory, createRouter} from 'vue-router';
 
 import AppHeader from '@/components/AppHeader.vue';
 import i18n from '@/lib/i18n';
+import {online} from '@/lib/online';
 import {theme} from '@/lib/theme';
 import {useAuthStore} from '@/stores/auth';
 
@@ -18,6 +19,18 @@ function mountHeader() {
 }
 
 describe('AppHeader', () => {
+	afterEach(() => {
+		online.value = true;
+	});
+
+	it('shows an offline badge only while the device is offline', async () => {
+		const {wrapper} = mountHeader();
+		expect(wrapper.find('.offline').exists()).toBe(false);
+		online.value = false;
+		await wrapper.vm.$nextTick();
+		expect(wrapper.find('.offline').text()).toBe('Offline');
+	});
+
 	it('offers sign-in to a visitor', () => {
 		const {wrapper} = mountHeader();
 		expect(wrapper.find('.signin').exists()).toBe(true);

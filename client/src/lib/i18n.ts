@@ -1,7 +1,7 @@
 import {createI18n} from 'vue-i18n';
 
 const de = {
-	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert'},
+	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
 	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
 	loading: 'Lädt …',
 	retry: 'Erneut versuchen',
@@ -48,6 +48,7 @@ const de = {
 		intro: 'Die Prüfung hat 33 Fragen und dauert 60 Minuten. Du brauchst mindestens 17 richtige Antworten. Während der Prüfung siehst du kein Ergebnis, du kannst aber vor und zurück gehen und Antworten ändern. Mit „Gesamte Prüfung abgeben“ beendest du die ganze Prüfung.',
 		start: 'Prüfung starten',
 		startFailed: 'Die Prüfung konnte nicht gestartet werden.',
+		onlineOnly: 'Prüfung nur online',
 		progress: 'Frage {n} von {total}',
 		previous: 'Zurück',
 		next: 'Antwort abgeben',
@@ -85,7 +86,8 @@ const de = {
 		deleteWarning: 'Dein Konto und alle gespeicherten Daten werden gelöscht. Das lässt sich nicht rückgängig machen.',
 		deleteConfirm: 'Ja, Konto löschen',
 		cancel: 'Abbrechen',
-		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.'
+		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.',
+		onlineOnly: 'Nur online möglich'
 	},
 	login: {
 		title: 'Anmelden',
@@ -93,7 +95,8 @@ const de = {
 		google: 'Mit Google anmelden',
 		agree: 'Mit der Anmeldung stimmst du der {privacy} zu.',
 		failed: 'Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.',
-		unverifiedEmail: 'Dein Google-Konto hat keine bestätigte E-Mail-Adresse.'
+		unverifiedEmail: 'Dein Google-Konto hat keine bestätigte E-Mail-Adresse.',
+		onlineOnly: 'Anmelden geht nur online.'
 	},
 	errors: {},
 	legal: {

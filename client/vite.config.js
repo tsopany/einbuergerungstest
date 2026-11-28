@@ -6,6 +6,8 @@ import {execSync} from 'node:child_process';
 import {defineConfig} from 'vite';
 import vue from '@vitejs/plugin-vue';
 
+import {precachePlugin} from './precache.ts';
+
 import pkg from './package.json' with {type: 'json'};
 
 const {version} = pkg;
@@ -47,7 +49,7 @@ export default defineConfig({
 		}
 	},
 	server: {watch: {ignored: ['**/coverage/**']}},
-	plugins: [vue(), versionJsonPlugin()],
+	plugins: [vue(), versionJsonPlugin(), precachePlugin(buildCommit)],
 	resolve: {
 		alias: [
 			{find: '@', replacement: path.resolve(import.meta.dirname, 'src')},

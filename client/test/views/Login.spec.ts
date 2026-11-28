@@ -35,6 +35,21 @@ describe('Login', () => {
 		expect(replace).not.toHaveBeenCalled();
 	});
 
+	it('sends a remembered sign-out before it goes to Google, and stays put when it cannot', async () => {
+		const assign = vi.fn();
+		vi.stubGlobal('location', {assign});
+		const {wrapper} = await mountAt('/p/login', false);
+		const auth = useAuthStore();
+		const settle = vi.spyOn(auth, 'settleLogout').mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+		await wrapper.find('.google').trigger('click');
+		expect(assign).not.toHaveBeenCalled();
+		expect(wrapper.find('.err').text()).toBe('Anmelden geht nur online.');
+		await wrapper.find('.google').trigger('click');
+		expect(settle).toHaveBeenCalledTimes(2);
+		expect(assign).toHaveBeenCalledWith('http://localhost:8115/api/auth/google');
+		vi.unstubAllGlobals();
+	});
+
 	it('moves a signed-in user on to where they were going', async () => {
 		const {replace} = await mountAt('/p/login?next=/p/legal', true);
 		expect(replace).toHaveBeenCalledWith('/p/legal');

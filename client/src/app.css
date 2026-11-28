@@ -340,3 +340,11 @@ a:focus-visible {
 	border-color: var(--err);
 	color: var(--err);
 }
+
+.update {
+	position: fixed;
+	bottom: 1rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+}

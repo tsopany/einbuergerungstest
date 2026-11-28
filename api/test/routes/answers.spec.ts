@@ -46,6 +46,19 @@ describe("answer routes", () => {
 		]);
 	});
 
+	it("takes a clientId and answeredAt and answers a retry with the stored result", async () => {
+		const clientId = "22222222-2222-4222-8222-222222222222";
+		const answeredAt = Date.now() - 3600_000;
+		const key = questionById.get("5")!.correct;
+		const payload = { questionId: "5", chosen: key, source: "practice", clientId, answeredAt };
+		expect((await post(payload)).json()).toEqual({ correct: true, correctIndex: key });
+		expect((await post(payload)).json()).toEqual({ correct: true, correctIndex: key });
+		const list = (await app.inject({ url: "/api/answers", headers: bearer(app, userId) })).json();
+		expect(list.filter((answer: { questionId: string }) => answer.questionId === "5")).toMatchObject([
+			{ answeredAt },
+		]);
+	});
+
 	it("keeps answers of different users apart", async () => {
 		await post({ questionId: "2", chosen: 0, source: "practice" }, otherId);
 		const mine = (await app.inject({ url: "/api/answers", headers: bearer(app, userId) })).json();
@@ -62,6 +75,8 @@ describe("answer routes", () => {
 		["a fractional choice", { questionId: "1", chosen: 1.5, source: "practice" }],
 		["the exam source, which only exams may write", { questionId: "1", chosen: 0, source: "exam" }],
 		["a missing source", { questionId: "1", chosen: 0 }],
+		["a clientId that is not a uuid", { questionId: "1", chosen: 0, source: "practice", clientId: "x" }],
+		["a fractional time", { questionId: "1", chosen: 0, source: "practice", answeredAt: 1.5 }],
 		["no body", undefined],
 	])("rejects %s", async (_name, payload) => {
 		const res = await post(payload);

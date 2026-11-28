@@ -10,6 +10,7 @@ const params = z.object({ id: z.coerce.number().int().positive() });
 const submission = z.object({
 	questionIds: z.array(questionId).max(33),
 	answers: z.array(z.object({ questionId, chosen: z.number().int().min(0).max(3) })).max(33),
+	finishedAt: z.number().int().optional(),
 });
 
 export default async function examRoutes(app: FastifyInstance) {

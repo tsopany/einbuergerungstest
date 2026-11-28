@@ -22,7 +22,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 | Login | Google OAuth started at the api, **open to any Google account**, no allowlist |
 | Storage | Progress in **Postgres**, per user. Questions are static JSON in `shared/` (not in the DB) |
 | Pings / notifications | **None.** She opens the app herself |
-| Offline | Not supported |
+| Offline | After one online visit the app and practice work offline; answers queue on the device and are sent when the network is back (`.development/01-offline.md`) |
 | Selection logic | Two phases: coverage first, then weighting (see §3). Pure functions in `shared/` |
 | Mock exam | **Included** (33 questions, 60 min, pass ≥ 17) |
 | Environments | **Prod only**, no stage. Push to `main` deploys. Infisical env `prd` (+ `dev` locally) |
@@ -187,7 +187,8 @@ CREATE TABLE answers (
   correct       BOOLEAN NOT NULL,              -- computed by the api from shared/questions.json
   answered_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   source        TEXT    NOT NULL,              -- 'practice' | 'weak' | 'exam'
-  exam_id       BIGINT  REFERENCES exams(id)
+  exam_id       BIGINT  REFERENCES exams(id),
+  client_id     UUID                           -- set by the client for answers given offline; unique per user
 );
 CREATE INDEX idx_answers_user_q ON answers(user_id, question_id, answered_at);
 
@@ -325,6 +326,6 @@ Store only what is needed: Google subject id, email, her answers. Legal page sta
 - [ ] Nightly backup lands on the Storage Box and one restore has been verified
 
 ## 11. Out of scope
-Push/notification pings, offline use, native apps, accounts other than Google, other Bundesländer,
+Push/notification pings, native apps, accounts other than Google, other Bundesländer,
 translations in the app, a stage environment, and the old 2018 project
 (`Dropbox/.../nodejs/einbuergerungstest`, scraped from a third-party site, pre-2025 texts; don't reuse).

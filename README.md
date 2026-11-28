@@ -11,3 +11,7 @@ pnpm -C api serve      # http://localhost:8115/api/health
 pnpm -C client serve   # http://localhost:3051 (runs Vite through `infisical run`, needs `infisical login`)
 pnpm check             # format, lint, typecheck, build, test for shared, api and client
 ```
+
+## Offline
+
+After one online visit, a production build (`client/public/sw.js`, written with the precache list by `client/precache.ts`) opens and practises with no network. The last signed-in user, progress and a queue of unsent answers are kept in localStorage (`offline:<userId>`, `outbox:<userId>`). The queue is sent in order when the device is back online, each answer once (`client_id`), with its original time. An exam can be finished offline but only started online. Resetting progress and deleting the account need the network.

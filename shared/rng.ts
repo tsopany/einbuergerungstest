@@ -1,6 +1,5 @@
 export type Rng = () => number;
 
-/** Small seeded generator (mulberry32): the same seed gives the same sequence. */
 export function mulberry32(seed: number): Rng {
 	let state = seed >>> 0;
 	return () => {

@@ -45,4 +45,51 @@ describe("answers service", () => {
 		expect(list[0].answeredAt).toBeTypeOf("number");
 		expect(await listAnswers(getEm(), "00000000-0000-0000-0000-000000000000")).toEqual([]);
 	});
+
+	it("stores a repeated clientId once and returns the first result again", async () => {
+		const clientId = "11111111-1111-4111-8111-111111111111";
+		const key = questionById.get("3")!.correct;
+		const first = await recordAnswer(getEm(), userId, {
+			questionId: "3",
+			chosen: key,
+			source: "practice",
+			clientId,
+		});
+		const again = await recordAnswer(getEm(), userId, {
+			questionId: "3",
+			chosen: key,
+			source: "practice",
+			clientId,
+		});
+		expect(again).toEqual(first);
+		const stored = (await listAnswers(getEm(), userId)).filter((answer) => answer.questionId === "3");
+		expect(stored).toHaveLength(1);
+		const mine = await recordAnswer(getEm(), otherId, {
+			questionId: "3",
+			chosen: key,
+			source: "practice",
+			clientId,
+		});
+		expect(mine.correct).toBe(true);
+	});
+
+	it("keeps the client's time only inside the last 30 days up to a minute ahead", async () => {
+		const now = new Date("2026-06-01T12:00:00Z");
+		const day = 24 * 60 * 60 * 1000;
+		const times = [
+			[now.getTime() - 2 * day, now.getTime() - 2 * day],
+			[now.getTime() - 31 * day, now.getTime()],
+			[now.getTime() + 30_000, now.getTime() + 30_000],
+			[now.getTime() + 61_000, now.getTime()],
+		];
+		for (const [given] of times)
+			await recordAnswer(
+				getEm(),
+				otherId,
+				{ questionId: "4", chosen: 0, source: "practice", answeredAt: given },
+				now,
+			);
+		const stored = (await listAnswers(getEm(), otherId)).filter((answer) => answer.questionId === "4");
+		expect(stored.map((answer) => answer.answeredAt)).toEqual(times.map(([, kept]) => kept).sort((a, b) => a - b));
+	});
 });

@@ -45,5 +45,4 @@ function signInOnce(em: EntityManager, profile: Profile): Promise<Users> {
 
 export const findUser = (em: EntityManager, id: string) => em.findOne(Users, { id }, { refresh: true });
 
-/** Removes the user; identities, refresh tokens, answers, exams and meta go with it. */
 export const deleteUser = (em: EntityManager, id: string) => em.nativeDelete(Users, { id });

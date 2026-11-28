@@ -120,6 +120,61 @@ describe("exams service", () => {
 		).resolves.toMatchObject({ score: 33 });
 	});
 
+	it("takes a finish time from the client inside the limit and rejects one after it", async () => {
+		const { Exams } = await import("@/db/entities");
+		const queued = await startExam(getEm(), userId);
+		const [row] = await getEm().find(Exams, { id: queued.id });
+		const started = row.started_at.getTime();
+		const limit = 60 * MINUTE + GRACE_MS;
+		const now = new Date(started + 5 * limit);
+		await expect(
+			finishExam(getEm(), userId, queued.id, { ...submission(33), finishedAt: started + limit + 1 }, now),
+		).rejects.toMatchObject({ code: "exam_expired" });
+		await finishExam(getEm(), userId, queued.id, { ...submission(33), finishedAt: started + 10 * MINUTE }, now);
+		const [done] = await getEm().find(Exams, { id: queued.id }, { refresh: true });
+		expect(done.finished_at!.getTime()).toBe(started + 10 * MINUTE);
+		const answered = (await listAnswers(getEm(), userId)).filter((answer) => answer.examId === queued.id);
+		expect(answered.every((answer) => answer.answeredAt === started + 10 * MINUTE)).toBe(true);
+	});
+
+	it("refuses a finish that arrives more than 30 days after the start, whatever time it claims", async () => {
+		const { Exams } = await import("@/db/entities");
+		const old = await startExam(getEm(), userId);
+		const [row] = await getEm().find(Exams, { id: old.id });
+		const started = row.started_at.getTime();
+		await expect(
+			finishExam(
+				getEm(),
+				userId,
+				old.id,
+				{ ...submission(33), finishedAt: started },
+				new Date(started + 31 * 24 * 60 * MINUTE),
+			),
+		).rejects.toMatchObject({ code: "exam_expired" });
+	});
+
+	it("ignores a finish time in the future or before the start", async () => {
+		const { Exams } = await import("@/db/entities");
+		const early = await startExam(getEm(), userId);
+		const [row] = await getEm().find(Exams, { id: early.id });
+		const started = row.started_at.getTime();
+		await finishExam(
+			getEm(),
+			userId,
+			early.id,
+			{ ...submission(33), finishedAt: started - 1000 },
+			new Date(started + MINUTE),
+		);
+		const [done] = await getEm().find(Exams, { id: early.id }, { refresh: true });
+		expect(done.finished_at!.getTime()).toBe(started);
+		const future = await startExam(getEm(), userId);
+		const [futureRow] = await getEm().find(Exams, { id: future.id });
+		const at = new Date(futureRow.started_at.getTime() + MINUTE);
+		await finishExam(getEm(), userId, future.id, { ...submission(33), finishedAt: at.getTime() + 99_000 }, at);
+		const [other] = await getEm().find(Exams, { id: future.id }, { refresh: true });
+		expect(other.finished_at!.getTime()).toBe(at.getTime());
+	});
+
 	it.each([
 		["too few questions", { questionIds: EXAM_IDS.slice(1), answers: [] }],
 		["a repeated question", { questionIds: [...EXAM_IDS.slice(0, 32), "1"], answers: [] }],

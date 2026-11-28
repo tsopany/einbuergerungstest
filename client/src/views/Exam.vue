@@ -10,7 +10,7 @@
 				<p class="intro">{{ t('exam.intro') }}</p>
 				<p v-if="error" class="err" role="alert">{{ error }}</p>
 				<div class="row">
-					<button class="primary start" type="button" @click="start">{{ t('exam.start') }}</button>
+					<button class="primary start" type="button" :disabled="!online" @click="start">{{ online ? t('exam.start') : t('exam.onlineOnly') }}</button>
 					<router-link class="ghost overview" to="/">{{ t('exam.overview') }}</router-link>
 				</div>
 			</template>
@@ -89,6 +89,7 @@
 	import {ApiError} from '@/lib/api';
 	import {clearRun, loadRun, saveRun} from '@/lib/examRun';
 	import {useImagesReady} from '@/lib/imagesReady';
+	import {online} from '@/lib/online';
 	import {optionOrder} from '@/lib/order';
 	import {imageUrl, isPictureOptions, questionById} from '@/lib/questions';
 	import {useAuthStore} from '@/stores/auth';
@@ -111,6 +112,7 @@
 	const error = ref('');
 	const result = ref<ExamResult | null>(null);
 	let deadline = 0;
+	let serverStart: number | undefined;
 	let ticker: ReturnType<typeof setInterval> | undefined;
 
 	const orders = ref(new Map<string, number[]>());
@@ -126,6 +128,11 @@
 		return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
 	});
 
+	function finishTime(): number {
+		const begun = deadline - EXAM.minutes * 60_000;
+		return (serverStart ?? begun) + (Math.min(Date.now(), deadline) - begun);
+	}
+
 	function stopTicker(): void {
 		clearInterval(ticker);
 		ticker = undefined;
@@ -138,7 +145,15 @@
 
 	function persist(): void {
 		if (phase.value !== 'running') return;
-		saveRun(owner(), {examId: examId.value, questionIds: questionIds.value, chosen: [...chosen.value], orders: [...orders.value], current: current.value, deadline});
+		saveRun(owner(), {
+			examId: examId.value,
+			questionIds: questionIds.value,
+			chosen: [...chosen.value],
+			orders: [...orders.value],
+			current: current.value,
+			deadline,
+			startedAt: serverStart
+		});
 	}
 
 	async function start(): Promise<void> {
@@ -146,6 +161,7 @@
 		try {
 			const started = await progress.startExam();
 			examId.value = started.id;
+			serverStart = started.startedAt;
 			questionIds.value = started.questionIds;
 			orders.value = new Map(started.questionIds.map((id) => [id, optionOrder(questionById.get(id)!)]));
 		} catch {
@@ -175,6 +191,7 @@
 		questionIds.value = run.questionIds;
 		current.value = run.current;
 		deadline = run.deadline;
+		serverStart = run.startedAt;
 		phase.value = 'running';
 		ticker = setInterval(tick, 1000);
 		tick();
@@ -184,7 +201,6 @@
 		if (question.value) chosen.value = new Map(chosen.value).set(question.value.id, index);
 	}
 
-	/** On to the next question; from the last one to the first still open question, or to the hand-in once nothing is open. */
 	function forward(): void {
 		if (current.value < questionIds.value.length - 1) {
 			current.value += 1;
@@ -205,7 +221,7 @@
 		confirming.value = false;
 		error.value = '';
 		try {
-			result.value = await progress.finishExam(examId.value, questionIds.value, chosen.value);
+			result.value = await progress.finishExam(examId.value, questionIds.value, chosen.value, finishTime());
 			timedOut.value = auto;
 			stopTicker();
 			clearRun(owner());

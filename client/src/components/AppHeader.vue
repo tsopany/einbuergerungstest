@@ -3,6 +3,7 @@
 		<div class="who-bar">
 			<router-link class="brand mono" to="/">{{ t('app.name') }}</router-link>
 			<span v-if="demo" class="who mono">{{ t('app.demo') }}</span>
+			<span v-if="!online" class="who offline mono">{{ t('app.offline') }}</span>
 			<span v-if="auth.user" class="who mono">{{ auth.user.name || auth.user.email }}</span>
 		</div>
 		<nav class="mono" :aria-label="t('nav.label')">
@@ -30,6 +31,7 @@
 	import {useRouter} from 'vue-router';
 
 	import {isDemo} from '@/lib/demo';
+	import {online} from '@/lib/online';
 	import {theme, toggleTheme} from '@/lib/theme';
 	import {useAuthStore} from '@/stores/auth';
 

@@ -1,6 +1,5 @@
 import {questionById} from '@/lib/questions';
 
-/** An exam in progress, kept in the browser so a refresh or a closed tab continues where it was; the clock keeps running meanwhile. */
 export type Run = {
 	examId: number;
 	questionIds: string[];
@@ -8,6 +7,7 @@ export type Run = {
 	orders: [string, number[]][];
 	current: number;
 	deadline: number;
+	startedAt?: number;
 };
 
 const keyOf = (user: string): string => `exam-run:${user}`;
@@ -16,7 +16,7 @@ export function saveRun(user: string, run: Run): void {
 	try {
 		localStorage.setItem(keyOf(user), JSON.stringify(run));
 	} catch {
-		// storage blocked: the exam still works, it just cannot survive a refresh
+		return;
 	}
 }
 
@@ -24,7 +24,7 @@ export function clearRun(user: string): void {
 	try {
 		localStorage.removeItem(keyOf(user));
 	} catch {
-		// nothing stored, nothing to clear
+		return;
 	}
 }
 
@@ -33,6 +33,7 @@ const hasShape = (run: Run | null): run is Run =>
 	Number.isInteger(run.examId) &&
 	Number.isInteger(run.current) &&
 	typeof run.deadline === 'number' &&
+	(run.startedAt === undefined || typeof run.startedAt === 'number') &&
 	Array.isArray(run.chosen) &&
 	Array.isArray(run.orders) &&
 	Array.isArray(run.questionIds);

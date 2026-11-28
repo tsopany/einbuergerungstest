@@ -11,8 +11,11 @@
 				<span>{{ t('settings.shuffle') }}</span>
 				<span class="muted">{{ t('settings.shuffleHint') }}</span>
 			</label>
+			<p v-if="!online" class="muted offline-note">{{ t('settings.onlineOnly') }}</p>
 			<section v-for="action in actions" :key="action.name" class="action" :class="action.name">
-				<button v-if="asking !== action.name" class="ghost danger ask" type="button" @click="ask(action.name)">{{ t(`settings.${action.name}`) }}</button>
+				<button v-if="asking !== action.name" class="ghost danger ask" type="button" :disabled="!online" @click="ask(action.name)">
+					{{ t(`settings.${action.name}`) }}
+				</button>
 				<div v-else class="confirm" role="alertdialog">
 					<span>{{ t(`settings.${action.name}Warning`) }}</span>
 					<div class="row">
@@ -31,6 +34,7 @@
 	import {useRouter} from 'vue-router';
 
 	import AppHeader from '@/components/AppHeader.vue';
+	import {online} from '@/lib/online';
 	import {setShuffleAnswers, shuffleAnswers} from '@/lib/order';
 	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';

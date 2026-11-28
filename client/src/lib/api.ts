@@ -14,6 +14,8 @@ export class ApiError extends Error {
 	}
 }
 
+export const unreachable = (error: unknown): boolean => !(error instanceof ApiError) || error.status >= 500 || error.status === 408 || error.status === 429;
+
 export const apiUrl = (path: string): string => `${API_BASE_URL()}${path}`;
 
 type Options = {method?: string; body?: unknown; token?: string | null};

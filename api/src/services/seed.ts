@@ -5,7 +5,6 @@ import { UserMeta } from "@/db/entities";
 
 const KEY = "seed";
 
-/** The number that fixes a user's deck order; made once, on first use, and kept until the progress is reset. */
 export async function seedFor(em: EntityManager, userId: string): Promise<number> {
 	const existing = await em.findOne(UserMeta, { user_id: userId, key: KEY });
 	if (existing) return existing.value as number;

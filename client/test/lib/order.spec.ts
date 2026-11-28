@@ -37,7 +37,7 @@ describe('order', () => {
 	});
 
 	it('still switches when storage is blocked', () => {
-		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+		vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
 			throw new Error('blocked');
 		});
 		setShuffleAnswers(true);

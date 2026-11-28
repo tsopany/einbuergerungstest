@@ -5,13 +5,11 @@ export type QuestionState = {
 	correctCount: number;
 	lastAnsweredAt: number;
 	lastResult: boolean;
-	/** Leitner box 0-4: a wrong answer drops to 0, a right one moves up one box. */
 	box: number;
 };
 
 export const MAX_BOX = 4;
 
-/** Everything the trainer knows about a question, rebuilt from the answers alone (oldest first, ties keep their order). */
 export function deriveStates(answers: readonly Answer[]): Map<string, QuestionState> {
 	const states = new Map<string, QuestionState>();
 	const ordered = answers

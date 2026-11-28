@@ -3,6 +3,7 @@ import {createMemoryHistory, createRouter} from 'vue-router';
 
 import {fail, signedIn, stubApi} from '../_helpers/api';
 import i18n from '@/lib/i18n';
+import {online} from '@/lib/online';
 import {shuffleAnswers} from '@/lib/order';
 import {useAuthStore} from '@/stores/auth';
 import Settings from '@/views/Settings.vue';
@@ -79,5 +80,17 @@ describe('Settings', () => {
 		expect(wrapper.find('.err').exists()).toBe(true);
 		expect(auth.user).not.toBeNull();
 		expect(router.currentRoute.value.fullPath).toBe('/p/einstellungen');
+	});
+
+	it('disables resetting and deleting while offline and says why', async () => {
+		online.value = false;
+		const {wrapper} = await mountSettings({});
+		expect(wrapper.find('.offline-note').exists()).toBe(true);
+		expect(wrapper.find('.reset .ask').attributes('disabled')).toBeDefined();
+		expect(wrapper.find('.delete .ask').attributes('disabled')).toBeDefined();
+		online.value = true;
+		await flushPromises();
+		expect(wrapper.find('.offline-note').exists()).toBe(false);
+		expect(wrapper.find('.reset .ask').attributes('disabled')).toBeUndefined();
 	});
 });
