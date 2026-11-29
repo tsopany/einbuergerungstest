@@ -8,7 +8,7 @@ import {questionById} from '@/lib/questions';
 import {random} from '@/lib/random';
 import {useAuthStore} from '@/stores/auth';
 import {buildExam, scoreExam} from '#shared/exam';
-import {QUESTION_IDS} from '#shared/ids';
+import {questionIds} from '#shared/ids';
 import {pickNext, type Mode} from '#shared/picker';
 import {mulberry32} from '#shared/rng';
 import {deriveStates, type Answer} from '#shared/state';
@@ -54,6 +54,7 @@ export const useProgressStore = defineStore('progress', () => {
 	const seed = ref(0);
 	const exams = ref<ExamRow[]>([]);
 	const loaded = ref(false);
+	const ids = computed(() => questionIds(auth.user?.state ?? 'NW'));
 	let loading: Promise<void> | null = null;
 	let flushing: Promise<void> | null = null;
 
@@ -134,12 +135,12 @@ export const useProgressStore = defineStore('progress', () => {
 	}
 
 	const states = computed(() => deriveStates(answers.value));
-	const summary = computed(() => summarize(QUESTION_IDS, states.value));
-	const weakestIds = computed(() => weakest(QUESTION_IDS, states.value));
+	const summary = computed(() => summarize(ids.value, states.value));
+	const weakestIds = computed(() => weakest(ids.value, states.value));
 	const rates = () => accuracy(answers.value, Date.now());
-	const readinessNow = () => readiness(QUESTION_IDS, answers.value, mulberry32(Math.floor(random() * 2 ** 32)));
+	const readinessNow = () => readiness(ids.value, answers.value, mulberry32(Math.floor(random() * 2 ** 32)));
 
-	const next = (mode: Mode): string => pickNext({ids: QUESTION_IDS, answers: answers.value, seed: seed.value, now: Date.now(), rng: random, mode});
+	const next = (mode: Mode): string => pickNext({ids: ids.value, answers: answers.value, seed: seed.value, now: Date.now(), rng: random, mode});
 
 	async function record(questionId: string, chosen: number, mode: Mode) {
 		const correctIndex = questionById.get(questionId)!.correct;
@@ -156,7 +157,7 @@ export const useProgressStore = defineStore('progress', () => {
 
 	async function startExam() {
 		const {id, startedAt} = await auth.request<{id: number; startedAt: number}>('/api/exams', {method: 'POST'});
-		return {id, startedAt, questionIds: buildExam(QUESTION_IDS, random)};
+		return {id, startedAt, questionIds: buildExam(ids.value, random)};
 	}
 
 	async function finishExam(id: number, questionIds: string[], chosen: ReadonlyMap<string, number>, finishedAt = Date.now()): Promise<ExamResult> {
@@ -197,9 +198,16 @@ export const useProgressStore = defineStore('progress', () => {
 		persist();
 	}
 
+	watch(
+		() => auth.user?.state,
+		() => {
+			if (loaded.value) persist();
+		}
+	);
+
 	watch(online, (now) => {
 		if (now && loaded.value) void flush();
 	});
 
-	return {answers, seed, exams, loaded, load, states, summary, weakestIds, rates, readinessNow, next, record, startExam, finishExam, reset, flush};
+	return {answers, seed, exams, loaded, ids, load, states, summary, weakestIds, rates, readinessNow, next, record, startExam, finishExam, reset, flush};
 });

@@ -3,7 +3,8 @@ import { UniqueConstraintViolationException } from "@mikro-orm/core";
 import type { EntityManager } from "@mikro-orm/postgresql";
 import { UserMeta } from "@/db/entities";
 
-const KEY = "seed";
+export const SEED_KEY = "seed";
+const KEY = SEED_KEY;
 
 export async function seedFor(em: EntityManager, userId: string): Promise<number> {
 	const existing = await em.findOne(UserMeta, { user_id: userId, key: KEY });

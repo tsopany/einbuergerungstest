@@ -13,6 +13,7 @@ describe('router', () => {
 		['/p/pruefung', 'exam'],
 		['/p/pruefung/7', 'exam-report'],
 		['/p/einstellungen', 'settings'],
+		['/p/bundesland', 'state'],
 		['/p/legal', 'legal'],
 		['/anything/else', 'not-found']
 	])('resolves %s to %s', (path, name) => {
@@ -21,7 +22,7 @@ describe('router', () => {
 
 	it('keeps the catch-all last and the trainer pages protected', () => {
 		expect(routes.at(-1)?.name).toBe('not-found');
-		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['home', 'question', 'exam', 'exam-report', 'settings']);
+		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['home', 'question', 'exam', 'exam-report', 'settings', 'state']);
 		expect(router.resolve('/p/frage/NW-3').params).toEqual({id: 'NW-3'});
 	});
 
@@ -47,6 +48,15 @@ describe('router', () => {
 			const signIn = vi.spyOn(auth, 'signIn');
 			expect(await requireAuth(protectedRoute)).toBe(true);
 			expect(signIn).not.toHaveBeenCalled();
+		});
+
+		it('sends a user without a state to choose one first, and lets the picker itself through', async () => {
+			const auth = useAuthStore();
+			auth.user = {id: 'u1', email: 'me@example.com', state: null};
+			expect(await requireAuth(protectedRoute)).toEqual({path: '/p/bundesland', query: {next: '/'}});
+			expect(await requireAuth({meta: {auth: true, picker: true}, fullPath: '/p/bundesland'} as unknown as RouteLocationNormalized)).toBe(true);
+			auth.user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+			expect(await requireAuth(protectedRoute)).toBe(true);
 		});
 
 		it('restores a session before deciding', async () => {

@@ -95,6 +95,18 @@ describe('auth store', () => {
 		expect(loadSnapshot('u1')).toBeNull();
 	});
 
+	it('saves the state and keeps it on the user', async () => {
+		const fetchMock = vi.fn().mockResolvedValue(ok({state: 'BY'}));
+		vi.stubGlobal('fetch', fetchMock);
+		const auth = useAuthStore();
+		auth.token = 'tok';
+		auth.user = stored.me;
+		await auth.setState('BY');
+		expect(fetchMock.mock.calls[0][0]).toBe('http://localhost:8115/api/me/state');
+		expect(fetchMock.mock.calls[0][1]).toMatchObject({method: 'PUT', body: JSON.stringify({state: 'BY'})});
+		expect(auth.user).toEqual({...stored.me, state: 'BY'});
+	});
+
 	it('refreshes the token and loads the profile on sign-in', async () => {
 		const fetchMock = vi
 			.fn()

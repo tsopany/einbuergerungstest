@@ -13,9 +13,11 @@ import {
 	reviewPile,
 	weightOf,
 } from "../picker";
-import { QUESTION_IDS } from "../question";
+import { questionIds } from "../question";
 import { mulberry32 } from "../rng";
 import { deriveStates, type Answer } from "../state";
+
+const QUESTION_IDS = questionIds("NW");
 
 const HOUR = 60 * 60 * 1000;
 const NOW = 1_000 * HOUR;

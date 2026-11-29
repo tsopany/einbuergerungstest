@@ -1,7 +1,9 @@
-import { QUESTION_IDS } from "../question";
+import { questionIds } from "../question";
 import { mulberry32 } from "../rng";
 import { deriveStates, type Answer } from "../state";
 import { accuracy, chanceOf, GUESS_CHANCE, readiness, summarize, weakest } from "../stats";
+
+const QUESTION_IDS = questionIds("NW");
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 100 * DAY;

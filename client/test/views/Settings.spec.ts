@@ -30,6 +30,24 @@ describe('Settings', () => {
 		expect(calls).toEqual([]);
 	});
 
+	it('changes the state and says so when that fails, putting the old one back', async () => {
+		const {wrapper, calls, auth} = await mountSettings({'PUT /api/me/state': (body: {state: string}) => (body.state === 'HH' ? fail(500) : {state: body.state})});
+		auth.user = {id: 'u1', email: 'me@example.com', state: 'NW'};
+		await flushPromises();
+		const select = wrapper.find('.state-select select');
+		expect((select.element as HTMLSelectElement).value).toBe('NW');
+		await select.setValue('BY');
+		await flushPromises();
+		expect(calls[0]).toMatchObject({method: 'PUT', path: '/api/me/state', body: {state: 'BY'}});
+		expect(auth.user?.state).toBe('BY');
+		expect(wrapper.find('.err').exists()).toBe(false);
+		await select.setValue('HH');
+		await flushPromises();
+		expect(wrapper.find('.err').exists()).toBe(true);
+		expect(auth.user?.state).toBe('BY');
+		expect((select.element as HTMLSelectElement).value).toBe('BY');
+	});
+
 	it('switches answer shuffling on and off', async () => {
 		const {wrapper} = await mountSettings({});
 		const box = wrapper.find('.shuffle input');

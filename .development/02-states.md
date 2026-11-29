@@ -38,7 +38,7 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
 
 ## Steps
 
-### 2.1 Dataset: 460 questions
+### 2.1 Dataset: 460 questions (done)
 
 - `scrape-bamf.mjs`: take the state as an argument. For each of the 15 other states, select it on the start page and save Aufgabe 301–310 to `bamf_raw/<CODE>/301.html…310.html`. That is 150 page loads, with polite delays as before. The general pages 1–300 don't depend on the state and are not scraped again.
 - `build.mjs`:
@@ -50,7 +50,7 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
 - `client/public/images/` gains the state pictures; coats of arms are common.
 - **Tests:** `shared/test/questions.spec.ts` covers 460 questions, 10 per state, one key each, and every image file present.
 
-### 2.2 `shared/`: state-aware ids
+### 2.2 `shared/`: state-aware ids (done)
 
 - `ids.ts`:
   - `STATES = [{code: "BW", name: "Baden-Württemberg"}, …]` (16, in alphabetical order of the German names);
@@ -67,7 +67,7 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
   - `questionIds("BY")` has 310 ids, none from NW;
   - `buildExam(questionIds("HH"))` gives 3 state questions, all `HH-*`.
 
-### 2.3 api
+### 2.3 api (done)
 
 - **Migration `007_state.sql`:**
 
@@ -85,7 +85,7 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
   - an exam with `NW-1, BY-2, BY-3` gives `invalid_exam`;
   - the migration gives NW to an existing user and leaves a later `PUT` alone.
 
-### 2.4 Client: picking and changing the state
+### 2.4 Client: picking and changing the state (done)
 
 - `auth.user.state` comes from `/api/me`. Add `setState(code)` to the auth store (PUT, then update `user`). `demo.ts` answers the same two routes in memory.
 - **New view `client/src/views/State.vue` at `/p/bundesland`:**
@@ -106,7 +106,7 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
   - **progress:** with state BY, `next()` never returns an `NW-*` id and `startExam()` gives 3 `BY-*` ids;
   - **Home:** the counts follow the state.
 
-### 2.5 Docs
+### 2.5 Docs (done)
 
 - `PLAN.md` §0: "Question set" becomes 300 + 10 of the chosen state; remove "other Bundesländer" from §9.
 - Legal page: if it lists the stored data, add the Bundesland.
@@ -116,3 +116,11 @@ Building blocks already there: `user_meta (user_id, key, value jsonb)` holds per
 - **BAMF site:** the state is chosen through an APEX page submit. If the session doesn't keep it, scrape each state in its own browser context. The raw pages are stored, so this happens once.
 - **Image names:** the extractor may name state pictures differently (for example by catalogue number instead of `<CODE>-n`). Rename them in `build.mjs` to the `<CODE>-<n>-<k>.png` scheme before the schema check.
 - **Exam in progress while the state changes:** the stored run in `examRun.ts` keeps its own `questionIds`, and `checkShape` accepts any single state. Test it once by hand.
+
+## Built, and what is left
+
+- `007_state.sql`, `GET /api/me` with `state`, `PUT /api/me/state`, the one-state exam check, `resetProgress` keeping the state (it used to delete all of `user_meta`).
+- `shared/ids.ts` (`STATES`, `questionIds(state)`, `QUESTION_IDS` gone), the picker view `/p/bundesland`, the select in Einstellungen, state name and count on Home, the demo.
+- `scrape-bamf.mjs` stores Aufgabe 301–310 of every state in `bamf_raw/<CODE>/` (NW moved there too); `build.mjs` maps them and no longer hard-codes the picture questions.
+- **Dataset (done):** the BAMF pages of all 16 states are stored; `build.mjs` ran on a clone of leben-in-deutschland-app (same PDF sha256) and wrote `shared/questions.json` with 460 questions, every key verified against BAMF (460/460, per-state table in `data/verification.md`). `pnpm check` (api 175, client 310) and `pnpm real` (181) are green.
+- **Open:** the manual ship-when script (new account → picker, NW → BY → NW keeps the history, a running exam while the state changes).

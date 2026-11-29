@@ -124,6 +124,22 @@ a:focus-visible {
 .shuffle .muted {
 	grid-column: 2;
 }
+.state-select {
+	display: grid;
+	gap: 4px;
+	margin: 16px 0;
+}
+.states {
+	display: grid;
+	gap: 8px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+.states .choice {
+	width: 100%;
+	text-align: left;
+}
 .who-bar {
 	display: flex;
 	flex-wrap: wrap;

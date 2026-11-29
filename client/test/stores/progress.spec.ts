@@ -5,8 +5,11 @@ import {down, fail, serverAnswer, signedIn, stubApi} from '../_helpers/api';
 import {enqueue, loadSnapshot, readOutbox, saveSnapshot} from '@/lib/offline';
 import {online} from '@/lib/online';
 import {questionById} from '@/lib/questions';
+import {useAuthStore} from '@/stores/auth';
 import {useProgressStore} from '@/stores/progress';
-import {EXAM, idNumber, QUESTION_IDS} from '#shared/ids';
+import {EXAM, idNumber, questionIds} from '#shared/ids';
+
+const NW_IDS = questionIds('NW');
 
 const routes = () => ({
 	'GET /api/answers': [serverAnswer('1', true), serverAnswer('2', false)],
@@ -73,9 +76,9 @@ describe('progress store', () => {
 		const progress = store();
 		await progress.load();
 		const picked = progress.next('practice');
-		expect(QUESTION_IDS).toContain(picked);
+		expect(NW_IDS).toContain(picked);
 		expect(['1', '2']).not.toContain(picked);
-		expect(QUESTION_IDS).toContain(progress.next('weak'));
+		expect(NW_IDS).toContain(progress.next('weak'));
 	});
 });
 
@@ -226,13 +229,13 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'POST /api/exams/9/finish': fail(502)});
 		const progress = store();
 		await progress.load();
-		await progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map(), 123);
+		await progress.finishExam(9, NW_IDS.slice(0, 33), new Map(), 123);
 		expect(readOutbox('u1')[0].body).toMatchObject({finishedAt: 123});
 		stubApi({...routes(), 'POST /api/exams/8/finish': down});
 		const blocked = vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
 			throw new Error('full');
 		});
-		await expect(progress.finishExam(8, QUESTION_IDS.slice(0, 33), new Map())).rejects.toBeInstanceOf(TypeError);
+		await expect(progress.finishExam(8, NW_IDS.slice(0, 33), new Map())).rejects.toBeInstanceOf(TypeError);
 		blocked.mockRestore();
 	});
 
@@ -280,7 +283,7 @@ describe('progress store offline', () => {
 		const calls = stubApi({...routes(), 'POST /api/exams/9/finish': result});
 		const progress = store();
 		await progress.load();
-		const ids = QUESTION_IDS.slice(0, 33);
+		const ids = NW_IDS.slice(0, 33);
 		const outcome = await progress.finishExam(9, ids, new Map([['1', 3]]));
 		expect(outcome).toEqual(result);
 		const post = calls.find((call) => call.method === 'POST')!;
@@ -294,7 +297,7 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'POST /api/exams/9/finish': {score: 0, passed: false, wrong: []}});
 		const progress = store();
 		await progress.load();
-		await progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map([['1', 0]]));
+		await progress.finishExam(9, NW_IDS.slice(0, 33), new Map([['1', 0]]));
 		expect(progress.answers.at(-1)).toMatchObject({questionId: '1', correct: false});
 	});
 
@@ -303,7 +306,7 @@ describe('progress store offline', () => {
 		const calls = stubApi({...routes(), 'POST /api/exams/9/finish': () => (offline ? down() : {score: 1, passed: false, wrong: []})});
 		const progress = store();
 		await progress.load();
-		const ids = QUESTION_IDS.slice(0, 33);
+		const ids = NW_IDS.slice(0, 33);
 		const outcome = await progress.finishExam(9, ids, new Map([['1', questionById.get('1')!.correct]]));
 		expect(outcome).toMatchObject({score: 1, passed: false});
 		expect(outcome.wrong).toHaveLength(32);
@@ -320,7 +323,7 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'POST /api/exams/9/finish': down});
 		const first = store();
 		await first.load();
-		await first.finishExam(9, QUESTION_IDS.slice(0, 33), new Map([['3', 0]]));
+		await first.finishExam(9, NW_IDS.slice(0, 33), new Map([['3', 0]]));
 		stubApi(routes());
 		const second = store();
 		await second.load();
@@ -332,7 +335,7 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'GET /api/exams': () => (exams++ ? down() : []), 'POST /api/exams/9/finish': {score: 30, passed: true, wrong: []}});
 		const progress = store();
 		await progress.load();
-		expect(await progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map())).toMatchObject({score: 30, passed: true});
+		expect(await progress.finishExam(9, NW_IDS.slice(0, 33), new Map())).toMatchObject({score: 30, passed: true});
 		expect(readOutbox('u1')).toEqual([]);
 	});
 
@@ -341,7 +344,7 @@ describe('progress store offline', () => {
 		const now = vi.spyOn(Date, 'now').mockReturnValue(5000);
 		const progress = store();
 		await progress.load();
-		await progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map([['3', 0]]), 42);
+		await progress.finishExam(9, NW_IDS.slice(0, 33), new Map([['3', 0]]), 42);
 		now.mockReturnValue(9000);
 		expect(progress.answers.at(-1)).toMatchObject({questionId: '3', answeredAt: 5000});
 		const reloaded = store();
@@ -355,7 +358,7 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'POST /api/exams/9/finish': fail(409)});
 		const progress = store();
 		await progress.load();
-		await expect(progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map())).rejects.toMatchObject({status: 409});
+		await expect(progress.finishExam(9, NW_IDS.slice(0, 33), new Map())).rejects.toMatchObject({status: 409});
 		expect(readOutbox('u1')).toEqual([]);
 		expect(progress.answers).toHaveLength(2);
 	});
@@ -365,7 +368,7 @@ describe('progress store offline', () => {
 		stubApi({...routes(), 'GET /api/exams': () => (exams++ ? down() : [{id: 7, startedAt: 1, finishedAt: 2, score: 20, passed: true}]), 'POST /api/exams/9/finish': down});
 		const progress = store();
 		await progress.load();
-		await progress.finishExam(9, QUESTION_IDS.slice(0, 33), new Map());
+		await progress.finishExam(9, NW_IDS.slice(0, 33), new Map());
 		stubApi({...routes(), 'GET /api/exams': down, 'POST /api/exams/9/finish': {score: 0, passed: false, wrong: []}});
 		await progress.flush();
 		expect(readOutbox('u1')).toEqual([]);
@@ -443,5 +446,28 @@ describe('progress store retries', () => {
 		const limited = stubApi({...routes(), 'POST /api/answers': fail(429)});
 		await progress.flush();
 		expect(limited.filter((call) => call.method === 'POST')).toHaveLength(1);
+	});
+});
+
+describe('progress store state', () => {
+	beforeEach(() => localStorage.clear());
+
+	afterEach(() => {
+		for (const pinia of pinias.splice(0)) disposePinia(pinia);
+	});
+
+	it('practises and examines only the questions of the chosen state, and keeps the answers of another', async () => {
+		stubApi({...routes(), 'GET /api/answers': [serverAnswer('NW-1', true), serverAnswer('1', true)], 'POST /api/exams': {id: 9, startedAt: 1}});
+		const progress = store();
+		const auth = useAuthStore();
+		auth.user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+		await progress.load();
+		expect(progress.ids).toEqual(questionIds('BY'));
+		expect(progress.summary.seen).toBe(1);
+		for (let run = 0; run < 20; run += 1) expect(progress.next('practice').startsWith('NW-')).toBe(false);
+		const exam = await progress.startExam();
+		expect(exam.questionIds.filter((id) => idNumber(id)?.part === 'state').every((id) => id.startsWith('BY-'))).toBe(true);
+		auth.user = {id: 'u1', email: 'me@example.com', state: 'NW'};
+		expect(progress.summary.seen).toBe(2);
 	});
 });

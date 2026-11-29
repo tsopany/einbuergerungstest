@@ -1,6 +1,8 @@
 import { buildExam, scoreExam } from "../exam";
-import { EXAM, idNumber, QUESTION_IDS } from "../question";
+import { EXAM, idNumber, questionIds } from "../question";
 import { mulberry32 } from "../rng";
+
+const QUESTION_IDS = questionIds("NW");
 
 describe("buildExam", () => {
 	it("has 30 general and 3 state questions, all different, in a mixed order", () => {
@@ -22,6 +24,14 @@ describe("buildExam", () => {
 		const seen = new Set<string>();
 		for (let run = 0; run < 100; run += 1) for (const id of buildExam(QUESTION_IDS, rng)) seen.add(id);
 		expect(seen.size).toBeGreaterThan(290);
+	});
+});
+
+describe("buildExam for another state", () => {
+	it("takes its three state questions from that state only", () => {
+		const exam = buildExam(questionIds("HH"), mulberry32(3));
+		expect(exam.filter((id) => idNumber(id)?.part === "state")).toHaveLength(3);
+		expect(exam.filter((id) => id.includes("-")).every((id) => id.startsWith("HH-"))).toBe(true);
 	});
 });
 

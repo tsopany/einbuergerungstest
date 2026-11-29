@@ -4,11 +4,13 @@ import {ref, watch} from 'vue';
 import {api, ApiError, unreachable} from '@/lib/api';
 import {clearLogout, forgetOwner, forgetSnapshot, forgetUser, markLogout, pendingLogout, storedUser} from '@/lib/offline';
 import {exclusive, online} from '@/lib/online';
+import type {StateCode} from '#shared/ids';
 
 export interface Me {
 	id: string;
 	email: string;
 	name?: string | null;
+	state?: StateCode | null;
 }
 
 export const useAuthStore = defineStore('auth', () => {
@@ -86,6 +88,11 @@ export const useAuthStore = defineStore('auth', () => {
 		user.value = null;
 	}
 
+	async function setState(state: StateCode): Promise<void> {
+		await request('/api/me/state', {method: 'PUT', body: {state}});
+		if (user.value) user.value = {...user.value, state};
+	}
+
 	async function deleteAccount(): Promise<void> {
 		await request('/api/me', {method: 'DELETE'});
 		if (user.value) forgetUser(user.value.id);
@@ -97,5 +104,5 @@ export const useAuthStore = defineStore('auth', () => {
 		if (now) void settleLogout();
 	});
 
-	return {token, user, refresh, request, signIn, signOut, deleteAccount, settleLogout};
+	return {token, user, refresh, request, signIn, signOut, deleteAccount, settleLogout, setState};
 });

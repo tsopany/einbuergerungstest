@@ -2,6 +2,7 @@ import {ApiError} from '@/lib/api';
 import {questionById} from '@/lib/questions';
 import {random} from '@/lib/random';
 import {scoreExam} from '#shared/exam';
+import type {StateCode} from '#shared/ids';
 
 export const isDemo = (): boolean => import.meta.env.VITE_DEMO === 'true';
 
@@ -9,7 +10,7 @@ type Stored = {questionId: string; chosen: number; correct: boolean; answeredAt:
 type Finished = {id: number; startedAt: number; finishedAt: number; score: number; passed: boolean};
 type Body = {questionId: string; chosen: number; source: string; questionIds: string[]; answers: {questionId: string; chosen: number}[]};
 
-const demoUser = {id: 'demo', email: 'demo@example.com', name: 'Demo'};
+const demoUser = {id: 'demo', email: 'demo@example.com', name: 'Demo', state: 'NW' as StateCode};
 const notFound = (): never => {
 	throw new ApiError(404, 'Exam not found', 'exam_not_found');
 };
@@ -57,6 +58,10 @@ export async function demoApi<T>(path: string, {method = 'GET', body}: {method?:
 		'POST /api/auth/refresh': () => ({accessToken: 'demo'}),
 		'POST /api/auth/logout': () => ({success: true}),
 		'GET /api/me': () => demoUser,
+		'PUT /api/me/state': () => {
+			demoUser.state = (body as {state: StateCode}).state;
+			return {state: demoUser.state};
+		},
 		'DELETE /api/me': () => ({success: true}),
 		'GET /api/answers': () => answers,
 		'POST /api/answers': () => answerOf(given.questionId, given.chosen, given.source, null),

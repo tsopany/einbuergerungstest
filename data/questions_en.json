@@ -1,7 +1,7 @@
 [
 	{
 		"id": "1",
-		"text": "In Germany, people are allowed to openly say something against the government because?",
+		"text": "In Germany, people are allowed to openly say something against the government because ...",
 		"options": [
 			"freedom of religion applies here.",
 			"people pay taxes.",
@@ -11,10 +11,10 @@
 	},
 	{
 		"id": "2",
-		"text": "In Germany, parents can decide up to the age of 14 whether their child will attend school on?",
+		"text": "In Germany, parents can decide until their child turns 14 whether it takes part at school in ...",
 		"options": [
 			"history lessons.",
-			"religious education",
+			"religious education.",
 			"Politics lessons.",
 			"language classes."
 		]
@@ -24,9 +24,9 @@
 		"text": "Which law is one of the fundamental rights in Germany?",
 		"options": [
 			"Possession of weapons",
-			"Club law",
+			"Right of the fist",
 			"Freedom of opinion",
-			"Vigilantism."
+			"Vigilante justice"
 		]
 	},
 	{
@@ -41,7 +41,7 @@
 	},
 	{
 		"id": "7",
-		"text": "Which right is one of the fundamental rights guaranteed by the German constitution? The right to",
+		"text": "Which right is one of the fundamental rights guaranteed by the German constitution? The right to ...",
 		"options": [
 			"Freedom of religion and conscience",
 			"Entertainment",
@@ -54,7 +54,7 @@
 		"text": "What is not in the Basic Law of Germany?",
 		"options": [
 			"Human dignity is inviolable.",
-			"Everyone should have the same amount of money",
+			"Everyone should have the same amount of money.",
 			"Everyone is allowed to express their opinion.",
 			"Everyone is equal before the law."
 		]
@@ -263,10 +263,10 @@
 		"id": "31",
 		"text": "The cooperation of parties to form a government is called in Germany ...",
 		"options": [
-			"Unit.",
+			"Unity.",
 			"Coalition.",
 			"Ministry.",
-			"Fraction."
+			"Parliamentary group."
 		]
 	},
 	{
@@ -283,7 +283,7 @@
 		"id": "33",
 		"text": "Which statement is correct? In Germany ...",
 		"options": [
-			"state and religious communities are separated from each other",
+			"state and religious communities are separated from each other.",
 			"the religious communities form the state.",
 			"the state is dependent on the religious communities.",
 			"state and religious communities form a unit."
@@ -355,7 +355,7 @@
 		"options": [
 			"the government",
 			"Parliament",
-			"the dishes",
+			"the courts",
 			"the police"
 		]
 	},
@@ -544,7 +544,7 @@
 		"text": "What does not belong to the executive branch in Germany?",
 		"options": [
 			"the police",
-			"the dishes",
+			"the courts",
 			"the tax office",
 			"the ministries"
 		]
@@ -705,7 +705,7 @@
 		"options": [
 			"Regional appeal court",
 			"District court",
-			"Federal constitutional court",
+			"Federal Constitutional Court",
 			"Administrative tribunal"
 		]
 	},
@@ -775,7 +775,7 @@
 		"options": [
 			"Association",
 			"Elders",
-			"Fraction",
+			"Parliamentary group",
 			"Opposition"
 		]
 	},
@@ -1691,7 +1691,7 @@
 	},
 	{
 		"id": "185",
-		"text": "What did the phrase \"Iron Curtain\" stand for? For the isolation..",
+		"text": "What did the phrase \"Iron Curtain\" stand for? For the isolation ...",
 		"options": [
 			"of the Warsaw Pact against the West",
 			"Northern Germany against Southern Germany",
@@ -1781,9 +1781,9 @@
 	},
 	{
 		"id": "194",
-		"text": "On October 3, Germany celebrates the Day of the Germans ...",
+		"text": "On October 3, Germany celebrates the Day of German ...",
 		"options": [
-			"Unit.",
+			"Unity.",
 			"Nation.",
 			"States.",
 			"Cities."
@@ -2383,10 +2383,10 @@
 		"id": "257",
 		"text": "An adult woman wants to catch up on her Abitur in Germany. She can do that at ...",
 		"options": [
-			"of a university.",
-			"an evening grammar school",
-			"of a Hauptschule",
-			"of a private university"
+			"a university.",
+			"an evening grammar school.",
+			"a Hauptschule.",
+			"a private university."
 		]
 	},
 	{
@@ -2394,7 +2394,7 @@
 		"text": "What is the youth welfare office allowed to do in Germany?",
 		"options": [
 			"It decides which school the child attends.",
-			"It can take a child who is beaten or starving from the family.",
+			"It can take a child who is beaten or has to go hungry out of the family.",
 			"It pays the child benefit to the parents.",
 			"It checks whether the child attends a kindergarten."
 		]
@@ -2423,10 +2423,10 @@
 		"id": "261",
 		"text": "A man wants to catch up on his Abitur in Germany at the age of 30. Where can he do that? At...",
 		"options": [
-			"of a university",
-			"an evening grammar school",
-			"of a Hauptschule",
-			"of a private university"
+			"a university.",
+			"an evening grammar school.",
+			"a Hauptschule.",
+			"a private university."
 		]
 	},
 	{
@@ -2476,7 +2476,7 @@
 			"When the sun goes down",
 			"when the neighbors go to sleep",
 			"at 0 o'clock, midnight",
-			"at 10 p.m."
+			"at 10 pm"
 		]
 	},
 	{
@@ -2763,7 +2763,7 @@
 		"id": "298",
 		"text": "In the GDR, it was mainly migrants from ...",
 		"options": [
-			"Vietnam, Poland, Mozambique",
+			"Vietnam, Poland, Mozambique.",
 			"France, Romania, Somalia.",
 			"Chile, Hungary, Zimbabwe.",
 			"North Korea, Mexico, Egypt."
@@ -2777,6 +2777,726 @@
 			"Spain",
 			"Portugal",
 			"Turkey"
+		]
+	},
+	{
+		"id": "BW-1",
+		"text": "Which coat of arms belongs to the state of Baden-Württemberg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BW-2",
+		"text": "Which is a district in Baden-Württemberg?",
+		"options": [
+			"Mecklenburg Lake District",
+			"Neckar-Odenwald-Kreis",
+			"Nordfriesland",
+			"Altötting"
+		]
+	},
+	{
+		"id": "BW-3",
+		"text": "For how many years will the state parliament in Baden-Württemberg be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "BW-4",
+		"text": "From what age can you vote in local elections in Baden-Württemberg?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "BW-5",
+		"text": "What colors does the state flag of Baden-Württemberg have?",
+		"options": [
+			"blue-white-red",
+			"black-gold",
+			"white-blue",
+			"green-white-red"
+		]
+	},
+	{
+		"id": "BW-6",
+		"text": "Where can you find out about political topics in Baden-Württemberg?",
+		"options": [
+			"at the public order office of the municipality",
+			"at the Consumer Advice Centre",
+			"at the State Agency for Civic Education",
+			"at the churches"
+		]
+	},
+	{
+		"id": "BW-7",
+		"text": "The state capital of Baden-Württemberg is called ...",
+		"options": [
+			"Heidelberg",
+			"Stuttgart",
+			"Karlsruhe",
+			"Mannheim"
+		]
+	},
+	{
+		"id": "BW-8",
+		"text": "Which state is Baden-Württemberg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BY-1",
+		"text": "Which coat of arms belongs to the Free State of Bavaria?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BY-2",
+		"text": "Which is a district in Bavaria?",
+		"options": [
+			"Prignitz",
+			"Rhein-Sieg district",
+			"Nordfriesland",
+			"Altötting"
+		]
+	},
+	{
+		"id": "BY-3",
+		"text": "For how many years will the state parliament in Bavaria be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "BY-4",
+		"text": "From what age can you vote in local elections in Bavaria?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "BY-5",
+		"text": "What colors does the state flag of Bavaria have?",
+		"options": [
+			"blue-white-red",
+			"white-blue",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "BY-6",
+		"text": "Where can you find out about political issues in Bavaria?",
+		"options": [
+			"at the public order office of the municipality",
+			"at the State Agency for Civic Education",
+			"at the Consumer Advice Centre",
+			"at the churches"
+		]
+	},
+	{
+		"id": "BY-7",
+		"text": "The state capital of Bavaria is called ...",
+		"options": [
+			"Ingolstadt",
+			"Regensburg",
+			"Nuremberg",
+			"Munich"
+		]
+	},
+	{
+		"id": "BY-8",
+		"text": "Which state is Bavaria?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BE-1",
+		"text": "Which coat of arms belongs to the state of Berlin?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BE-2",
+		"text": "Which is a district of Berlin?",
+		"options": [
+			"Altona",
+			"Prignitz",
+			"Pankow",
+			"Mecklenburg Lake District"
+		]
+	},
+	{
+		"id": "BE-3",
+		"text": "For how many years will the state parliament be elected in Berlin?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "BE-4",
+		"text": "From what age can you vote in local elections (election of the district assembly) in Berlin?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "BE-5",
+		"text": "What colors does the state flag of Berlin have?",
+		"options": [
+			"blue-white-red",
+			"white-red",
+			"green-white-red",
+			"black-gold"
+		]
+	},
+	{
+		"id": "BE-6",
+		"text": "Where can you find out about political topics in Berlin?",
+		"options": [
+			"at the public order office of the municipality",
+			"at the churches",
+			"at the Consumer Advice Centre",
+			"at the State Agency for Civic Education"
+		]
+	},
+	{
+		"id": "BE-7",
+		"text": "Which state is a city-state?",
+		"options": [
+			"Berlin",
+			"Saarland",
+			"Brandenburg",
+			"Hesse"
+		]
+	},
+	{
+		"id": "BE-8",
+		"text": "Which state is Berlin?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BB-1",
+		"text": "Which coat of arms belongs to the state of Brandenburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "BB-2",
+		"text": "Which is a district in Brandenburg?",
+		"options": [
+			"Prignitz",
+			"Rhein-Sieg district",
+			"Vogtlandkreis",
+			"Amberg-Sulzbach"
+		]
+	},
+	{
+		"id": "BB-3",
+		"text": "For how many years will the state parliament in Brandenburg be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "BB-4",
+		"text": "At what age can you vote in local elections in Brandenburg?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "BB-5",
+		"text": "What colors does the state flag of Brandenburg have?",
+		"options": [
+			"blue-white-red",
+			"red and white",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "BB-6",
+		"text": "Where can you find out about political topics in Brandenburg?",
+		"options": [
+			"at the churches",
+			"at the public order office of the municipality",
+			"at the State Agency for Civic Education",
+			"at the Consumer Advice Centre"
+		]
+	},
+	{
+		"id": "BB-7",
+		"text": "The state capital of Brandenburg is called ...",
+		"options": [
+			"Potsdam",
+			"Cottbus",
+			"Brandenburg",
+			"Frankfurt/Oder"
+		]
+	},
+	{
+		"id": "BB-8",
+		"text": "Which state is Brandenburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HB-1",
+		"text": "Which coat of arms belongs to the Free Hanseatic City of Bremen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HB-2",
+		"text": "Which is a district of Bremen?",
+		"options": [
+			"Altona",
+			"Hemelingen",
+			"Pankow",
+			"Babelsberg"
+		]
+	},
+	{
+		"id": "HB-3",
+		"text": "For how many years will the state parliament in Bremen be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "HB-4",
+		"text": "From what age can you vote in the elections for the state parliament in Bremen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "HB-5",
+		"text": "What colors is the state flag of Bremen?",
+		"options": [
+			"blue-white-red",
+			"red and white",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "HB-6",
+		"text": "Where can you find out about political topics in Bremen?",
+		"options": [
+			"at the public order office of the municipality",
+			"at the State Agency for Civic Education",
+			"at the churches",
+			"at the Consumer Advice Centre"
+		]
+	},
+	{
+		"id": "HB-7",
+		"text": "What is a German city-state?",
+		"options": [
+			"Bremen",
+			"Munich",
+			"Frankfurt",
+			"Erfurt"
+		]
+	},
+	{
+		"id": "HB-8",
+		"text": "Which federal state is Bremen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HH-1",
+		"text": "Which coat of arms belongs to the Free and Hanseatic City of Hamburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HH-2",
+		"text": "Which is a district of Hamburg?",
+		"options": [
+			"Altona",
+			"Hemelingen",
+			"Pankow",
+			"Mecklenburg Lake District"
+		]
+	},
+	{
+		"id": "HH-3",
+		"text": "For how many years will the state parliament be elected in Hamburg?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "HH-4",
+		"text": "From what age can you vote in local elections (election of the district assemblies) in Hamburg?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "HH-5",
+		"text": "What colors does the state flag of Hamburg have?",
+		"options": [
+			"blue-white-red",
+			"white-red",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "HH-6",
+		"text": "Where can you find out about political topics in Hamburg?",
+		"options": [
+			"at the public order office of the municipality",
+			"at the Consumer Advice Centre",
+			"at the churches",
+			"at the State Agency for Civic Education"
+		]
+	},
+	{
+		"id": "HH-7",
+		"text": "Which state is a city-state?",
+		"options": [
+			"Hamburg",
+			"Saxony",
+			"Bavaria",
+			"Thuringia"
+		]
+	},
+	{
+		"id": "HH-8",
+		"text": "Which state is Hamburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HE-1",
+		"text": "Which coat of arms belongs to the state of Hesse?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "HE-2",
+		"text": "Which is a district in Hesse?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Prignitz",
+			"Main-Taunus-Kreis"
+		]
+	},
+	{
+		"id": "HE-3",
+		"text": "For how many years will the state parliament in Hesse be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "HE-4",
+		"text": "At what age can you vote in local elections in Hesse?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "HE-5",
+		"text": "What colors is the state flag of Hesse?",
+		"options": [
+			"blue-white-red",
+			"red and white",
+			"black-gold",
+			"green-white-red"
+		]
+	},
+	{
+		"id": "HE-6",
+		"text": "Where can you find out about political topics in Hesse?",
+		"options": [
+			"at the State Agency for Civic Education",
+			"at the Consumer Advice Centre",
+			"at the public order office of the municipality",
+			"at the churches"
+		]
+	},
+	{
+		"id": "HE-7",
+		"text": "The state capital of Hesse is called ...",
+		"options": [
+			"Kassel",
+			"Darmstadt",
+			"Frankfurt",
+			"Wiesbaden"
+		]
+	},
+	{
+		"id": "HE-8",
+		"text": "Which state is Hesse?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "MV-1",
+		"text": "Which coat of arms belongs to the state of Mecklenburg-Vorpommern?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "MV-2",
+		"text": "Which is a district in Mecklenburg-Vorpommern?",
+		"options": [
+			"Prignitz",
+			"Mecklenburg Lake District",
+			"Vogtlandkreis",
+			"Rhein-Sieg district"
+		]
+	},
+	{
+		"id": "MV-3",
+		"text": "For how many years will the state parliament in Mecklenburg-Western Pomerania be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "MV-4",
+		"text": "At what age can you vote in local elections in Mecklenburg-Vorpommern?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "MV-5",
+		"text": "What colors does the state flag of Mecklenburg-Western Pomerania have?",
+		"options": [
+			"black-red-gold",
+			"blue-white-yellow-red",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "MV-6",
+		"text": "Where can you find out about political topics in Mecklenburg-Vorpommern?",
+		"options": [
+			"at the State Agency for Civic Education",
+			"at the churches",
+			"at the public order office of the municipality",
+			"at the Consumer Advice Centre"
+		]
+	},
+	{
+		"id": "MV-7",
+		"text": "The state capital of Mecklenburg-Western Pomerania is called ...",
+		"options": [
+			"Greifswald",
+			"Schwerin",
+			"Rostock",
+			"Wismar"
+		]
+	},
+	{
+		"id": "MV-8",
+		"text": "Which state is Mecklenburg-Western Pomerania?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "NI-1",
+		"text": "Which coat of arms belongs to the state of Lower Saxony?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "NI-2",
+		"text": "Which is a district in Lower Saxony?",
+		"options": [
+			"Ammerland",
+			"Rhein-Sieg district",
+			"Nordfriesland",
+			"Vogtlandkreis"
+		]
+	},
+	{
+		"id": "NI-3",
+		"text": "For how many years will the state parliament in Lower Saxony be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "NI-4",
+		"text": "At what age can you vote in local elections in Lower Saxony?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "NI-5",
+		"text": "What colors does the state flag of Lower Saxony have?",
+		"options": [
+			"white-blue",
+			"black-red-gold",
+			"black-yellow",
+			"blue-white-red"
+		]
+	},
+	{
+		"id": "NI-6",
+		"text": "Where can you find out about political topics in Lower Saxony?",
+		"options": [
+			"at the State Agency for Civic Education",
+			"at the public order office of the municipality",
+			"at the Consumer Advice Centre",
+			"at the churches"
+		]
+	},
+	{
+		"id": "NI-7",
+		"text": "The state capital of Lower Saxony is called ...",
+		"options": [
+			"Hanover",
+			"Braunschweig",
+			"Wolfsburg",
+			"Osnabrück"
+		]
+	},
+	{
+		"id": "NI-8",
+		"text": "Which state is Lower Saxony?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
 		]
 	},
 	{
@@ -2852,6 +3572,486 @@
 	{
 		"id": "NW-8",
 		"text": "Which state is North Rhine-Westphalia?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "RP-1",
+		"text": "Which coat of arms belongs to the state of Rhineland-Palatinate?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "RP-2",
+		"text": "Which is a district in Rhineland-Palatinate?",
+		"options": [
+			"Westerwaldkreis",
+			"Altötting",
+			"Emsland",
+			"Prignitz"
+		]
+	},
+	{
+		"id": "RP-3",
+		"text": "For how many years will the state parliament in Rhineland-Palatinate be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "RP-4",
+		"text": "At what age can you vote in local elections in Rhineland-Palatinate?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "RP-5",
+		"text": "What colors does the state flag of Rhineland-Palatinate have?",
+		"options": [
+			"white-red",
+			"black-red-gold",
+			"black-yellow",
+			"green-white-red"
+		]
+	},
+	{
+		"id": "RP-6",
+		"text": "Where can you find out about political topics in Rhineland-Palatinate?",
+		"options": [
+			"at the churches",
+			"at the Consumer Advice Centre",
+			"at the public order office of the municipality",
+			"at the State Agency for Civic Education"
+		]
+	},
+	{
+		"id": "RP-7",
+		"text": "The state capital of Rhineland-Palatinate is called ...",
+		"options": [
+			"Mainz",
+			"Kaiserslautern",
+			"Ludwigshafen",
+			"Koblenz"
+		]
+	},
+	{
+		"id": "RP-8",
+		"text": "Which state is Rhineland-Palatinate?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SL-1",
+		"text": "Which coat of arms belongs to the state of Saarland?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SL-2",
+		"text": "Which is a district in Saarland?",
+		"options": [
+			"Mecklenburg Lake District",
+			"Altötting",
+			"Neunkirchen",
+			"Rhein-Sieg district"
+		]
+	},
+	{
+		"id": "SL-3",
+		"text": "For how many years will the Saarland state parliament be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "SL-4",
+		"text": "At what age can you vote in local elections in Saarland?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "SL-5",
+		"text": "What colors does the state flag of Saarland have?",
+		"options": [
+			"white-blue",
+			"black-red-gold",
+			"black-yellow",
+			"green-white-red"
+		]
+	},
+	{
+		"id": "SL-6",
+		"text": "Where can you find out about political topics in Saarland?",
+		"options": [
+			"at the churches",
+			"at the State Agency for Civic Education",
+			"at the Consumer Advice Centre",
+			"at the public order office of the municipality"
+		]
+	},
+	{
+		"id": "SL-7",
+		"text": "The state capital of the Saarland is called ...",
+		"options": [
+			"Neunkirchen",
+			"Homburg",
+			"Saarbrücken",
+			"Völklingen"
+		]
+	},
+	{
+		"id": "SL-8",
+		"text": "Which federal state is Saarland?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SN-1",
+		"text": "Which coat of arms belongs to the Free State of Saxony?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SN-2",
+		"text": "Which is a district in Saxony?",
+		"options": [
+			"Vogtlandkreis",
+			"Altötting",
+			"Uckermark",
+			"Nordfriesland"
+		]
+	},
+	{
+		"id": "SN-3",
+		"text": "For how many years will the state parliament in Saxony be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "SN-4",
+		"text": "At what age can you vote in local elections in Saxony?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "SN-5",
+		"text": "What colors does the state flag of Saxony have?",
+		"options": [
+			"blue-white-red",
+			"white-green",
+			"green-white-red",
+			"black-yellow"
+		]
+	},
+	{
+		"id": "SN-6",
+		"text": "Where can you find out about political topics in Saxony?",
+		"options": [
+			"at the State Agency for Civic Education",
+			"at the public order office of the municipality",
+			"at the churches",
+			"at the Consumer Advice Centre"
+		]
+	},
+	{
+		"id": "SN-7",
+		"text": "The state capital of Saxony is called ...",
+		"options": [
+			"Leipzig",
+			"Dresden",
+			"Chemnitz",
+			"Zwickau"
+		]
+	},
+	{
+		"id": "SN-8",
+		"text": "Which federal state is Saxony?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "ST-1",
+		"text": "Which coat of arms belongs to the federal state of Saxony-Anhalt?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "ST-2",
+		"text": "Which is a district in Saxony-Anhalt?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Uckermark",
+			"Börde"
+		]
+	},
+	{
+		"id": "ST-3",
+		"text": "For how many years will the state parliament in Saxony-Anhalt be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "ST-4",
+		"text": "At what age can you vote in local elections in Saxony-Anhalt?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "ST-5",
+		"text": "What colours does the state flag of Saxony-Anhalt have?",
+		"options": [
+			"blue-white-red",
+			"yellow-black",
+			"green-white-red",
+			"white-blue"
+		]
+	},
+	{
+		"id": "ST-6",
+		"text": "Where can you find out about political topics in Saxony-Anhalt?",
+		"options": [
+			"at the churches",
+			"at the State Agency for Civic Education",
+			"at the public order office of the municipality",
+			"at the Consumer Advice Centre"
+		]
+	},
+	{
+		"id": "ST-7",
+		"text": "The state capital of Saxony-Anhalt is called ...",
+		"options": [
+			"Halle",
+			"Dessau",
+			"Magdeburg",
+			"Wittenberg"
+		]
+	},
+	{
+		"id": "ST-8",
+		"text": "Which federal state is Saxony-Anhalt?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SH-1",
+		"text": "Which coat of arms belongs to the federal state of Schleswig-Holstein?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "SH-2",
+		"text": "Which is a district in Schleswig-Holstein?",
+		"options": [
+			"Ammerland",
+			"Mecklenburg Lake District",
+			"Nordfriesland",
+			"Rhein-Sieg district"
+		]
+	},
+	{
+		"id": "SH-3",
+		"text": "For how many years will the state parliament in Schleswig-Holstein be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "SH-4",
+		"text": "At what age can you vote in local elections in Schleswig-Holstein?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "SH-5",
+		"text": "What colors does the state flag of Schleswig-Holstein have?",
+		"options": [
+			"white-blue",
+			"blue-white-red",
+			"white-red",
+			"green-white-red"
+		]
+	},
+	{
+		"id": "SH-6",
+		"text": "Where can you find out about political topics in Schleswig-Holstein?",
+		"options": [
+			"at the Consumer Advice Centre",
+			"at the public order office of the municipality",
+			"with the State Commissioner for Civic Education",
+			"at the churches"
+		]
+	},
+	{
+		"id": "SH-7",
+		"text": "The state capital of Schleswig-Holstein is called ...",
+		"options": [
+			"Husum",
+			"Flensburg",
+			"Lübeck",
+			"Kiel"
+		]
+	},
+	{
+		"id": "SH-8",
+		"text": "Which federal state is Schleswig-Holstein?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "TH-1",
+		"text": "Which coat of arms belongs to the Free State of Thuringia?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		]
+	},
+	{
+		"id": "TH-2",
+		"text": "Which is a district in Thuringia?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Nordfriesland",
+			"Wartburgkreis"
+		]
+	},
+	{
+		"id": "TH-3",
+		"text": "For how many years will the state parliament in Thuringia be elected?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		]
+	},
+	{
+		"id": "TH-4",
+		"text": "At what age can you vote in local elections in Thuringia?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		]
+	},
+	{
+		"id": "TH-5",
+		"text": "What colors does the state flag of Thuringia have?",
+		"options": [
+			"blue-white-red",
+			"white-red",
+			"green-white-red",
+			"black-gold"
+		]
+	},
+	{
+		"id": "TH-6",
+		"text": "Where can you find out about political topics in Thuringia?",
+		"options": [
+			"at the churches",
+			"at the Consumer Advice Centre",
+			"at the State Agency for Civic Education",
+			"at the public order office of the municipality"
+		]
+	},
+	{
+		"id": "TH-7",
+		"text": "The state capital of Thuringia is called ...",
+		"options": [
+			"Eisenach",
+			"Erfurt",
+			"Gera",
+			"Jena"
+		]
+	},
+	{
+		"id": "TH-8",
+		"text": "Which state is Thuringia?",
 		"options": [
 			"1",
 			"2",

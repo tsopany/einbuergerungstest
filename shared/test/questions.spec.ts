@@ -1,19 +1,22 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { questionsSchema } from "../question";
+import { questionsSchema, STATES } from "../question";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const questions = questionsSchema.parse(JSON.parse(readFileSync(path.join(root, "shared/questions.json"), "utf8")));
 
 describe("questions.json", () => {
-	it("has the 300 general and the 10 Nordrhein-Westfalen questions, one key each", () => {
-		expect(questions).toHaveLength(310);
+	it("has the 300 general questions and the 10 of each of the 16 states, one key each", () => {
+		expect(questions).toHaveLength(460);
 		expect(questions.filter((question) => question.part === "general").map((question) => question.id)).toEqual(
 			Array.from({ length: 300 }, (_, index) => String(index + 1)),
 		);
-		expect(questions.filter((question) => question.part === "state").map((question) => question.id)).toEqual(
-			Array.from({ length: 10 }, (_, index) => `NW-${index + 1}`),
-		);
+		for (const state of STATES)
+			expect(
+				questions
+					.filter((question) => question.part === "state" && question.id.startsWith(`${state.code}-`))
+					.map((question) => question.id),
+			).toEqual(Array.from({ length: 10 }, (_, index) => `${state.code}-${index + 1}`));
 	});
 
 	it("keys question 1 to the freedom of speech", () => {
@@ -22,9 +25,9 @@ describe("questions.json", () => {
 		expect(first.options[first.correct]).toBe("hier Meinungsfreiheit gilt.");
 	});
 
-	it("has the 13 picture questions, each with its image files", () => {
+	it("has every picture question with its image files, and picture options on the ones that show pictures", () => {
 		const pictured = questions.filter((question) => question.images.length);
-		expect(pictured.map((question) => question.id)).toEqual([
+		expect(pictured.filter((question) => question.part === "general").map((question) => question.id)).toEqual([
 			"21",
 			"55",
 			"70",
@@ -36,30 +39,26 @@ describe("questions.json", () => {
 			"216",
 			"226",
 			"235",
-			"NW-1",
-			"NW-8",
 		]);
 		for (const question of pictured)
 			for (const image of question.images)
 				expect(existsSync(path.join(root, "client/public/images", image)), image).toBe(true);
-		for (const id of ["21", "209", "226", "NW-1"])
-			expect(questions.find((question) => question.id === id)?.options).toEqual([
-				"Bild 1",
-				"Bild 2",
-				"Bild 3",
-				"Bild 4",
-			]);
+		for (const question of questions.filter((entry) => entry.options.every((option) => /^Bild \d$/.test(option))))
+			expect(question.images.length, question.id).toBeGreaterThan(0);
+		expect(questions.find((question) => question.id === "209")?.options).toEqual([
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4",
+		]);
 	});
 
 	it("keeps the picture credits the catalogue prints, so the app can show them", () => {
-		expect(questions.filter((question) => question.credit).map((question) => question.id)).toEqual([
-			"55",
-			"70",
-			"130",
-			"181",
-			"216",
-			"235",
-		]);
+		expect(
+			questions
+				.filter((question) => question.credit && question.part === "general")
+				.map((question) => question.id),
+		).toEqual(["55", "70", "130", "181", "216", "235"]);
 		expect(questions.find((question) => question.id === "235")?.credit).toBe(
 			"© Bundesregierung/Richard Schulze-Vorberg",
 		);

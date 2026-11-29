@@ -14,7 +14,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 
 | Topic | Decision |
 |---|---|
-| Question set | **300 general + 10 Nordrhein-Westfalen (NW-1 … NW-10) = 310** |
+| Question set | **300 general + the 10 questions of the Bundesland she chooses (e.g. NW-1 … NW-10), 460 in the catalogue** |
 | Source of truth for texts | `gesamtfragenkatalog-lebenindeutschland.pdf` in this repo (BAMF, "Stand 07.05.2025", 191 pages, sha256 `edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9`) |
 | App language | **German only.** No translations shown anywhere in the app |
 | English | An English version exists in `data/`, **for us only**. It is never bundled into the client or api |
@@ -326,6 +326,6 @@ Store only what is needed: Google subject id, email, her answers. Legal page sta
 - [ ] Nightly backup lands on the Storage Box and one restore has been verified
 
 ## 11. Out of scope
-Push/notification pings, native apps, accounts other than Google, other Bundesländer,
+Push/notification pings, native apps, accounts other than Google,
 translations in the app, a stage environment, and the old 2018 project
 (`Dropbox/.../nodejs/einbuergerungstest`, scraped from a third-party site, pre-2025 texts; don't reuse).

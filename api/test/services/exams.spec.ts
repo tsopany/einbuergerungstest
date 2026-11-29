@@ -32,6 +32,15 @@ describe("exams service", () => {
 		expect(listed.finishedAt).toBeGreaterThanOrEqual(listed.startedAt);
 	});
 
+	it("takes an exam of any one state, not only the one she practises with", async () => {
+		const ids = [...EXAM_IDS.slice(0, 30), "BY-1", "BY-2", "BY-3"];
+		const started = await startExam(getEm(), userId);
+		expect(await finishExam(getEm(), userId, started.id, submission(33, ids))).toMatchObject({
+			score: 33,
+			passed: true,
+		});
+	});
+
 	it("reports every question of a finished exam, open ones included, in exam order", async () => {
 		const started = await startExam(getEm(), userId);
 		const full = submission(20);
@@ -181,6 +190,10 @@ describe("exams service", () => {
 		[
 			"the wrong split of general and state questions",
 			{ questionIds: [...EXAM_IDS.slice(0, 29), "NW-4", "NW-1", "NW-2", "NW-3"].slice(0, 33), answers: [] },
+		],
+		[
+			"state questions from two states",
+			{ questionIds: [...EXAM_IDS.slice(0, 30), "NW-1", "BY-2", "BY-3"], answers: [] },
 		],
 		[
 			"answers for a question that is not in the exam",

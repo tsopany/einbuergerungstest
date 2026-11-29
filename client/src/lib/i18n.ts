@@ -76,6 +76,8 @@ const de = {
 	settings: {
 		title: 'Einstellungen',
 		account: 'Angemeldet als {email}',
+		state: 'Bundesland',
+		stateHint: 'Bestimmt die 10 Fragen zu deinem Bundesland. Deine bisherigen Antworten bleiben erhalten.',
 		shuffle: 'Antworten mischen',
 		shuffleHint: 'Aus: Die Reihenfolge bleibt wie im Fragenkatalog.',
 		reset: 'Fortschritt zurücksetzen',
@@ -88,6 +90,11 @@ const de = {
 		cancel: 'Abbrechen',
 		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.',
 		onlineOnly: 'Nur online möglich'
+	},
+	state: {
+		title: 'In welchem Bundesland legst du den Test ab?',
+		lead: 'Der Test enthält 300 allgemeine Fragen und 10 Fragen zu deinem Bundesland. Du kannst es später in den Einstellungen ändern.',
+		onlineOnly: 'Das Bundesland kann nur online gewählt werden.'
 	},
 	login: {
 		title: 'Anmelden',
@@ -107,7 +114,7 @@ const de = {
 			who: {title: 'Verantwortlich', body: 'Betrieben von Predrag Stojadinovic. Bei Fragen zu deinen Daten schreib an die Adresse unten.'},
 			data: {
 				title: 'Was gespeichert wird',
-				body: 'Deine E-Mail-Adresse und die Kennung deines Google-Kontos, deine Antworten mit Zeitpunkt, deine Probeprüfungen und der Stand deines Lernplans.'
+				body: 'Deine E-Mail-Adresse und die Kennung deines Google-Kontos, dein Bundesland, deine Antworten mit Zeitpunkt, deine Probeprüfungen und der Stand deines Lernplans.'
 			},
 			processors: {
 				title: 'Wer die Daten verarbeitet',

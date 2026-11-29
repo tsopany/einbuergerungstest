@@ -9,6 +9,7 @@
 			</p>
 			<p v-else-if="!progress.loaded" class="muted loading">{{ t('loading') }}</p>
 			<template v-else>
+				<p v-if="stateName" class="state mono muted">{{ stateName }}</p>
 				<p class="phase mono">{{ summary.phase === 'coverage' ? t('home.phaseCoverage', {seen: summary.seen, total}) : t('home.phaseWeighted') }}</p>
 				<div class="row actions">
 					<router-link class="primary practice" to="/p/frage">{{ t('home.practice') }}</router-link>
@@ -88,18 +89,22 @@
 	import AppHeader from '@/components/AppHeader.vue';
 	import {formatDuration} from '@/lib/format';
 	import {questionById} from '@/lib/questions';
+	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';
-	import {QUESTION_COUNT as total} from '#shared/ids';
+	import {STATES} from '#shared/ids';
 
 	const {t} = useI18n();
 	const progress = useProgressStore();
 	const failed = ref(false);
+	const auth = useAuthStore();
+	const total = computed(() => progress.ids.length);
+	const stateName = computed(() => STATES.find((state) => state.code === auth.user?.state)?.name ?? '');
 
 	const summary = computed(() => progress.summary);
 	const rates = computed(() => progress.rates());
 	const readiness = computed(() => progress.readinessNow());
 
-	const share = (count: number): string => `${(count / total) * 100}%`;
+	const share = (count: number): string => `${(count / total.value) * 100}%`;
 	const percent = (rate: number | null): string => (rate === null ? t('home.none') : `${Math.round(rate * 100)} %`);
 	const boxOf = (id: string): number => progress.states.get(id)?.box ?? 0;
 	const preview = (id: string): string => {

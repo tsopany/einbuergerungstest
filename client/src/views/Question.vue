@@ -52,7 +52,6 @@
 	import {optionOrder} from '@/lib/order';
 	import {imageUrl, isPictureOptions, questionById} from '@/lib/questions';
 	import {useProgressStore} from '@/stores/progress';
-	import {QUESTION_COUNT as total} from '#shared/ids';
 	import type {Mode} from '#shared/picker';
 
 	const props = defineProps<{id?: string}>();
@@ -62,6 +61,7 @@
 	const progress = useProgressStore();
 
 	const failed = ref(false);
+	const total = computed(() => progress.ids.length);
 	const saveFailed = ref(false);
 	const chosen = ref<number | null>(null);
 	const correctIndex = ref<number | null>(null);

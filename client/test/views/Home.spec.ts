@@ -3,8 +3,9 @@ import {config, flushPromises, mount, RouterLinkStub} from '@vue/test-utils';
 import {fail, serverAnswer, signedIn, stubApi} from '../_helpers/api';
 import i18n from '@/lib/i18n';
 import {questions} from '@/lib/questions';
+import {useAuthStore} from '@/stores/auth';
 import Home from '@/views/Home.vue';
-import {QUESTION_IDS} from '#shared/ids';
+import {questionIds} from '#shared/ids';
 
 config.global.plugins = [];
 
@@ -43,6 +44,15 @@ describe('Home', () => {
 		expect(wrapper.find('.no-history').exists()).toBe(true);
 		expect(wrapper.find('.readiness').text()).toMatch(/Bestehenswahrscheinlichkeit ~\d+ %/);
 		expect(wrapper.find('.expected').text()).toMatch(/Erwartet: [\d.]+ von 33 Punkten/);
+	});
+
+	it('names the state and counts its questions', async () => {
+		const {wrapper} = await mountHome(empty);
+		expect(wrapper.find('.state').exists()).toBe(false);
+		useAuthStore().user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+		await flushPromises();
+		expect(wrapper.find('.state').text()).toBe('Bayern');
+		expect(wrapper.find('.phase').text()).toBe('Phase 1: 0/310 Fragen gesehen');
 	});
 
 	it('links to practising, weak questions and the exam', async () => {
@@ -98,7 +108,7 @@ describe('Home', () => {
 	});
 
 	it('is in phase 2 once every question has an answer', async () => {
-		const {wrapper} = await mountHome({...empty, 'GET /api/answers': QUESTION_IDS.map((id) => serverAnswer(id, true))});
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': questionIds('NW').map((id) => serverAnswer(id, true))});
 		expect(wrapper.find('.phase').text()).toBe('Phase 2: gezieltes Üben');
 		expect(wrapper.find('.unseen').text()).toBe('0');
 	});

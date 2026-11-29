@@ -3,7 +3,7 @@ import { Answers, Exams } from "@/db/entities";
 import { AppError, ConflictError, NotFoundError } from "@/errors";
 import { questionById } from "@/services/questions";
 import { scoreExam } from "#shared/exam";
-import { EXAM, idNumber } from "#shared/question";
+import { EXAM, idNumber, stateOf } from "#shared/question";
 
 export const GRACE_MS = 2 * 60 * 1000;
 
@@ -43,7 +43,8 @@ function checkShape({ questionIds, answers }: ExamSubmission): void {
 		questionIds.length === EXAM.total &&
 		parts.filter((part) => part === "general").length === EXAM.general &&
 		parts.filter((part) => part === "state").length === EXAM.state &&
-		questionIds.every((id) => questionById.has(id));
+		questionIds.every((id) => questionById.has(id)) &&
+		new Set(questionIds.map(stateOf).filter(Boolean)).size === 1;
 	if (!valid) throw new AppError(400, "An exam is 30 general and 3 state questions, all different", "invalid_exam");
 	const given = answers.map((answer) => answer.questionId);
 	if (new Set(given).size !== given.length || given.some((id) => !questionIds.includes(id)))
