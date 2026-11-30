@@ -15,6 +15,7 @@ describe('router', () => {
 		['/p/pruefung/7', 'exam-report'],
 		['/p/einstellungen', 'settings'],
 		['/p/bundesland', 'state'],
+		['/p/fragen', 'questions'],
 		['/p/legal', 'legal'],
 		['/anything/else', 'not-found']
 	])('resolves %s to %s', (path, name) => {
@@ -23,7 +24,7 @@ describe('router', () => {
 
 	it('keeps the catch-all last and the trainer pages protected', () => {
 		expect(routes.at(-1)?.name).toBe('not-found');
-		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['home', 'question', 'exam', 'exam-report', 'settings', 'state']);
+		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['home', 'question', 'exam', 'exam-report', 'settings', 'state', 'questions']);
 		expect(router.resolve('/p/frage/NW-3').params).toEqual({id: 'NW-3'});
 	});
 

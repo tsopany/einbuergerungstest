@@ -2,7 +2,7 @@ import {createI18n} from 'vue-i18n';
 
 const de = {
 	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
-	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
+	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', questions: 'Fragen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
 	loading: 'Lädt …',
 	retry: 'Erneut versuchen',
 	home: {
@@ -95,6 +95,14 @@ const de = {
 		title: 'In welchem Bundesland legst du den Test ab?',
 		lead: 'Der Test enthält 300 allgemeine Fragen und 10 Fragen zu deinem Bundesland. Du kannst es später in den Einstellungen ändern.',
 		onlineOnly: 'Das Bundesland kann nur online gewählt werden.'
+	},
+	questions: {
+		title: 'Alle Fragen',
+		search: 'In Fragen und Antworten suchen',
+		count: '{shown} von {total} Fragen',
+		none: 'Keine Frage gefunden.',
+		id: 'Nr.',
+		question: 'Frage'
 	},
 	login: {
 		title: 'Anmelden',

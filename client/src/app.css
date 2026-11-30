@@ -140,6 +140,24 @@ a:focus-visible {
 	width: 100%;
 	text-align: left;
 }
+.search {
+	width: 100%;
+	margin: 12px 0 4px;
+}
+.question-list {
+	width: 100%;
+	border-collapse: collapse;
+}
+.question-list th,
+.question-list td {
+	padding: 6px 8px;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--line);
+}
+.question-list .id {
+	white-space: nowrap;
+}
 .who-bar {
 	display: flex;
 	flex-wrap: wrap;
