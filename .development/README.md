@@ -6,6 +6,7 @@ Work after the first build (`PLAN.md`). Each phase ships on its own: `pnpm check
 |---|---|---|
 | 1 | [Offline support](01-offline.md) | built, manual checks and Caddy headers open |
 | 2 | [All Bundesländer](02-states.md) | built, 460 questions verified, manual checks open |
+| 3 | [Search highlighting](03-search.md) | planned |
 
 Phase 1 comes first because phase 2 makes the catalogue bigger (460 questions, more pictures), and the offline cache must cover all of it. Phase 2 then only adds files to an offline cache that already works.
 

@@ -236,8 +236,10 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
    - **Schwächste 10 Fragen** (lowest box, then highest error rate). Click → practice that question.
    - Buttons: **Üben**, **Schwache Fragen üben**, **Probeprüfung**, **Einstellungen**.
 3. **Alle Fragen** (`/p/fragen`, header link "Fragen")
-   - Table of all questions (Nr., text), one search box over number, question and answer texts
-     (case, umlauts and ae/oe/ue/ss spellings ignored), each row opens the question page.
+   - Table of the questions of one state (her own by default, any of the 16 can be chosen for browsing),
+     one search box over number, question and answer texts (case, umlauts and ae/oe/ue/ss spellings ignored).
+   - A row opens in place and shows the four answers (never the key) or pictures, with "Beantworten" to the question page.
+   - Last column "Dein Stand": right/total answers and Unsicher / Gemeistert, from her own progress.
 4. **Probeprüfung** (mock exam)
    - 33 questions: 30 random general + 3 random NRW, shuffled. 60:00 countdown.
    - No feedback during the exam. She can move back and forth and change answers. "Abgeben" button.

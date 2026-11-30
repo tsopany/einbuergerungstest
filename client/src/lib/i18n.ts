@@ -102,7 +102,10 @@ const de = {
 		count: '{shown} von {total} Fragen',
 		none: 'Keine Frage gefunden.',
 		id: 'Nr.',
-		question: 'Frage'
+		question: 'Frage',
+		showFor: 'Fragen anzeigen für',
+		stats: 'Dein Stand',
+		answer: 'Beantworten'
 	},
 	login: {
 		title: 'Anmelden',

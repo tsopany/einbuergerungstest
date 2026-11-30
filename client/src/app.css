@@ -68,6 +68,63 @@ a:focus-visible {
 	text-decoration: none;
 	font-size: 13px;
 }
+.question-list .text {
+	text-align: left;
+	cursor: pointer;
+}
+.question-list .detail td {
+	padding-bottom: 16px;
+}
+.answers {
+	margin: 4px 0 12px;
+	padding-left: 20px;
+}
+.answers li {
+	margin: 4px 0;
+}
+.answers.pictures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+}
+.answers .question-image,
+.detail .question-image {
+	max-width: 100%;
+	max-height: 80px;
+}
+.search,
+.state-select select {
+	box-sizing: border-box;
+	padding: 10px 14px;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font: inherit;
+	font-size: 13px;
+	line-height: var(--line-height);
+	height: calc(22px + 13px * var(--line-height));
+}
+.state-select select {
+	appearance: none;
+	padding-right: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230a0a0a' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 16px center;
+}
+:root[data-theme='dark'] .state-select select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ededed' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) .state-select select {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23ededed' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+	}
+}
+.search:focus-visible,
+.state-select select:focus-visible {
+	outline: 1.5px solid var(--fg);
+	outline-offset: 2px;
+}
 .ghost:hover {
 	border-color: var(--fg);
 }
@@ -155,7 +212,8 @@ a:focus-visible {
 	vertical-align: top;
 	border-bottom: 1px solid var(--line);
 }
-.question-list .id {
+.question-list .id,
+.question-list .progress-cell {
 	white-space: nowrap;
 }
 .who-bar {
