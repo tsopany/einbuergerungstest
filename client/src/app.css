@@ -326,6 +326,17 @@ a:focus-visible {
 	vertical-align: top;
 	border-bottom: 1px solid var(--line);
 }
+.part {
+	margin: 24px 0 8px;
+	font-size: 1.1em;
+}
+.pager {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 16px;
+}
 .question-list .id,
 .question-list .progress-cell {
 	white-space: nowrap;
@@ -416,7 +427,6 @@ a:focus-visible {
 .question-link {
 	display: flex;
 	align-items: center;
-	min-height: var(--tap);
 	color: inherit;
 	text-decoration: underline;
 	text-decoration-color: var(--line);
@@ -576,18 +586,20 @@ a:focus-visible {
 .number {
 	min-height: var(--tap);
 }
-button.link {
-	min-height: var(--tap);
-}
-.list li {
-	min-height: var(--tap);
-	align-items: center;
-}
 
 @media (max-width: 1024px) {
 	.main,
 	.main.wide {
 		max-width: none;
+	}
+	button.link,
+	.question-link,
+	.list .report {
+		min-height: var(--tap);
+	}
+	.list li {
+		min-height: var(--tap);
+		align-items: center;
 	}
 }
 
@@ -677,5 +689,4 @@ button.link {
 .list .report {
 	display: inline-flex;
 	align-items: center;
-	min-height: var(--tap);
 }

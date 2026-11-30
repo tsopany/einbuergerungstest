@@ -115,10 +115,15 @@ const de = {
 		none: 'Keine Frage gefunden.',
 		id: 'Nr.',
 		question: 'Frage',
+		general: 'Allgemeine Fragen',
 		showFor: 'Fragen anzeigen für',
 		answerHit: 'Treffer in Antworten',
 		stats: 'Dein Stand',
-		answer: 'Beantworten'
+		answer: 'Beantworten',
+		pager: 'Seitenwahl',
+		page: 'Seite {page} von {pages}',
+		prev: 'Zurück',
+		next: 'Weiter'
 	},
 	login: {
 		title: 'Anmelden',

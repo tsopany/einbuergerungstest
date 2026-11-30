@@ -22,6 +22,11 @@ async function mountList(state?: 'BY', path = '/p/fragen') {
 	if (state) useAuthStore().user = {id: 'u1', email: 'me@example.com', state};
 	return mountWith(pinia, path);
 }
+const general = (wrapper: Awaited<ReturnType<typeof mountList>>): string[] =>
+	wrapper
+		.findAll('table')[0]
+		.findAll('.id')
+		.map((cell) => cell.text());
 const ids = (wrapper: Awaited<ReturnType<typeof mountList>>): string[] => wrapper.findAll('.id').map((cell) => cell.text());
 
 describe('Questions', () => {
@@ -30,8 +35,10 @@ describe('Questions', () => {
 		expect(wrapper.find('.load-failed').exists()).toBe(false);
 		expect(wrapper.find('.state-select span').text()).toBe('Fragen anzeigen für');
 		const all = ids(wrapper);
-		expect(all).toHaveLength(310);
-		expect(all[0]).toBe('1');
+		expect(wrapper.findAll('table')).toHaveLength(2);
+		expect(general(wrapper)).toHaveLength(20);
+		expect(all).toHaveLength(30);
+		expect(all[19]).toBe('20');
 		expect(all.at(-1)).toBe('NW-10');
 		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
 		expect(wrapper.find('.detail').exists()).toBe(false);
@@ -119,7 +126,7 @@ describe('Questions', () => {
 
 	it('lists the questions of the chosen state, not of the default one', async () => {
 		const all = ids(await mountList('BY'));
-		expect(all).toHaveLength(310);
+		expect(all).toHaveLength(30);
 		expect(all.at(-1)).toBe('BY-10');
 		expect(all.some((id) => id.startsWith('NW-'))).toBe(false);
 	});
@@ -127,9 +134,8 @@ describe('Questions', () => {
 	it('shows the questions of another state without changing her own state', async () => {
 		const wrapper = await mountList('BY');
 		await wrapper.find('.state-select select').setValue('HH');
-		const all = ids(wrapper);
-		expect(all).toHaveLength(310);
-		expect(all.at(-1)).toBe('HH-10');
+		expect(ids(wrapper)).toHaveLength(30);
+		expect(ids(wrapper).at(-1)).toBe('HH-10');
 		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
 		expect(useAuthStore().user?.state).toBe('BY');
 		await wrapper.find('.search').setValue('Hamburg');
@@ -172,7 +178,7 @@ describe('Questions', () => {
 		stubApi({'GET /api/answers': fail(500)});
 		const wrapper = await mountWith(signedIn());
 		await flushPromises();
-		expect(ids(wrapper)).toHaveLength(310);
+		expect(ids(wrapper)).toHaveLength(30);
 		expect(wrapper.find('.unseen').exists()).toBe(true);
 		expect(wrapper.find('.load-failed').attributes('role')).toBe('alert');
 		expect(wrapper.find('.load-failed').text()).toBe('Dein Fortschritt konnte nicht geladen werden.');
@@ -250,7 +256,7 @@ describe('Questions', () => {
 		expect(wrapper.router.currentRoute.value.query).toEqual({s: 'HH', o: id});
 		await wrapper.find('.state-select select').setValue('BY');
 		await flushPromises();
-		expect(wrapper.router.currentRoute.value.query).toEqual({});
+		expect(wrapper.router.currentRoute.value.query).toEqual({o: id});
 		expect(wrapper.router.options.history.state.position).toBe(position);
 	});
 
@@ -271,13 +277,17 @@ describe('Questions', () => {
 		expect((wrapper.find('.search').element as HTMLInputElement).value).toBe('');
 	});
 
-	it('closes the open question when another state is chosen', async () => {
+	it('closes an open question of the old state when another state is chosen, and keeps an open general one', async () => {
 		const wrapper = await mountList('BY');
-		await wrapper.find('.item .text').trigger('click');
+		await wrapper.findAll('table')[1].find('.item .text').trigger('click');
 		await wrapper.find('.state-select select').setValue('HH');
 		await flushPromises();
 		expect(wrapper.find('.detail').exists()).toBe(false);
 		expect(wrapper.router.currentRoute.value.query).toEqual({s: 'HH'});
+		await wrapper.find('.item .text').trigger('click');
+		await wrapper.find('.state-select select').setValue('BY');
+		await flushPromises();
+		expect(wrapper.find('.detail').attributes('id')).toBe('detail-1');
 	});
 
 	it('needs every word and says so when nothing matches', async () => {
@@ -287,7 +297,7 @@ describe('Questions', () => {
 		expect(wrapper.find('table').exists()).toBe(false);
 		expect(wrapper.find('.count').text()).toBe('0 von 310 Fragen');
 		await wrapper.find('.search').setValue('');
-		expect(ids(wrapper)).toHaveLength(310);
+		expect(ids(wrapper)).toHaveLength(30);
 	});
 });
 
@@ -316,5 +326,96 @@ describe('Questions address changes', () => {
 		const wrapper = await mountList();
 		await wrapper.find('.search').setValue('bild');
 		expect(ids(wrapper)).not.toContain('21');
+	});
+});
+
+describe('Questions paging', () => {
+	const status = (wrapper: Awaited<ReturnType<typeof mountList>>) => wrapper.find('.pager [role=status]').text();
+
+	it('shows 20 questions at a time, with the page and the count of all', async () => {
+		const wrapper = await mountList();
+		expect(general(wrapper)).toHaveLength(20);
+		expect(status(wrapper)).toBe('Seite 1 von 15');
+		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
+		expect(wrapper.find('.prev').attributes('disabled')).toBeDefined();
+		expect(wrapper.find('.next').attributes('disabled')).toBeUndefined();
+	});
+
+	it('moves between pages, closes an open question and keeps the page in the address', async () => {
+		const wrapper = await mountList();
+		await wrapper.find('.item .text').trigger('click');
+		await wrapper.find('.next').trigger('click');
+		await flushPromises();
+		expect(ids(wrapper)[0]).toBe('21');
+		expect(status(wrapper)).toBe('Seite 2 von 15');
+		expect(wrapper.find('.detail').exists()).toBe(false);
+		expect(wrapper.router.currentRoute.value.query).toEqual({p: '2'});
+		await wrapper.find('.prev').trigger('click');
+		await flushPromises();
+		expect(ids(wrapper)[0]).toBe('1');
+		expect(wrapper.router.currentRoute.value.query).toEqual({});
+	});
+
+	it('ends on the last page with no way forward', async () => {
+		const wrapper = await mountList('BY', '/p/fragen?p=15');
+		expect(general(wrapper)).toHaveLength(20);
+		expect(wrapper.find('.next').attributes('disabled')).toBeDefined();
+	});
+
+	it('goes back to the first page when the search changes', async () => {
+		const wrapper = await mountList('BY', '/p/fragen?p=3');
+		await wrapper.find('.search').setValue('Wahl');
+		await flushPromises();
+		expect(ids(wrapper)).not.toHaveLength(0);
+		expect(wrapper.router.currentRoute.value.query.p).toBeUndefined();
+	});
+
+	it('shows no pager for one page and clamps a page that does not exist', async () => {
+		const few = await mountList(undefined, '/p/fragen?q=Wappen');
+		expect(few.find('.pager').exists()).toBe(false);
+		const far = await mountList(undefined, '/p/fragen?p=99');
+		expect(status(far)).toBe('Seite 15 von 15');
+		const bad = await mountList(undefined, '/p/fragen?p=abc');
+		expect(status(bad)).toBe('Seite 1 von 15');
+	});
+
+	it('filters both tables with the one search and puts the state choice between them', async () => {
+		const wrapper = await mountList('BY');
+		const children = [...wrapper.find('main').element.children].map((element) => element.tagName + '.' + element.className);
+		expect(children.indexOf('LABEL.state-select')).toBeGreaterThan(children.indexOf('TABLE.question-list'));
+		expect(children.lastIndexOf('TABLE.question-list')).toBeGreaterThan(children.indexOf('LABEL.state-select'));
+		await wrapper.find('.search').setValue('BY-3');
+		await flushPromises();
+		const tables = wrapper.findAll('table');
+		expect(tables.length + wrapper.findAll('.none').length).toBe(2);
+		expect(ids(wrapper)).toContain('BY-3');
+		await wrapper.find('.search').setValue('Landtag');
+		await flushPromises();
+		expect(ids(wrapper).length).toBeGreaterThan(0);
+	});
+
+	it('keeps the page of the general questions when another state is chosen', async () => {
+		const wrapper = await mountList('BY', '/p/fragen?p=3');
+		await wrapper.find('.state-select select').setValue('HH');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('41');
+		expect(wrapper.router.currentRoute.value.query).toEqual({s: 'HH', p: '3'});
+	});
+
+	it('opens the page of a general question named in the address without a page', async () => {
+		const wrapper = await mountList('BY', '/p/fragen?o=45');
+		expect(general(wrapper)[0]).toBe('41');
+		expect(wrapper.find('.detail').attributes('id')).toBe('detail-45');
+		await wrapper.router.push('/p/fragen?o=2');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('1');
+		expect(wrapper.find('.detail').attributes('id')).toBe('detail-2');
+	});
+
+	it('gives each table a heading of its own, the state table named after the state', async () => {
+		const wrapper = await mountList('BY');
+		expect(wrapper.findAll('h2.part').map((heading) => heading.text())).toEqual(['Allgemeine Fragen', 'Bayern']);
+		await wrapper.find('.state-select select').setValue('HH');
+		expect(wrapper.findAll('h2.part')[1].text()).toBe('Hamburg');
 	});
 });
