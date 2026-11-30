@@ -414,6 +414,9 @@ a:focus-visible {
 	border-bottom: 1px solid var(--line);
 }
 .question-link {
+	display: flex;
+	align-items: center;
+	min-height: var(--tap);
 	color: inherit;
 	text-decoration: underline;
 	text-decoration-color: var(--line);
