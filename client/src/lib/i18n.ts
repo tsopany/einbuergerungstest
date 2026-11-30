@@ -2,7 +2,7 @@ import {createI18n} from 'vue-i18n';
 
 const de = {
 	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert'},
-	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
+	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', questions: 'Fragen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
 	loading: 'Lädt …',
 	retry: 'Erneut versuchen',
 	home: {
@@ -86,6 +86,14 @@ const de = {
 		deleteConfirm: 'Ja, Konto löschen',
 		cancel: 'Abbrechen',
 		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.'
+	},
+	questions: {
+		title: 'Alle Fragen',
+		search: 'In Fragen und Antworten suchen',
+		count: '{shown} von {total} Fragen',
+		none: 'Keine Frage gefunden.',
+		id: 'Nr.',
+		question: 'Frage'
 	},
 	login: {
 		title: 'Anmelden',

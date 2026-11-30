@@ -8,6 +8,7 @@ import Legal from './views/Legal.vue';
 import Login from './views/Login.vue';
 import NotFound from './views/NotFound.vue';
 import Question from './views/Question.vue';
+import Questions from './views/Questions.vue';
 import Settings from './views/Settings.vue';
 
 export const routes: RouteRecordRaw[] = [
@@ -17,6 +18,7 @@ export const routes: RouteRecordRaw[] = [
 	{path: '/p/pruefung', name: 'exam', component: Exam, meta: {auth: true}},
 	{path: '/p/pruefung/:id', name: 'exam-report', component: ExamReport, props: true, meta: {auth: true}},
 	{path: '/p/einstellungen', name: 'settings', component: Settings, meta: {auth: true}},
+	{path: '/p/fragen', name: 'questions', component: Questions, meta: {auth: true}},
 	{path: '/p/legal', name: 'legal', component: Legal},
 	{path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound}
 ];

@@ -8,6 +8,7 @@
 		<nav class="mono" :aria-label="t('nav.label')">
 			<router-link class="link legal" to="/p/legal">{{ t('nav.legal') }}</router-link>
 			<template v-if="auth.user">
+				<router-link class="link questions" to="/p/fragen">{{ t('nav.questions') }}</router-link>
 				<router-link class="link settings" to="/p/einstellungen">{{ t('nav.settings') }}</router-link>
 				<button class="link signout" type="button" @click="signOut">{{ t('nav.signOut') }}</button>
 			</template>
