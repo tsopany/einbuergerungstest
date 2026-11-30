@@ -236,11 +236,12 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
    - **Schwächste 10 Fragen** (lowest box, then highest error rate). Click → practice that question.
    - Buttons: **Üben**, **Schwache Fragen üben**, **Probeprüfung**, **Einstellungen**.
 3. **Alle Fragen** (`/p/fragen`, header link "Fragen")
-   - Table of the questions of one state (her own by default, any of the 16 can be chosen for browsing),
-     one search box over number, question and answer texts (case, umlauts and ae/oe/ue/ss spellings ignored).
+   - Two tables: the 300 general questions, 20 per page (Zurück / Weiter), and below them the 10 questions of one
+     state (her own by default; a select between the two tables chooses any of the 16 for browsing).
+     One search box filters both tables, over number, question and answer texts (case, umlauts and ae/oe/ue/ss spellings ignored).
    - A row opens in place and shows the four answers (never the key) or pictures, with "Beantworten" to the question page.
    - Search words are highlighted in the number, question and opened answers; a row whose match is only in the answers says "Treffer in Antworten".
-   - Search, state and open row stay in the address (`?q=`, `?s=`, `?o=`), so "Beantworten" and back return to the same list.
+   - Search, state and open row stay in the address (`?q=`, `?s=`, `?o=`, `?p=`), so "Beantworten" and back return to the same list.
    - Last column "Dein Stand": right/total answers and Unsicher / Gemeistert, from her own progress.
 4. **Probeprüfung** (mock exam)
    - 33 questions: 30 random general + 3 random NRW, shuffled. 60:00 countdown.

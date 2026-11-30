@@ -11,7 +11,7 @@
 
 ## Where things stand
 
-- `client/src/views/Questions.vue` holds the whole feature: a list of the chosen state's questions (any of the 16 can be browsed), one search box, a "Dein Stand" column, and a row that expands to show the four options (or pictures) and a "Beantworten" button. The correct answer is never shown there, on purpose.
+- `client/src/views/Questions.vue` holds the whole feature: two tables (the 300 general questions, 20 per page, and the 10 of the chosen state, any of the 16 can be browsed), one search box for both, a "Dein Stand" column, and a row that expands to show the four options (or pictures) and a "Beantworten" button. The correct answer is never shown there, on purpose.
 - The search folds text with `fold()`: normalize NFC, lower case, `ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, then NFD with accents removed. A match is every word found in `fold(id + text + options)`.
 - The folded string is **not the same length** as the original ("Bürger" becomes "buerger", one character longer), so a hit position in the folded text is not a position in the shown text.
 
@@ -74,7 +74,7 @@
 
 ## Built later: keep the list when coming back from "Beantworten"
 
-- `/p/fragen` keeps `?q=` (search), `?s=` (state, only when it differs from her own) and `?o=` (open question) in the address with `router.replace`, so no history entries are added. The view reads them when it opens, and ignores a state or question that does not exist or a repeated `q`. Choosing another state closes the open question.
+- `/p/fragen` keeps `?q=` (search), `?s=` (state, only when it differs from her own), `?o=` (open question) and `?p=` (page of the general table, only above 1) in the address with `router.replace`, so no history entries are added. The view reads them when it opens and when the address changes, and ignores a state or question that does not exist or a repeated `q`. An `?o=` without `?p=` opens the page that holds that question. Choosing another state closes an open question of the old state only; a new search goes back to page 1 and keeps the open question in view or closes it if it no longer matches.
 - `scrollBehavior` returns the saved position on back, so the list comes back at the same place.
 
 ## Risks

@@ -27,10 +27,11 @@ const general = (wrapper: Awaited<ReturnType<typeof mountList>>): string[] =>
 		.findAll('table')[0]
 		.findAll('.id')
 		.map((cell) => cell.text());
+const shownCount = (wrapper: Awaited<ReturnType<typeof mountList>>): number => Number(/^(\d+) von/.exec(wrapper.find('.count').text())![1]);
 const ids = (wrapper: Awaited<ReturnType<typeof mountList>>): string[] => wrapper.findAll('.id').map((cell) => cell.text());
 
 describe('Questions', () => {
-	it('lists the 310 questions with id and text, none expanded', async () => {
+	it('lists the first 20 general questions and the 10 of the state, with id and text, none expanded', async () => {
 		const wrapper = await mountList();
 		expect(wrapper.find('.load-failed').exists()).toBe(false);
 		expect(wrapper.find('.state-select span').text()).toBe('Fragen anzeigen für');
@@ -40,7 +41,7 @@ describe('Questions', () => {
 		expect(all).toHaveLength(30);
 		expect(all[19]).toBe('20');
 		expect(all.at(-1)).toBe('NW-10');
-		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
+		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen · Seite 1 von 15');
 		expect(wrapper.find('.detail').exists()).toBe(false);
 		expect(wrapper.find('.text').text()).toContain('offen etwas gegen die Regierung sagen');
 	});
@@ -84,14 +85,16 @@ describe('Questions', () => {
 		const wrapper = await mountList();
 		await wrapper.find('.search').setValue('MEINUNGSFREIHEIT');
 		expect(ids(wrapper)).toContain('1');
-		expect(ids(wrapper).length).toBeLessThan(310);
+		expect(shownCount(wrapper)).toBeLessThan(310);
 		await wrapper.find('.search').setValue('regierung sagen');
 		expect(ids(wrapper)).toContain('1');
 		await wrapper.find('.search').setValue('buerger');
 		const typedWithUe = ids(wrapper);
-		expect(typedWithUe.length).toBeGreaterThan(1);
+		const count = shownCount(wrapper);
+		expect(count).toBeGreaterThan(1);
 		await wrapper.find('.search').setValue('Bürger');
 		expect(ids(wrapper)).toEqual(typedWithUe);
+		expect(shownCount(wrapper)).toBe(count);
 	});
 
 	it('finds a question by its number, and a decomposed umlaut like a normal one', async () => {
@@ -102,9 +105,11 @@ describe('Questions', () => {
 		expect(ids(wrapper)).toContain('130');
 		await wrapper.find('.search').setValue('Bu\u0308rger');
 		const composed = ids(wrapper);
+		const count = shownCount(wrapper);
 		await wrapper.find('.search').setValue('Bürger');
-		expect(composed.length).toBeGreaterThan(1);
+		expect(count).toBeGreaterThan(1);
 		expect(ids(wrapper)).toEqual(composed);
+		expect(shownCount(wrapper)).toBe(count);
 	});
 
 	it.each([
@@ -136,7 +141,7 @@ describe('Questions', () => {
 		await wrapper.find('.state-select select').setValue('HH');
 		expect(ids(wrapper)).toHaveLength(30);
 		expect(ids(wrapper).at(-1)).toBe('HH-10');
-		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
+		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen · Seite 1 von 15');
 		expect(useAuthStore().user?.state).toBe('BY');
 		await wrapper.find('.search').setValue('Hamburg');
 		expect(ids(wrapper).some((id) => id.startsWith('HH-'))).toBe(true);
@@ -253,10 +258,10 @@ describe('Questions', () => {
 		expect(wrapper.router.currentRoute.value.query).toEqual({q: 'Wappen', s: 'HH', o: id});
 		await wrapper.find('.search').setValue('');
 		await flushPromises();
-		expect(wrapper.router.currentRoute.value.query).toEqual({s: 'HH', o: id});
+		expect(wrapper.router.currentRoute.value.query).toEqual({s: 'HH', o: id, p: '2'});
 		await wrapper.find('.state-select select').setValue('BY');
 		await flushPromises();
-		expect(wrapper.router.currentRoute.value.query).toEqual({o: id});
+		expect(wrapper.router.currentRoute.value.query).toEqual({o: id, p: '2'});
 		expect(wrapper.router.options.history.state.position).toBe(position);
 	});
 
@@ -330,13 +335,13 @@ describe('Questions address changes', () => {
 });
 
 describe('Questions paging', () => {
-	const status = (wrapper: Awaited<ReturnType<typeof mountList>>) => wrapper.find('.pager [role=status]').text();
+	const status = (wrapper: Awaited<ReturnType<typeof mountList>>) => wrapper.find('.pager .page-info').text();
 
 	it('shows 20 questions at a time, with the page and the count of all', async () => {
 		const wrapper = await mountList();
 		expect(general(wrapper)).toHaveLength(20);
 		expect(status(wrapper)).toBe('Seite 1 von 15');
-		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen');
+		expect(wrapper.find('.count').text()).toBe('310 von 310 Fragen · Seite 1 von 15');
 		expect(wrapper.find('.prev').attributes('disabled')).toBeDefined();
 		expect(wrapper.find('.next').attributes('disabled')).toBeUndefined();
 	});
@@ -387,8 +392,9 @@ describe('Questions paging', () => {
 		await wrapper.find('.search').setValue('BY-3');
 		await flushPromises();
 		const tables = wrapper.findAll('table');
-		expect(tables.length + wrapper.findAll('.none').length).toBe(2);
-		expect(ids(wrapper)).toContain('BY-3');
+		expect(tables).toHaveLength(1);
+		expect(wrapper.findAll('.none')).toHaveLength(1);
+		expect(ids(wrapper)).toEqual(['BY-3']);
 		await wrapper.find('.search').setValue('Landtag');
 		await flushPromises();
 		expect(ids(wrapper).length).toBeGreaterThan(0);
@@ -417,5 +423,49 @@ describe('Questions paging', () => {
 		expect(wrapper.findAll('h2.part').map((heading) => heading.text())).toEqual(['Allgemeine Fragen', 'Bayern']);
 		await wrapper.find('.state-select select').setValue('HH');
 		expect(wrapper.findAll('h2.part')[1].text()).toBe('Hamburg');
+	});
+
+	it('keeps an open question visible while typing, or closes it when it no longer matches', async () => {
+		const wrapper = await mountList('BY', '/p/fragen?p=3&o=45');
+		expect(wrapper.find('.detail').attributes('id')).toBe('detail-45');
+		await wrapper.find('.search').setValue('');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('41');
+		expect(wrapper.find('.detail').exists()).toBe(true);
+		await wrapper.find('.search').setValue('xyzzy');
+		await flushPromises();
+		expect(wrapper.find('.detail').exists()).toBe(false);
+		expect(wrapper.router.currentRoute.value.query).toEqual({q: 'xyzzy'});
+	});
+
+	it('keeps an open state question when the page changes', async () => {
+		const wrapper = await mountList('BY');
+		await wrapper.findAll('table')[1].find('.item .text').trigger('click');
+		await wrapper.find('.next').trigger('click');
+		await flushPromises();
+		expect(wrapper.find('.detail').attributes('id')).toBe('detail-BY-1');
+	});
+
+	it('moves the focus to the heading of the general questions when the page changes', async () => {
+		const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+		const wrapper = await mountList();
+		await wrapper.find('.next').trigger('click');
+		await flushPromises();
+		expect(focus.mock.contexts.at(-1)).toBe(wrapper.find('h2.part').element);
+		focus.mockRestore();
+	});
+
+	it('takes the page from the address when it changes, and does not move an explicit page to the open question', async () => {
+		const wrapper = await mountList('BY');
+		await wrapper.router.push('/p/fragen?p=4');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('61');
+		await wrapper.router.push('/p/fragen?o=45');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('41');
+		await wrapper.router.push('/p/fragen?p=1&o=45');
+		await flushPromises();
+		expect(general(wrapper)[0]).toBe('1');
+		expect(wrapper.find('.detail').exists()).toBe(false);
 	});
 });

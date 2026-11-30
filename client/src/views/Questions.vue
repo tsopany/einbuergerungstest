@@ -3,17 +3,19 @@
 		<AppHeader />
 		<main class="main wide">
 			<h1>{{ t('questions.title') }}</h1>
-			<input v-model="search" class="search" type="search" :placeholder="t('questions.search')" :aria-label="t('questions.search')" />
+			<input class="search" type="search" :value="search" :placeholder="t('questions.search')" :aria-label="t('questions.search')" @input="onSearch" />
 			<p v-if="loadFailed" class="err load-failed" role="alert">{{ t('home.loadFailed') }}</p>
-			<p class="muted count mono" role="status">{{ t('questions.count', {shown: shown.length, total: ids.length}) }}</p>
-			<template v-for="(part, partIndex) in parts" :key="part.key">
-				<label v-if="partIndex === 1" class="state-select">
+			<p class="muted count mono" role="status">
+				{{ t('questions.count', {shown: shown.length, total: ids.length}) }}{{ pages > 1 ? ` · ${t('questions.page', {page: current, pages})}` : '' }}
+			</p>
+			<template v-for="part in parts" :key="part.key">
+				<h2 :ref="heading(part.key)" class="part" tabindex="-1">{{ part.title }}</h2>
+				<label v-if="part.key === 'state'" class="state-select">
 					<span>{{ t('questions.showFor') }}</span>
 					<select v-model="state">
 						<option v-for="entry in STATES" :key="entry.code" :value="entry.code">{{ entry.name }}</option>
 					</select>
 				</label>
-				<h2 class="part">{{ part.title }}</h2>
 				<p v-if="!part.rows.length" class="muted none">{{ t('questions.none') }}</p>
 				<table v-else class="question-list">
 					<thead>
@@ -72,7 +74,7 @@
 				</table>
 				<nav v-if="part.key === 'general' && pages > 1" class="pager" :aria-label="t('questions.pager')">
 					<button class="ghost prev" type="button" :disabled="current === 1" @click="go(current - 1)">{{ t('questions.prev') }}</button>
-					<span class="mono muted" role="status">{{ t('questions.page', {page: current, pages}) }}</span>
+					<span class="page-info mono muted" aria-hidden="true">{{ t('questions.page', {page: current, pages}) }}</span>
 					<button class="ghost next" type="button" :disabled="current === pages" @click="go(current + 1)">{{ t('questions.next') }}</button>
 				</nav>
 			</template>
@@ -81,7 +83,7 @@
 </template>
 
 <script setup lang="ts">
-	import {computed, onMounted, ref, watch} from 'vue';
+	import {computed, nextTick, onMounted, ref, watch} from 'vue';
 	import {useI18n} from 'vue-i18n';
 	import {useRoute, useRouter} from 'vue-router';
 
@@ -104,13 +106,24 @@
 	const listPath = route.path;
 	const here = (): boolean => route.path === listPath;
 	const asked = (name: string): string => (typeof route.query[name] === 'string' ? (route.query[name] as string) : '');
-	const search = ref(asked('q'));
-	const state = ref<StateCode>(isStateCode(asked('s')) ? (asked('s') as StateCode) : own);
-	const ids = computed(() => questionIds(state.value));
 	const PAGE_SIZE = 20;
-	const asPage = (): number => Math.max(1, Number.parseInt(asked('p'), 10) || 1);
-	const page = ref(asPage());
-	const open = ref<string | null>(ids.value.includes(asked('o')) ? asked('o') : null);
+
+	function read() {
+		const chosen = isStateCode(asked('s')) ? (asked('s') as StateCode) : own;
+		return {
+			search: asked('q'),
+			state: chosen,
+			page: Math.max(1, Number.parseInt(asked('p'), 10) || 1),
+			open: questionIds(chosen).includes(asked('o')) ? asked('o') : null
+		};
+	}
+
+	const start = read();
+	const search = ref(start.search);
+	const state = ref<StateCode>(start.state);
+	const page = ref(start.page);
+	const open = ref<string | null>(start.open);
+	const ids = computed(() => questionIds(state.value));
 	const toggle = (id: string): void => {
 		open.value = open.value === id ? null : id;
 	};
@@ -122,39 +135,6 @@
 		},
 		{flush: 'sync'}
 	);
-
-	watch(
-		search,
-		() => {
-			page.value = 1;
-		},
-		{flush: 'sync'}
-	);
-
-	const wanted = (): Record<string, string> => {
-		const query: Record<string, string> = {};
-		if (search.value) query.q = search.value;
-		if (state.value !== own) query.s = state.value;
-		if (open.value) query.o = open.value;
-		if (current.value > 1) query.p = String(current.value);
-		return query;
-	};
-
-	watch(
-		() => route.query,
-		(query) => {
-			if (!here() || JSON.stringify(query) === JSON.stringify(wanted())) return;
-			search.value = asked('q');
-			state.value = isStateCode(asked('s')) ? (asked('s') as StateCode) : own;
-			page.value = asPage();
-			open.value = ids.value.includes(asked('o')) ? asked('o') : null;
-			showOpen();
-		}
-	);
-
-	watch([search, state, open, page], () => {
-		if (here()) void router.replace({query: wanted()});
-	});
 
 	const loadFailed = ref(false);
 
@@ -185,11 +165,58 @@
 	const pages = computed(() => Math.max(1, Math.ceil(generalShown.value.length / PAGE_SIZE)));
 	const current = computed(() => Math.min(page.value, pages.value));
 
-	function go(target: number): void {
-		open.value = null;
-		page.value = target;
-		window.scrollTo({top: 0});
+	function showOpen(): void {
+		if (!open.value) return;
+		const at = generalShown.value.findIndex((question) => question.id === open.value);
+		if (at >= 0) page.value = Math.floor(at / PAGE_SIZE) + 1;
+		else if (!stateShown.value.some((question) => question.id === open.value)) open.value = null;
 	}
+
+	if (!asked('p')) showOpen();
+
+	function onSearch(event: Event): void {
+		search.value = (event.target as HTMLInputElement).value;
+		page.value = 1;
+		showOpen();
+	}
+
+	const generalHeading = ref<HTMLElement | null>(null);
+	const heading = (key: string) => (element: unknown) => {
+		if (key === 'general') generalHeading.value = element as HTMLElement | null;
+	};
+
+	async function go(target: number): Promise<void> {
+		if (generalShown.value.some((question) => question.id === open.value)) open.value = null;
+		page.value = target;
+		await nextTick();
+		generalHeading.value?.focus();
+	}
+
+	const wanted = (): Record<string, string> => {
+		const query: Record<string, string> = {};
+		if (search.value) query.q = search.value;
+		if (state.value !== own) query.s = state.value;
+		if (open.value) query.o = open.value;
+		if (current.value > 1) query.p = String(current.value);
+		return query;
+	};
+
+	watch(
+		() => route.query,
+		(query) => {
+			if (!here() || JSON.stringify(query) === JSON.stringify(wanted())) return;
+			const next = read();
+			search.value = next.search;
+			state.value = next.state;
+			page.value = next.page;
+			open.value = next.open;
+			if (!asked('p')) showOpen();
+		}
+	);
+
+	watch([search, state, open, page], () => {
+		if (here()) void router.replace({query: wanted()});
+	});
 
 	const toRows = (questions: Question[]) =>
 		questions.map((question) => ({
@@ -197,13 +224,6 @@
 			stats: progress.states.get(question.id),
 			hidden: hiddenHit(question.id, question.text, isPictureOptions(question) ? [] : question.options, words.value)
 		}));
-
-	function showOpen(): void {
-		const at = generalShown.value.findIndex((question) => question.id === open.value);
-		if (!asked('p') && at >= 0) page.value = Math.floor(at / PAGE_SIZE) + 1;
-	}
-
-	showOpen();
 
 	const parts = computed(() => [
 		{key: 'general', title: t('questions.general'), rows: toRows(generalShown.value.slice((current.value - 1) * PAGE_SIZE, current.value * PAGE_SIZE))},

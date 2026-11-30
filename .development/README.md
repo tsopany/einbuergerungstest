@@ -8,6 +8,7 @@ Work after the first build (`PLAN.md`). Each phase ships on its own: `pnpm check
 | 2 | [All Bundesländer](02-states.md) | built, 460 questions verified, manual checks done |
 | 3 | [Search highlighting](03-search.md) | built |
 | 4 | [Mobile and tablet layout](04-layout.md) | built, checked at 375, 390 and 768 px |
+| 5 | Question list paging | built (20 per page, state questions in a second table); described in `03-search.md`, no phase file |
 
 Phase 1 comes first because phase 2 makes the catalogue bigger (460 questions, more pictures), and the offline cache must cover all of it. Phase 2 then only adds files to an offline cache that already works.
 
