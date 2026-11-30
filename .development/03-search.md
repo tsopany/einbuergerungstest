@@ -30,7 +30,7 @@
 
 ## Steps
 
-### 3.1 A `lib/search.ts` helper
+### 3.1 A `lib/search.ts` helper (done)
 
 - `fold(text)` returns `{folded, starts}`: the folded text and, for each original character index, the index in the folded text where it begins. `fold` for the query only needs the folded string.
 - `highlight(text, words)` returns `{text, mark}[]` pieces: finds every word in the folded text, maps each hit back through `starts` to a range in the original, merges overlapping and touching ranges, and cuts the original text at the ranges.
@@ -44,7 +44,7 @@
   - no hits gives one unmarked piece, and an empty query gives the text unchanged;
   - a query made of marks or regex characters (`.*`, `(`) finds nothing and breaks nothing.
 
-### 3.2 Show it in the list
+### 3.2 Show it in the list (done)
 
 - `Questions.vue`:
   - the question text, the id cell and (when a row is open) every option render through `highlight`, with the pieces as `<mark>` or plain text;
@@ -60,10 +60,22 @@
   - the highlight never produces markup from a search like `<b>`;
   - an empty search shows no `<mark>` and no note.
 
-### 3.3 Docs
+### 3.3 Docs (done)
 
 - `PLAN.md` §5, screen 3 ("Alle Fragen"): one line on highlighting and the note.
 - `.development/README.md`: add the row.
+
+## Built
+
+- `client/src/lib/search.ts`: `fold` (with a start position for every original character, cached), `queryWords`, `highlight`, `matches`, `hiddenHit`. `client/src/components/Highlight.vue` renders the pieces as `<mark>` or plain text. `Questions.vue` uses it for the number, the question text and the options of an open row, and shows `.hidden-hit` ("Treffer in Antworten"). `mark` colour is the `--mark` token (light and dark).
+- A hit in a picture question's "Bild n" options never gives the note, because those options are not shown as text.
+- Deviations from the plan: the plan's `where()` helper became `hiddenHit()`, since the view only needed that one answer. The spelling cases moved into `test/lib/search.spec.ts`.
+- `pnpm check` green (api 177, client 364). Checked by hand in the browser (demo mode), light and dark.
+
+## Built later: keep the list when coming back from "Beantworten"
+
+- `/p/fragen` keeps `?q=` (search), `?s=` (state, only when it differs from her own) and `?o=` (open question) in the address with `router.replace`, so no history entries are added. The view reads them when it opens, and ignores a state or question that does not exist or a repeated `q`. Choosing another state closes the open question.
+- `scrollBehavior` returns the saved position on back, so the list comes back at the same place.
 
 ## Risks
 
@@ -73,5 +85,4 @@
 ## Out of scope
 
 - **"Burger" does not find "Bürger".** Only the `ue` spelling works today, because `ü` folds to `ue`. Supporting both would mean matching two folded forms. Add it later if she asks.
-- **Keeping the search text and the scroll position when coming back from a question** (`?q=` in the address and `savedPosition` in the router).
 - Showing the correct answer, auto-expanding rows, and snippets of matching answers (see Decisions).

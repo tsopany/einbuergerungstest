@@ -2,7 +2,16 @@ import {createI18n} from 'vue-i18n';
 
 const de = {
 	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
-	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', questions: 'Fragen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
+	nav: {
+		label: 'Navigation',
+		legal: 'Rechtliches',
+		settings: 'Einstellungen',
+		questions: 'Fragen',
+		menu: 'Menü',
+		signIn: 'Anmelden',
+		signOut: 'Abmelden',
+		theme: 'Design wechseln'
+	},
 	loading: 'Lädt …',
 	retry: 'Erneut versuchen',
 	home: {
@@ -19,6 +28,8 @@ const de = {
 		lastWeek: 'Letzte 7 Tage',
 		none: '–',
 		readiness: 'Prüfungsreife',
+		readinessLittle: 'Noch zu wenig Daten',
+		readinessLittleHint: 'Gib mindestens {n} Antworten ab, dann siehst du hier deine Bestehenswahrscheinlichkeit.',
 		readinessText: 'Bestehenswahrscheinlichkeit ~{percent} %',
 		expected: 'Erwartet: {score} von 33 Punkten (bestanden ab 17)',
 		weakest: 'Meine häufigsten Fehler',
@@ -47,6 +58,7 @@ const de = {
 		title: 'Probeprüfung',
 		intro: 'Die Prüfung hat 33 Fragen und dauert 60 Minuten. Du brauchst mindestens 17 richtige Antworten. Während der Prüfung siehst du kein Ergebnis, du kannst aber vor und zurück gehen und Antworten ändern. Mit „Gesamte Prüfung abgeben“ beendest du die ganze Prüfung.',
 		start: 'Prüfung starten',
+		again: 'Neue Probeprüfung starten',
 		startFailed: 'Die Prüfung konnte nicht gestartet werden.',
 		onlineOnly: 'Prüfung nur online',
 		progress: 'Frage {n} von {total}',
@@ -104,6 +116,7 @@ const de = {
 		id: 'Nr.',
 		question: 'Frage',
 		showFor: 'Fragen anzeigen für',
+		answerHit: 'Treffer in Antworten',
 		stats: 'Dein Stand',
 		answer: 'Beantworten'
 	},

@@ -42,8 +42,25 @@ describe('Home', () => {
 		expect(wrapper.find('.counts').text()).toContain('Unsicher');
 		expect(wrapper.find('.hint').text()).toContain('4× richtig in Folge');
 		expect(wrapper.find('.no-history').exists()).toBe(true);
-		expect(wrapper.find('.readiness').text()).toMatch(/Bestehenswahrscheinlichkeit ~\d+ %/);
-		expect(wrapper.find('.expected').text()).toMatch(/Erwartet: [\d.]+ von 33 Punkten/);
+		expect(wrapper.find('.readiness').text()).toBe('Noch zu wenig Daten');
+		expect(wrapper.find('.little-hint').text()).toContain('mindestens 30 Antworten');
+		expect(wrapper.find('.expected').exists()).toBe(false);
+	});
+
+	it('shows the pass chance and a steady expected score once there are 30 answers', async () => {
+		const answers = Array.from({length: 30}, (_, index) => serverAnswer(String(index + 1), index % 3 !== 0, 1000 + index));
+		const first = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(first.wrapper.find('.readiness').text()).toMatch(/Bestehenswahrscheinlichkeit ~\d+ %/);
+		expect(first.wrapper.find('.little').exists()).toBe(false);
+		const second = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(second.wrapper.find('.expected').text()).toMatch(/Erwartet: [\d.]+ von 33 Punkten/);
+		expect(second.wrapper.find('.expected').text()).toBe(first.wrapper.find('.expected').text());
+	});
+
+	it('gives 29 answers no percentage yet', async () => {
+		const answers = Array.from({length: 29}, (_, index) => serverAnswer(String(index + 1), true, 1000 + index));
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(wrapper.find('.readiness').text()).toBe('Noch zu wenig Daten');
 	});
 
 	it('names the state and counts its questions', async () => {

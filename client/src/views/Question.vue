@@ -32,7 +32,7 @@
 					<p class="verdict" :class="chosen === correctIndex ? 'right' : 'wrong'" role="status">
 						{{ chosen === correctIndex ? t('question.right') : t('question.wrong') }}
 					</p>
-					<div class="row">
+					<div class="row after-answer">
 						<button class="primary next" type="button" @click="next">{{ t('question.next') }}</button>
 						<router-link class="ghost overview" to="/">{{ t('question.overview') }}</router-link>
 					</div>

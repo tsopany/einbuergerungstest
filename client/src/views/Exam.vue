@@ -10,7 +10,7 @@
 				<p class="intro">{{ t('exam.intro') }}</p>
 				<p v-if="error" class="err" role="alert">{{ error }}</p>
 				<div class="row">
-					<button class="primary start" type="button" :disabled="!online" @click="start">{{ online ? t('exam.start') : t('exam.onlineOnly') }}</button>
+					<button class="primary start" type="button" :disabled="!online || starting" @click="start">{{ online ? t('exam.start') : t('exam.onlineOnly') }}</button>
 					<router-link class="ghost overview" to="/">{{ t('exam.overview') }}</router-link>
 				</div>
 			</template>
@@ -75,7 +75,11 @@
 						</li>
 					</ul>
 				</section>
-				<router-link class="primary overview" to="/">{{ t('exam.overview') }}</router-link>
+				<p v-if="error" class="err" role="alert">{{ error }}</p>
+				<div class="row">
+					<button class="primary again" type="button" :disabled="!online || starting" @click="again">{{ online ? t('exam.again') : t('exam.onlineOnly') }}</button>
+					<router-link class="ghost overview" to="/">{{ t('exam.overview') }}</router-link>
+				</div>
 			</template>
 		</main>
 	</div>
@@ -110,6 +114,7 @@
 	const submitting = ref(false);
 	const timedOut = ref(false);
 	const error = ref('');
+	const starting = ref(false);
 	const result = ref<ExamResult | null>(null);
 	let deadline = 0;
 	let serverStart: number | undefined;
@@ -157,6 +162,8 @@
 	}
 
 	async function start(): Promise<void> {
+		if (starting.value) return;
+		starting.value = true;
 		error.value = '';
 		try {
 			const started = await progress.startExam();
@@ -167,6 +174,8 @@
 		} catch {
 			error.value = t('exam.startFailed');
 			return;
+		} finally {
+			starting.value = false;
 		}
 		chosen.value = new Map();
 		current.value = 0;
@@ -175,6 +184,13 @@
 		phase.value = 'running';
 		ticker = setInterval(tick, 1000);
 		persist();
+	}
+
+	async function again(): Promise<void> {
+		result.value = null;
+		timedOut.value = false;
+		phase.value = 'idle';
+		await start();
 	}
 
 	function resume(): void {

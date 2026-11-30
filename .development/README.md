@@ -4,9 +4,10 @@ Work after the first build (`PLAN.md`). Each phase ships on its own: `pnpm check
 
 | # | Plan | Status |
 |---|---|---|
-| 1 | [Offline support](01-offline.md) | built, manual checks and Caddy headers open |
-| 2 | [All Bundesländer](02-states.md) | built, 460 questions verified, manual checks open |
-| 3 | [Search highlighting](03-search.md) | planned |
+| 1 | [Offline support](01-offline.md) | built, Cloudflare rule done; phone install test open, cache purge and `curl` checks after the deploy |
+| 2 | [All Bundesländer](02-states.md) | built, 460 questions verified, manual checks done |
+| 3 | [Search highlighting](03-search.md) | built |
+| 4 | [Mobile and tablet layout](04-layout.md) | built, checked at 375, 390 and 768 px |
 
 Phase 1 comes first because phase 2 makes the catalogue bigger (460 questions, more pictures), and the offline cache must cover all of it. Phase 2 then only adds files to an offline cache that already works.
 

@@ -354,3 +354,73 @@ describe('Exam', () => {
 		expect(clear).toHaveBeenCalled();
 	});
 });
+
+describe('Exam result screen', () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+		localStorage.clear();
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+		online.value = true;
+	});
+
+	it('starts a new exam from the result screen, with a fresh clock and no answers', async () => {
+		const {wrapper, start} = await running();
+		await wrapper.findAll('.option')[key('1')].trigger('click');
+		await wrapper.find('.submit').trigger('click');
+		await wrapper.find('.confirm-yes').trigger('click');
+		await settle();
+		expect(wrapper.find('.result').exists()).toBe(true);
+		expect(wrapper.find('.again').text()).toBe('Neue Probeprüfung starten');
+		expect(wrapper.find('.again').classes()).toContain('primary');
+		expect(wrapper.find('.overview').classes()).toContain('ghost');
+		await wrapper.find('.again').trigger('click');
+		await settle();
+		expect(start).toHaveBeenCalledTimes(2);
+		expect(wrapper.find('.result').exists()).toBe(false);
+		expect(wrapper.find('.timer').text()).toContain('60:00');
+		expect(wrapper.findAll('.number.answered')).toHaveLength(0);
+		expect(loadRun('u1')?.chosen).toEqual([]);
+	});
+
+	it('goes back to the start screen with a message when a new exam cannot be started', async () => {
+		const {wrapper, start} = await running();
+		await wrapper.find('.submit').trigger('click');
+		await wrapper.find('.confirm-yes').trigger('click');
+		await settle();
+		start.mockRejectedValueOnce(new Error('no'));
+		await wrapper.find('.again').trigger('click');
+		await settle();
+		expect(wrapper.find('.err').text()).toBe('Die Prüfung konnte nicht gestartet werden.');
+		expect(wrapper.find('.start').exists()).toBe(true);
+	});
+
+	it('starts only one exam when the start button is pressed again while the start is running', async () => {
+		const {wrapper, start} = await running();
+		await wrapper.find('.submit').trigger('click');
+		await wrapper.find('.confirm-yes').trigger('click');
+		await settle();
+		type Started = {id: number; startedAt: number; questionIds: string[]};
+		const gate: {open?: (_started: Started) => void} = {};
+		start.mockReturnValueOnce(new Promise((done) => (gate.open = done)));
+		await wrapper.find('.again').trigger('click');
+		await nextTick();
+		expect(wrapper.find('.start').attributes('disabled')).toBeDefined();
+		await (wrapper.vm as unknown as {start: () => Promise<void>}).start();
+		gate.open?.({id: 9, startedAt: Date.now(), questionIds: IDS});
+		await settle();
+		expect(start).toHaveBeenCalledTimes(2);
+	});
+
+	it('cannot start a new exam from the result screen while offline', async () => {
+		const {wrapper} = await running();
+		await wrapper.find('.submit').trigger('click');
+		await wrapper.find('.confirm-yes').trigger('click');
+		await settle();
+		online.value = false;
+		await nextTick();
+		expect(wrapper.find('.again').attributes('disabled')).toBeDefined();
+		expect(wrapper.find('.again').text()).toBe('Prüfung nur online');
+	});
+});

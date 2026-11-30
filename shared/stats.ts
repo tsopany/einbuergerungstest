@@ -6,6 +6,7 @@ import { deriveStates, isMastered, type Answer, type QuestionState } from "./sta
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const GUESS_CHANCE = 0.25;
 export const SIMULATIONS = 10_000;
+export const MIN_ANSWERS = 30;
 
 export type Summary = { mastered: number; inProgress: number; unseen: number; seen: number; phase: Phase };
 
@@ -61,11 +62,10 @@ export function readiness(ids: readonly string[], answers: readonly Answer[], rn
 	const general = chances("general");
 	const state = chances("state");
 	let passed = 0;
-	let total = 0;
 	for (let run = 0; run < runs; run += 1) {
 		const score = drawnScore(general, EXAM.general, rng) + drawnScore(state, EXAM.state, rng);
-		total += score;
 		if (score >= EXAM.passMark) passed += 1;
 	}
-	return { probability: passed / runs, expectedScore: total / runs };
+	const mean = (list: number[]): number => list.reduce((sum, chance) => sum + chance, 0) / list.length;
+	return { probability: passed / runs, expectedScore: mean(general) * EXAM.general + mean(state) * EXAM.state };
 }

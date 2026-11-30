@@ -31,6 +31,14 @@ describe('router', () => {
 	it('scrolls to the anchor of a hash and to the top otherwise', () => {
 		expect(scrollBehavior({hash: '#privacy'} as RouteLocationNormalized)).toEqual({el: '#privacy'});
 		expect(scrollBehavior({hash: ''} as RouteLocationNormalized)).toEqual({top: 0});
+		const saved = {left: 0, top: 480};
+		expect(scrollBehavior({hash: ''} as RouteLocationNormalized, {} as RouteLocationNormalized, saved)).toEqual(saved);
+	});
+
+	it('keeps the scroll position when only the query of the same page changes', () => {
+		const list = (query: string) => ({path: '/p/fragen', hash: '', fullPath: `/p/fragen${query}`}) as RouteLocationNormalized;
+		expect(scrollBehavior(list('?q=a'), list(''))).toBe(false);
+		expect(scrollBehavior({path: '/', hash: ''} as RouteLocationNormalized, list(''))).toEqual({top: 0});
 	});
 
 	describe('requireAuth', () => {

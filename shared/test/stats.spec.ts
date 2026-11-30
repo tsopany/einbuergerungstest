@@ -93,6 +93,19 @@ describe("readiness", () => {
 		expect(result.expectedScore).toBeLessThan(9);
 	});
 
+	it("computes the expected score from the per-question chances, so it does not move between runs", () => {
+		const answers = [answer("1", true), answer("2", false), answer("NW-1", true)];
+		const first = readiness(QUESTION_IDS, answers, mulberry32(1), 50);
+		const second = readiness(QUESTION_IDS, answers, mulberry32(99), 700);
+		expect(second.expectedScore).toBe(first.expectedScore);
+		expect(readiness(QUESTION_IDS, [], mulberry32(5), 10).expectedScore).toBeCloseTo(33 * 0.25, 10);
+		const general = (299 * 0.25 + 2 / 3) / 300;
+		const state = (9 * 0.25 + 2 / 3) / 10;
+		expect(
+			readiness(QUESTION_IDS, [answer("1", true), answer("NW-1", true)], mulberry32(5), 10).expectedScore,
+		).toBeCloseTo(general * 30 + state * 3, 10);
+	});
+
 	it("is near certain when everything was answered right many times", () => {
 		const answers = QUESTION_IDS.flatMap((id) => Array.from({ length: 10 }, () => answer(id, true)));
 		const result = readiness(QUESTION_IDS, answers, mulberry32(1));

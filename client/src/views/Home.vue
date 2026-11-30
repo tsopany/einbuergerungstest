@@ -18,7 +18,7 @@
 					<router-link class="primary exam" to="/p/pruefung">{{ t('home.exam') }}</router-link>
 				</div>
 				<section class="counts">
-					<div class="stats">
+					<div class="stats tiles">
 						<div class="stat">
 							<span class="muted">{{ t('home.mastered') }}</span><strong class="mastered">{{ summary.mastered }}</strong>
 						</div>
@@ -37,7 +37,7 @@
 				</section>
 				<section>
 					<h2>{{ t('home.accuracy') }}</h2>
-					<div class="stats">
+					<div class="stats tiles">
 						<div class="stat">
 							<span class="muted">{{ t('home.overall') }}</span><strong class="overall">{{ percent(rates.overall.rate) }}</strong>
 						</div>
@@ -48,10 +48,16 @@
 				</section>
 				<section>
 					<h2>{{ t('home.readiness') }}</h2>
-					<p class="readiness">
+					<p v-if="enoughData" class="readiness">
 						<strong>{{ t('home.readinessText', {percent: Math.round(readiness.probability * 100)}) }}</strong>
 					</p>
-					<p class="muted expected">{{ t('home.expected', {score: readiness.expectedScore.toFixed(1)}) }}</p>
+					<p v-if="enoughData" class="muted expected">{{ t('home.expected', {score: readiness.expectedScore.toFixed(1)}) }}</p>
+					<template v-else>
+						<p class="readiness little">
+							<strong>{{ t('home.readinessLittle') }}</strong>
+						</p>
+						<p class="muted little-hint">{{ t('home.readinessLittleHint', {n: MIN_ANSWERS}) }}</p>
+					</template>
 				</section>
 				<section>
 					<h2>{{ t('home.weakest') }}</h2>
@@ -92,6 +98,7 @@
 	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';
 	import {STATES} from '#shared/ids';
+	import {MIN_ANSWERS} from '#shared/stats';
 
 	const {t} = useI18n();
 	const progress = useProgressStore();
@@ -103,6 +110,7 @@
 	const summary = computed(() => progress.summary);
 	const rates = computed(() => progress.rates());
 	const readiness = computed(() => progress.readinessNow());
+	const enoughData = computed(() => rates.value.overall.total >= MIN_ANSWERS);
 
 	const share = (count: number): string => `${(count / total.value) * 100}%`;
 	const percent = (rate: number | null): string => (rate === null ? t('home.none') : `${Math.round(rate * 100)} %`);

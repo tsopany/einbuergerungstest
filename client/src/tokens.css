@@ -5,6 +5,7 @@
 @import '@fontsource/ibm-plex-mono/500.css';
 
 :root {
+	--tap: 44px;
 	--bg: #ffffff;
 	--fg: #0a0a0a;
 	--ink2: #5c5c5c;
@@ -13,6 +14,7 @@
 	--hover: #f4f4f4;
 	--acc: #17784a;
 	--err: #b3261e;
+	--mark: #ffe58a;
 	--scrim: rgba(255, 255, 255, 0.78);
 	--radius: 0;
 	--border-width: 1px;
@@ -22,6 +24,12 @@
 	--font-size: 13px;
 	--line-height: 1.4;
 	color-scheme: light;
+}
+
+@media (max-width: 1024px) {
+	:root {
+		--font-size: 16px;
+	}
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +42,7 @@
 		--hover: #151515;
 		--acc: #45c07f;
 		--err: #f2766b;
+		--mark: #6b5a00;
 		--scrim: rgba(0, 0, 0, 0.72);
 		color-scheme: dark;
 	}
@@ -48,6 +57,7 @@
 	--hover: #151515;
 	--acc: #45c07f;
 	--err: #f2766b;
+	--mark: #6b5a00;
 	--scrim: rgba(0, 0, 0, 0.72);
 	color-scheme: dark;
 }

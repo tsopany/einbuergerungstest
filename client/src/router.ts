@@ -1,5 +1,7 @@
 import {createRouter, createWebHistory, type RouteLocationNormalized, type RouteRecordRaw} from 'vue-router';
 
+type ScrollPosition = {left: number; top: number};
+
 import {online} from '@/lib/online';
 import {useAuthStore} from '@/stores/auth';
 import Exam from './views/Exam.vue';
@@ -34,7 +36,11 @@ export async function requireAuth(to: RouteLocationNormalized): Promise<true | {
 	return user.state === null && online.value && !to.meta.picker ? {path: '/p/bundesland', query: {next: to.fullPath}} : true;
 }
 
-export const scrollBehavior = (to: RouteLocationNormalized): {el: string} | {top: number} => (to.hash ? {el: to.hash} : {top: 0});
+export function scrollBehavior(to: RouteLocationNormalized, from?: RouteLocationNormalized, saved?: ScrollPosition | null): ScrollPosition | {el: string} | {top: number} | false {
+	const target: {el: string} | {top: number} = to.hash ? {el: to.hash} : {top: 0};
+	const stay = !to.hash && !!from && from.path === to.path;
+	return saved ?? (stay ? false : target);
+}
 
 const router = createRouter({history: createWebHistory(), routes, scrollBehavior});
 router.beforeEach(requireAuth);

@@ -155,6 +155,24 @@ describe('Question', () => {
 		expect(wrapper.find('.question-text').text()).toBe(questionById.get('7')!.text);
 	});
 
+	it('keeps the picture options locked until all four pictures have loaded or failed, then sends the index that was clicked', async () => {
+		const {wrapper, calls} = await mountQuestion('/p/frage/21', '21', {'POST /api/answers': {correct: false, correctIndex: key('21')}});
+		const locked = () => wrapper.findAll('.option').map((option) => option.attributes('disabled') !== undefined);
+		expect(locked()).toEqual([true, true, true, true]);
+		const pictures = wrapper.findAll('.option img');
+		await pictures[0].trigger('load');
+		await pictures[1].trigger('error');
+		await pictures[2].trigger('load');
+		expect(locked()).toEqual([true, true, true, true]);
+		await wrapper.findAll('.option')[2].trigger('click');
+		expect(calls.some((call) => call.path === '/api/answers' && call.method === 'POST')).toBe(false);
+		await pictures[3].trigger('error');
+		expect(locked()).toEqual([false, false, false, false]);
+		await wrapper.findAll('.option')[2].trigger('click');
+		await flushPromises();
+		expect(calls.at(-1)).toMatchObject({method: 'POST', path: '/api/answers', body: {questionId: '21', chosen: 2}});
+	});
+
 	it('shows the four pictures as options with their credit', async () => {
 		const {wrapper} = await mountQuestion('/p/frage/21', '21');
 		const pictures = wrapper.findAll('.option img');
