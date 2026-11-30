@@ -4,6 +4,7 @@ import { listAnswers, recordAnswer } from "@/services/answers";
 import { finishExam, listExams, startExam } from "@/services/exams";
 import { resetProgress } from "@/services/progress";
 import { seedFor } from "@/services/seed";
+import { setState, stateFor } from "@/services/state";
 import { findUser } from "@/services/users";
 import { closeOrm, initOrm, resetDatabase, seedUser, withClient } from "#testdb";
 import { submission } from "../_helpers/exam";
@@ -28,7 +29,9 @@ describe("resetProgress", () => {
 			await seedFor(getEm(), id);
 		}
 		const keptSeed = await seedFor(getEm(), otherId);
+		await setState(getEm(), userId, "BY");
 		await resetProgress(getEm(), userId);
+		expect(await stateFor(getEm(), userId)).toBe("BY");
 		expect(await listAnswers(getEm(), userId)).toEqual([]);
 		expect(await listExams(getEm(), userId)).toEqual([]);
 		expect(await findUser(getEm(), userId)).not.toBeNull();

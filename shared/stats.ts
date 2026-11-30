@@ -6,6 +6,7 @@ import { deriveStates, isMastered, type Answer, type QuestionState } from "./sta
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const GUESS_CHANCE = 0.25;
 export const SIMULATIONS = 10_000;
+export const MIN_ANSWERS = 30;
 
 export type Summary = { mastered: number; inProgress: number; unseen: number; seen: number; phase: Phase };
 
@@ -27,7 +28,6 @@ export const accuracy = (answers: readonly Answer[], now: number): { overall: Ac
 	lastWeek: accuracyOf(answers.filter((answer) => now - answer.answeredAt < 7 * DAY_MS)),
 });
 
-/** Seen questions, weakest first: lowest box, then highest share of wrong answers, then catalogue order. */
 export function weakest(ids: readonly string[], states: ReadonlyMap<string, QuestionState>, limit = 10): string[] {
 	const errorRate = (state: QuestionState) => 1 - state.correctCount / state.attempts;
 	return ids
@@ -40,13 +40,11 @@ export function weakest(ids: readonly string[], states: ReadonlyMap<string, Ques
 		.slice(0, limit);
 }
 
-/** Chance of getting a question right: (right + 1) / (tries + 2); an unseen one is a guess. */
 export const chanceOf = (state: QuestionState | undefined): number =>
 	state ? (state.correctCount + 1) / (state.attempts + 2) : GUESS_CHANCE;
 
 export type Readiness = { probability: number; expectedScore: number };
 
-/** Right answers among `count` questions drawn at random: a partial shuffle, so a run costs `count` swaps, not a full pass. */
 function drawnScore(chances: number[], count: number, rng: Rng): number {
 	let score = 0;
 	for (let index = 0; index < count; index += 1) {
@@ -57,7 +55,6 @@ function drawnScore(chances: number[], count: number, rng: Rng): number {
 	return score;
 }
 
-/** Monte Carlo over random exams (30 general + 3 state questions): how likely 17 or more are right. */
 export function readiness(ids: readonly string[], answers: readonly Answer[], rng: Rng, runs = SIMULATIONS): Readiness {
 	const states = deriveStates(answers);
 	const chances = (part: "general" | "state") =>
@@ -65,11 +62,10 @@ export function readiness(ids: readonly string[], answers: readonly Answer[], rn
 	const general = chances("general");
 	const state = chances("state");
 	let passed = 0;
-	let total = 0;
 	for (let run = 0; run < runs; run += 1) {
 		const score = drawnScore(general, EXAM.general, rng) + drawnScore(state, EXAM.state, rng);
-		total += score;
 		if (score >= EXAM.passMark) passed += 1;
 	}
-	return { probability: passed / runs, expectedScore: total / runs };
+	const mean = (list: number[]): number => list.reduce((sum, chance) => sum + chance, 0) / list.length;
+	return { probability: passed / runs, expectedScore: mean(general) * EXAM.general + mean(state) * EXAM.state };
 }

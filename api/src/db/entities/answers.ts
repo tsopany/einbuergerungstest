@@ -12,6 +12,7 @@ export const Answers = defineEntity({
 		answered_at: p.datetime().columnType("timestamptz").defaultRaw("now()"),
 		source: p.text(),
 		exam_id: p.integer().nullable(),
+		client_id: p.uuid().nullable(),
 	}),
 });
 

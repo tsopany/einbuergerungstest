@@ -5,8 +5,9 @@
 			<h1>{{ t('login.title') }}</h1>
 			<p class="muted">{{ t('login.lead') }}</p>
 			<p v-if="errorKey" class="err" role="alert">{{ t(errorKey) }}</p>
+			<p v-if="blocked" class="err" role="alert">{{ t('login.onlineOnly') }}</p>
 			<div v-if="!checking">
-				<a class="primary google" :href="apiUrl('/api/auth/google')">{{ t('login.google') }}</a>
+				<a class="primary google" :href="apiUrl('/api/auth/google')" @click.prevent="google">{{ t('login.google') }}</a>
 			</div>
 			<i18n-t keypath="login.agree" tag="p" class="muted agree">
 				<template #privacy
@@ -32,10 +33,16 @@
 	const auth = useAuthStore();
 
 	const checking = ref(true);
+	const blocked = ref(false);
 	const errorKey = computed(() => {
 		if (!route.query.error) return '';
 		return route.query.error === 'unverified_email' ? 'login.unverifiedEmail' : 'login.failed';
 	});
+
+	async function google(): Promise<void> {
+		blocked.value = !(await auth.settleLogout());
+		if (!blocked.value) location.assign(apiUrl('/api/auth/google'));
+	}
 
 	onMounted(async () => {
 		if (!route.query.error && (await auth.signIn()))

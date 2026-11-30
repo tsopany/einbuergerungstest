@@ -3,12 +3,17 @@ import { Answers, Exams } from "@/db/entities";
 import { AppError, ConflictError, NotFoundError } from "@/errors";
 import { questionById } from "@/services/questions";
 import { scoreExam } from "#shared/exam";
-import { EXAM, idNumber } from "#shared/question";
+import { EXAM, idNumber, stateOf } from "#shared/question";
 
-/** The client auto-submits at the time limit; this much more is allowed for the request to arrive. */
 export const GRACE_MS = 2 * 60 * 1000;
 
-export type ExamSubmission = { questionIds: string[]; answers: { questionId: string; chosen: number }[] };
+const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+export type ExamSubmission = {
+	questionIds: string[];
+	answers: { questionId: string; chosen: number }[];
+	finishedAt?: number;
+};
 
 export async function startExam(em: EntityManager, userId: string) {
 	const id = await em.insert(Exams, { user_id: userId });
@@ -38,14 +43,19 @@ function checkShape({ questionIds, answers }: ExamSubmission): void {
 		questionIds.length === EXAM.total &&
 		parts.filter((part) => part === "general").length === EXAM.general &&
 		parts.filter((part) => part === "state").length === EXAM.state &&
-		questionIds.every((id) => questionById.has(id));
-	if (!valid) throw new AppError(400, "An exam is 30 general and 3 state questions, all different", "invalid_exam");
+		questionIds.every((id) => questionById.has(id)) &&
+		new Set(questionIds.map(stateOf).filter(Boolean)).size === 1;
+	if (!valid)
+		throw new AppError(
+			400,
+			"An exam is 30 general and 3 state questions of one state, all different",
+			"invalid_exam",
+		);
 	const given = answers.map((answer) => answer.questionId);
 	if (new Set(given).size !== given.length || given.some((id) => !questionIds.includes(id)))
 		throw new AppError(400, "Answers must be for distinct questions of the exam", "invalid_exam_answers");
 }
 
-/** Marks the exam finished and stores the final answers; only the owner can, once, within the time limit. */
 export async function finishExam(
 	em: EntityManager,
 	userId: string,
@@ -57,7 +67,9 @@ export async function finishExam(
 	const exam = await em.findOne(Exams, { id: examId, user_id: userId });
 	if (!exam) throw new NotFoundError("Exam not found", "exam_not_found");
 	if (exam.finished_at) throw new ConflictError("Exam already finished", "exam_finished");
-	if (now.getTime() - exam.started_at.getTime() > EXAM.minutes * 60_000 + GRACE_MS)
+	const startedAt = exam.started_at.getTime();
+	const finishedAt = new Date(Math.max(Math.min(submission.finishedAt ?? now.getTime(), now.getTime()), startedAt));
+	if (finishedAt.getTime() - startedAt > EXAM.minutes * 60_000 + GRACE_MS || now.getTime() - startedAt > MAX_AGE_MS)
 		throw new ConflictError("The time limit is over", "exam_expired");
 	const chosen = new Map(submission.answers.map((answer) => [answer.questionId, answer.chosen]));
 	const result = scoreExam(
@@ -68,7 +80,12 @@ export async function finishExam(
 		const updated = await tx.nativeUpdate(
 			Exams,
 			{ id: examId, user_id: userId, finished_at: null },
-			{ finished_at: now, score: result.score, passed: result.passed, question_ids: submission.questionIds },
+			{
+				finished_at: finishedAt,
+				score: result.score,
+				passed: result.passed,
+				question_ids: submission.questionIds,
+			},
 		);
 		if (!updated) throw new ConflictError("Exam already finished", "exam_finished");
 		if (submission.answers.length)
@@ -79,7 +96,7 @@ export async function finishExam(
 					question_id: answer.questionId,
 					chosen: answer.chosen,
 					correct: answer.chosen === questionById.get(answer.questionId)!.correct,
-					answered_at: now,
+					answered_at: finishedAt,
 					source: "exam",
 					exam_id: examId,
 				})),
@@ -92,7 +109,6 @@ export async function finishExam(
 	};
 }
 
-/** Every question of a finished exam with the answer given (null if left open) and the right one; exams from before the list was kept show only the answered questions. */
 export async function examReport(em: EntityManager, userId: string, examId: number) {
 	const exam = await em.findOne(Exams, { id: examId, user_id: userId, finished_at: { $ne: null } });
 	if (!exam) throw new NotFoundError("Exam not found", "exam_not_found");

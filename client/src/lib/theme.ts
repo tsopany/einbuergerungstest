@@ -4,7 +4,6 @@ export type Theme = 'light' | 'dark';
 
 const KEY = 'theme';
 
-// public/theme-init.js sets data-theme before first paint; read it back so the icon matches.
 export const theme = ref<Theme>(globalThis.document?.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
 export function toggleTheme(): void {
@@ -13,6 +12,6 @@ export function toggleTheme(): void {
 	try {
 		localStorage.setItem(KEY, theme.value);
 	} catch {
-		// storage blocked: the choice lasts until reload
+		return;
 	}
 }

@@ -6,6 +6,10 @@ import {createPinia} from 'pinia';
 
 import App from './App.vue';
 import router from './router';
+import {isDemo} from './lib/demo';
 import i18n from './lib/i18n';
+import {registerWorker} from './lib/worker';
 
 createApp(App).use(createPinia()).use(router).use(i18n).mount('#app');
+
+if (import.meta.env.PROD && !isDemo()) void registerWorker();

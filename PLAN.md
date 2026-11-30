@@ -14,7 +14,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 
 | Topic | Decision |
 |---|---|
-| Question set | **300 general + 10 Nordrhein-Westfalen (NW-1 … NW-10) = 310** |
+| Question set | **300 general + the 10 questions of the Bundesland she chooses (e.g. NW-1 … NW-10), 460 in the catalogue** |
 | Source of truth for texts | `gesamtfragenkatalog-lebenindeutschland.pdf` in this repo (BAMF, "Stand 07.05.2025", 191 pages, sha256 `edd3ed5e56a35241b6cc61aa0630482dc9e64498db508a7d6892ccee2ec707a9`) |
 | App language | **German only.** No translations shown anywhere in the app |
 | English | An English version exists in `data/`, **for us only**. It is never bundled into the client or api |
@@ -22,7 +22,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 | Login | Google OAuth started at the api, **open to any Google account**, no allowlist |
 | Storage | Progress in **Postgres**, per user. Questions are static JSON in `shared/` (not in the DB) |
 | Pings / notifications | **None.** She opens the app herself |
-| Offline | Not supported |
+| Offline | After one online visit the app and practice work offline; answers queue on the device and are sent when the network is back (`.development/01-offline.md`) |
 | Selection logic | Two phases: coverage first, then weighting (see §3). Pure functions in `shared/` |
 | Mock exam | **Included** (33 questions, 60 min, pass ≥ 17) |
 | Environments | **Prod only**, no stage. Push to `main` deploys. Infisical env `prd` (+ `dev` locally) |
@@ -187,7 +187,8 @@ CREATE TABLE answers (
   correct       BOOLEAN NOT NULL,              -- computed by the api from shared/questions.json
   answered_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   source        TEXT    NOT NULL,              -- 'practice' | 'weak' | 'exam'
-  exam_id       BIGINT  REFERENCES exams(id)
+  exam_id       BIGINT  REFERENCES exams(id),
+  client_id     UUID                           -- set by the client for answers given offline; unique per user
 );
 CREATE INDEX idx_answers_user_q ON answers(user_id, question_id, answered_at);
 
@@ -235,8 +236,12 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
    - **Schwächste 10 Fragen** (lowest box, then highest error rate). Click → practice that question.
    - Buttons: **Üben**, **Schwache Fragen üben**, **Probeprüfung**, **Einstellungen**.
 3. **Alle Fragen** (`/p/fragen`, header link "Fragen")
-   - Table of all questions (Nr., text), one search box over number, question and answer texts
-     (case, umlauts and ae/oe/ue/ss spellings ignored), each row opens the question page.
+   - Table of the questions of one state (her own by default, any of the 16 can be chosen for browsing),
+     one search box over number, question and answer texts (case, umlauts and ae/oe/ue/ss spellings ignored).
+   - A row opens in place and shows the four answers (never the key) or pictures, with "Beantworten" to the question page.
+   - Search words are highlighted in the number, question and opened answers; a row whose match is only in the answers says "Treffer in Antworten".
+   - Search, state and open row stay in the address (`?q=`, `?s=`, `?o=`), so "Beantworten" and back return to the same list.
+   - Last column "Dein Stand": right/total answers and Unsicher / Gemeistert, from her own progress.
 4. **Probeprüfung** (mock exam)
    - 33 questions: 30 random general + 3 random NRW, shuffled. 60:00 countdown.
    - No feedback during the exam. She can move back and forth and change answers. "Abgeben" button.
@@ -328,6 +333,6 @@ Store only what is needed: Google subject id, email, her answers. Legal page sta
 - [ ] Nightly backup lands on the Storage Box and one restore has been verified
 
 ## 11. Out of scope
-Push/notification pings, offline use, native apps, accounts other than Google, other Bundesländer,
+Push/notification pings, native apps, accounts other than Google,
 translations in the app, a stage environment, and the old 2018 project
 (`Dropbox/.../nodejs/einbuergerungstest`, scraped from a third-party site, pre-2025 texts; don't reuse).

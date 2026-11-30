@@ -3,6 +3,7 @@ import {createMemoryHistory, createRouter} from 'vue-router';
 
 import {fail, signedIn, stubApi} from '../_helpers/api';
 import i18n from '@/lib/i18n';
+import {online} from '@/lib/online';
 import {shuffleAnswers} from '@/lib/order';
 import {useAuthStore} from '@/stores/auth';
 import Settings from '@/views/Settings.vue';
@@ -27,6 +28,24 @@ describe('Settings', () => {
 		await wrapper.find('.reset .no').trigger('click');
 		expect(wrapper.find('.reset .ask').exists()).toBe(true);
 		expect(calls).toEqual([]);
+	});
+
+	it('changes the state and says so when that fails, putting the old one back', async () => {
+		const {wrapper, calls, auth} = await mountSettings({'PUT /api/me/state': (body: {state: string}) => (body.state === 'HH' ? fail(500) : {state: body.state})});
+		auth.user = {id: 'u1', email: 'me@example.com', state: 'NW'};
+		await flushPromises();
+		const select = wrapper.find('.state-select select');
+		expect((select.element as HTMLSelectElement).value).toBe('NW');
+		await select.setValue('BY');
+		await flushPromises();
+		expect(calls[0]).toMatchObject({method: 'PUT', path: '/api/me/state', body: {state: 'BY'}});
+		expect(auth.user?.state).toBe('BY');
+		expect(wrapper.find('.err').exists()).toBe(false);
+		await select.setValue('HH');
+		await flushPromises();
+		expect(wrapper.find('.err').exists()).toBe(true);
+		expect(auth.user?.state).toBe('BY');
+		expect((select.element as HTMLSelectElement).value).toBe('BY');
 	});
 
 	it('switches answer shuffling on and off', async () => {
@@ -79,5 +98,17 @@ describe('Settings', () => {
 		expect(wrapper.find('.err').exists()).toBe(true);
 		expect(auth.user).not.toBeNull();
 		expect(router.currentRoute.value.fullPath).toBe('/p/einstellungen');
+	});
+
+	it('disables resetting and deleting while offline and says why', async () => {
+		online.value = false;
+		const {wrapper} = await mountSettings({});
+		expect(wrapper.find('.offline-note').exists()).toBe(true);
+		expect(wrapper.find('.reset .ask').attributes('disabled')).toBeDefined();
+		expect(wrapper.find('.delete .ask').attributes('disabled')).toBeDefined();
+		online.value = true;
+		await flushPromises();
+		expect(wrapper.find('.offline-note').exists()).toBe(false);
+		expect(wrapper.find('.reset .ask').attributes('disabled')).toBeUndefined();
 	});
 });

@@ -21,7 +21,36 @@ describe("me route", () => {
 
 	it("returns the signed-in profile", async () => {
 		const res = await app.inject({ url: "/api/me", headers: bearer(app, userId) });
-		expect(res.json()).toEqual({ id: userId, email: "me@example.com", name: null });
+		expect(res.json()).toEqual({ id: userId, email: "me@example.com", name: null, state: null });
+	});
+
+	it("stores the chosen state and shows it on the profile", async () => {
+		const headers = bearer(app, userId);
+		const res = await app.inject({ method: "PUT", url: "/api/me/state", headers, payload: { state: "BY" } });
+		expect(res.json()).toEqual({ state: "BY" });
+		expect((await app.inject({ url: "/api/me", headers })).json()).toMatchObject({ state: "BY" });
+	});
+
+	it.each([[{ state: "XX" }], [{ state: "by" }], [{}], [undefined]])("refuses the state %j", async (payload) => {
+		const headers = bearer(app, userId);
+		const res = await app.inject({ method: "PUT", url: "/api/me/state", headers, payload });
+		expect(res.statusCode).toBe(400);
+		expect((await app.inject({ url: "/api/me", headers })).json()).toMatchObject({ state: "BY" });
+	});
+
+	it("answers 404 when the account behind the token is gone", async () => {
+		const res = await app.inject({
+			method: "PUT",
+			url: "/api/me/state",
+			headers: bearer(app, "00000000-0000-0000-0000-000000000000"),
+			payload: { state: "BY" },
+		});
+		expect(res.statusCode).toBe(404);
+	});
+
+	it("needs a token to choose a state", async () => {
+		const res = await app.inject({ method: "PUT", url: "/api/me/state", payload: { state: "BY" } });
+		expect(res.statusCode).toBe(401);
 	});
 
 	it("answers 404 for a token whose user is gone", async () => {

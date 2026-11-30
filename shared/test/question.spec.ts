@@ -3,8 +3,10 @@ import {
 	EXAM,
 	idNumber,
 	isQuestionId,
-	QUESTION_COUNT,
-	QUESTION_IDS,
+	CATALOGUE_COUNT,
+	QUESTION_COUNT_PER_STATE,
+	questionIds,
+	STATES,
 	questionSchema,
 	questionsSchema,
 } from "../question";
@@ -24,15 +26,19 @@ describe("question ids", () => {
 		["300", "general", 300],
 		["NW-1", "state", 1],
 		["NW-10", "state", 10],
+		["BY-10", "state", 10],
 	])("reads %s", (id, part, number) => {
-		expect(idNumber(id)).toEqual({ part, number });
+		expect(idNumber(id)).toMatchObject({ part, number });
 		expect(isQuestionId(id)).toBe(true);
 	});
 
-	it.each(["0", "301", "NW-0", "NW-11", "nw-1", "x", "", "1.5", "1000"])("rejects %j", (id) => {
-		expect(idNumber(id)).toBeNull();
-		expect(isQuestionId(id)).toBe(false);
-	});
+	it.each(["0", "301", "NW-0", "NW-11", "XX-1", "BY-11", "BY-0", "nw-1", "x", "", "1.5", "1000"])(
+		"rejects %j",
+		(id) => {
+			expect(idNumber(id)).toBeNull();
+			expect(isQuestionId(id)).toBe(false);
+		},
+	);
 });
 
 describe("question schema", () => {
@@ -53,10 +59,18 @@ describe("question schema", () => {
 		expect(questionSchema.safeParse({ ...sample, ...patch }).success).toBe(false);
 	});
 
-	it("needs exactly 310 distinct questions", () => {
-		const all = Array.from({ length: QUESTION_COUNT }, (_, index) =>
-			index < 300 ? { ...sample, id: String(index + 1) } : { ...sample, id: `NW-${index - 299}`, part: "state" },
-		);
+	it("needs exactly 460 distinct questions", () => {
+		const all = [
+			...Array.from({ length: 300 }, (_, index) => ({ ...sample, id: String(index + 1) })),
+			...STATES.flatMap((state) =>
+				Array.from({ length: 10 }, (_, index) => ({
+					...sample,
+					id: `${state.code}-${index + 1}`,
+					part: "state",
+				})),
+			),
+		];
+		expect(all).toHaveLength(CATALOGUE_COUNT);
 		expect(questionsSchema.safeParse(all).success).toBe(true);
 		expect(questionsSchema.safeParse(all.slice(1)).success).toBe(false);
 		expect(questionsSchema.safeParse([...all.slice(1), all[1]]).success).toBe(false);
@@ -71,15 +85,29 @@ describe("exam rules", () => {
 });
 
 describe("catalogue order", () => {
-	it("lists every id once, general first", () => {
-		expect(QUESTION_IDS).toHaveLength(QUESTION_COUNT);
-		expect(QUESTION_IDS.slice(0, 2)).toEqual(["1", "2"]);
-		expect(QUESTION_IDS.at(-1)).toBe("NW-10");
-		expect(QUESTION_IDS.every((id) => isQuestionId(id))).toBe(true);
+	it("lists the 300 general ids and the 10 of the chosen state, general first", () => {
+		const ids = questionIds("BY");
+		expect(ids).toHaveLength(QUESTION_COUNT_PER_STATE);
+		expect(ids.slice(0, 2)).toEqual(["1", "2"]);
+		expect(ids.at(-1)).toBe("BY-10");
+		expect(ids.some((id) => id.startsWith("NW-"))).toBe(false);
+		expect(ids.every((id) => isQuestionId(id))).toBe(true);
 	});
 
-	it("sorts by number, general before state, and falls back to text for strangers", () => {
-		expect(["NW-2", "10", "NW-1", "9", "300"].sort(compareIds)).toEqual(["9", "10", "300", "NW-1", "NW-2"]);
+	it("knows the 16 states, each with a distinct two-letter code", () => {
+		expect(STATES).toHaveLength(16);
+		expect(new Set(STATES.map((state) => state.code)).size).toBe(16);
+	});
+
+	it("sorts by number, general before state, then by state code, and falls back to text for strangers", () => {
+		expect(["NW-2", "10", "NW-1", "9", "300", "BY-5"].sort(compareIds)).toEqual([
+			"9",
+			"10",
+			"300",
+			"BY-5",
+			"NW-1",
+			"NW-2",
+		]);
 		expect(compareIds("a", "b")).toBeLessThan(0);
 		expect(compareIds("1", "x")).not.toBe(0);
 	});

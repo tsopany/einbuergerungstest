@@ -20,3 +20,11 @@ GitHub environment `production` needs the secrets `SSH_PRIVATE_KEY`, `GHCR_PAT`,
 `VITE_API_BASE_URL` (`https://test.tsopany.com`).
 
 Compose changes and secrets are deployed from `tsopany-vm-setup`, not from here.
+
+## Before the first deploy with the service worker
+
+The site sits behind Cloudflare. Do these before pushing, or the worker may not register for up to 4 hours and can precache a stale `index.html`:
+
+- Cloudflare: a Cache Rule that bypasses the cache for `/sw.js` and `/index.html`. Purge the cache once right after the deploy.
+- Caddy (`tsopany-vm-setup`): `Cache-Control: no-cache` for `/sw.js`.
+- After the deploy: `curl -sI https://test.tsopany.com/sw.js` shows `text/javascript` and `cf-cache-status` DYNAMIC or BYPASS; `curl -sI https://test.tsopany.com/index.html` is a 200, not a redirect.

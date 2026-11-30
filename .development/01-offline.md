@@ -25,7 +25,7 @@
 
 ## Steps
 
-### 1.1 App shell and pictures work offline
+### 1.1 App shell and pictures work offline (done)
 
 - `client/public/manifest.webmanifest` (name, `start_url: "/"`, `display: "standalone"`, icons) and a `<link rel="manifest">` in `index.html`.
 - `sw.js`:
@@ -34,10 +34,10 @@
   - **Activate:** delete caches from older commits.
 - Register the worker in `main.ts` in production only (not in dev, demo or tests).
 - **Updates:** a new worker waits. The app shows "Neue Version – neu laden" when `registration.waiting` is set, never in the middle of an exam.
-- **Check before deploying:** Caddy (in the `tsopany-vm-setup` repo) must serve `sw.js` with `Cache-Control: no-cache`, and the SPA's CSP must allow `worker-src 'self'` and `manifest-src 'self'`. The api's CSP in `api/src/plugins/security-headers.ts` covers only `/api` and is not affected.
+- **Check before deploying:** the live CSP (checked on test.tsopany.com) has `default-src 'self'` and no `worker-src` or `manifest-src`, so both fall back to `'self'` and nothing needs to change. Still open, in the `tsopany-vm-setup` repo: Caddy serves static files with `max-age=14400`, so `sw.js` should get `Cache-Control: no-cache` (browsers revalidate the worker script anyway, so this is belt and braces). Verify after the first deploy with `curl -sI https://test.tsopany.com/sw.js`. The api's CSP in `api/src/plugins/security-headers.ts` covers only `/api` and is not affected.
 - **Tests:** the precache-list plugin (lists every built asset and every picture), and the fetch routing as pure functions (`api` → network, navigation → shell).
 
-### 1.2 Reading progress offline
+### 1.2 Reading progress offline (done)
 
 - `client/src/lib/offline.ts`:
   - `loadSnapshot(user)` / `saveSnapshot(user, {me, answers, seed, exams, savedAt})`, with a shape check like `loadRun`.
@@ -53,7 +53,7 @@
   - `load` uses the snapshot only when the api cannot be reached;
   - a snapshot belonging to another user is ignored.
 
-### 1.3 Writing offline: the outbox
+### 1.3 Writing offline: the outbox (done)
 
 - **api, migration `006_offline.sql`:**
   - `answers.client_id uuid` with a unique index on `(user_id, client_id)`;
@@ -64,10 +64,10 @@
   - `recordAnswer` keeps computing `correct` itself.
 - **Client:**
   - `record()` grades locally from `questionById` and pushes to `answers` straight away;
-  - it adds `{clientId: crypto.randomUUID(), questionId, chosen, source, answeredAt}` to the outbox in the snapshot, then tries to send it;
+  - it adds `{clientId: crypto.randomUUID(), questionId, chosen, source, answeredAt}` to the outbox (own key `outbox:<userId>`, so two tabs never overwrite each other's queue), then tries to send it;
   - `flush()` sends the outbox in order, on `online`, on start, and after each `record`;
   - an item leaves the outbox only after a 2xx;
-  - a 4xx other than 401 drops the item and logs it, so a bad entry can't block the queue forever.
+  - a 4xx other than 401, 408 and 429 drops the item and logs it, so a bad entry can't block the queue forever (a rate limit is retried).
 - **Exam finish:**
   - `finishExam` queues `{examId, questionIds, answers, finishedAt}` the same way;
   - the server accepts `finishedAt` when it is ≤ now and ≤ `started_at + limit + GRACE_MS`;
@@ -76,11 +76,29 @@
   - api: a duplicate `clientId` gives one row; an out-of-range `answeredAt` is replaced by the server time; a late `finishedAt` gives `exam_expired`;
   - client: an answer given offline shows in the stats at once, is sent once after `online`, survives a reload, and stays queued after a 500.
 
-### 1.4 Polish and docs
+### 1.4 Polish and docs (done, manual checks open)
 
 - In `Settings.vue`, disable reset and delete while offline. In `Exam.vue`, disable the start button with "Prüfung nur online".
 - `PLAN.md` §0: replace "Offline: Not supported". `README.md`: one paragraph on how offline works.
-- Manual check: the Ship-when script above, plus installing to the home screen on iOS Safari and Android Chrome.
+- Manual check (open): the Ship-when script above, plus installing to the home screen on iOS Safari and Android Chrome.
+
+## Review fixes (done)
+
+- A failed storage write sends the answer straight away (answers) or fails the hand-in (exams); an item that cannot be taken off the queue is not resent in a loop.
+- A 5xx or a network error counts as unreachable (device copy used); only a 401 signs her out.
+- The client caps `finishedAt` at the exam deadline. The server still trusts the claimed time inside the limit, but refuses any finish more than 30 days after the start.
+- Sign-out removes the stored snapshot (email, history) and keeps the unsent queue. The demo stores nothing.
+- Reset waits for the queue lock, so a send in flight cannot outlive it. The worker precaches with `cache: 'reload'`, and a file that cannot be fetched fails the install.
+
+- Signing out offline queues the logout (`offline:logout`) and sends it before the next sign-in and when the device is back online, so the refresh cookie cannot sign the previous user back in.
+- One outbox item that always fails with a server error is skipped, not blocking: later answers still sync. `/sw.js` is looked for again every hour while the app stays open, and the update banner never shows on the first install.
+- The exam finish time is reported on the server's clock (server start plus time elapsed on the device), so a device clock that is off cannot make a hand-in look late.
+- A session that ends for good (a 401 the refresh cannot recover) signs her out in the app and sends her to login; the queue stays and syncs after she signs in. The Google button drops a remembered sign-out. Exam answers are dated with the device clock, and a failed history reload after a hand-in no longer hides the score.
+- Known, left: two tabs loading while a third syncs can show an answer twice or miss one until the next reload.
+
+## Cloudflare
+
+The site sits behind Cloudflare, which caches `/sw.js` (today the app's HTML fallback, `max-age=14400`). Before the first deploy add a cache rule that bypasses the cache for `/sw.js` (and `/index.html`), then purge the cache once after the deploy. Without it the worker fails to register until the stale copy expires, and every update waits up to 4 hours. Caddy should also send `Cache-Control: no-cache` for `/sw.js`.
 
 ## Risks
 

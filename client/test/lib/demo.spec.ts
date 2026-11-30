@@ -20,6 +20,13 @@ describe('demo api', () => {
 		expect(await demoApi('/api/me', {method: 'DELETE'})).toEqual({success: true});
 	});
 
+	it('starts on Nordrhein-Westfalen and changes the state in memory', async () => {
+		expect(await demoApi('/api/me', {})).toMatchObject({state: 'NW'});
+		expect(await demoApi('/api/me/state', {method: 'PUT', body: {state: 'BY'}})).toEqual({state: 'BY'});
+		expect(await demoApi('/api/me', {})).toMatchObject({state: 'BY'});
+		await demoApi('/api/me/state', {method: 'PUT', body: {state: 'NW'}});
+	});
+
 	it('records practice answers and judges them from the catalogue', async () => {
 		expect(await demoApi('/api/answers', {method: 'POST', body: {questionId: '1', chosen: key('1'), source: 'practice'}})).toEqual({correct: true, correctIndex: key('1')});
 		expect(await demoApi('/api/answers', {method: 'POST', body: {questionId: '1', chosen: (key('1') + 1) % 4, source: 'weak'}})).toMatchObject({correct: false});

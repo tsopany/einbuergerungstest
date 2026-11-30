@@ -3937,6 +3937,1239 @@
 		"images": []
 	},
 	{
+		"id": "BW-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Baden-Württemberg?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 0,
+		"images": [
+			"BW-1-1.png",
+			"BW-1-2.png",
+			"BW-1-3.png",
+			"BW-1-4.png"
+		]
+	},
+	{
+		"id": "BW-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Baden-Württemberg?",
+		"options": [
+			"Mecklenburgische Seenplatte",
+			"Neckar-Odenwald-Kreis",
+			"Nordfriesland",
+			"Altötting"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BW-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Baden-Württemberg gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BW-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Baden-Württemberg bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BW-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Baden-Württemberg?",
+		"options": [
+			"blau-weiß-rot",
+			"schwarz-gold",
+			"weiß-blau",
+			"grün-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BW-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Baden-Württemberg über politische Themen informieren?",
+		"options": [
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Verbraucherzentrale",
+			"bei der Landeszentrale für politische Bildung",
+			"bei den Kirchen"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BW-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Baden-Württemberg heißt …",
+		"options": [
+			"Heidelberg.",
+			"Stuttgart.",
+			"Karlsruhe.",
+			"Mannheim."
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BW-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Baden-Württemberg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 1,
+		"images": [
+			"BW-8-1.png"
+		]
+	},
+	{
+		"id": "BW-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Baden-Württemberg?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BW-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Baden-Württemberg nicht?",
+		"options": [
+			"Finanzministerin/Finanzminister",
+			"Justizministerin/Justizminister",
+			"Innenministerin/Innenminister",
+			"Außenministerin/Außenminister"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BY-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Freistaat Bayern?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 1,
+		"images": [
+			"BY-1-1.png",
+			"BY-1-2.png",
+			"BY-1-3.png",
+			"BY-1-4.png"
+		]
+	},
+	{
+		"id": "BY-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Bayern?",
+		"options": [
+			"Prignitz",
+			"Rhein-Sieg-Kreis",
+			"Nordfriesland",
+			"Altötting"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BY-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Bayern gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BY-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Bayern bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BY-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Bayern?",
+		"options": [
+			"blau-weiß-rot",
+			"weiß-blau",
+			"grün-weiß-rot",
+			"schwarz-gelb"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BY-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Bayern über politische Themen informieren?",
+		"options": [
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Landeszentrale für politische Bildung",
+			"bei der Verbraucherzentrale",
+			"bei den Kirchen"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BY-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Bayern heißt …",
+		"options": [
+			"Ingolstadt.",
+			"Regensburg.",
+			"Nürnberg.",
+			"München."
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BY-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Bayern?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 3,
+		"images": [
+			"BY-8-1.png"
+		]
+	},
+	{
+		"id": "BY-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Bayern?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BY-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Bayern nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BE-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Berlin?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 3,
+		"images": [
+			"BE-1-1.png",
+			"BE-1-2.png",
+			"BE-1-3.png",
+			"BE-1-4.png"
+		]
+	},
+	{
+		"id": "BE-2",
+		"part": "state",
+		"text": "Welches ist ein Bezirk von Berlin?",
+		"options": [
+			"Altona",
+			"Prignitz",
+			"Pankow",
+			"Mecklenburgische Seenplatte"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BE-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird das Landesparlament in Berlin gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BE-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Berlin bei Kommunalwahlen (Wahl der Bezirksverordnetenversammlung) wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BE-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Berlin?",
+		"options": [
+			"blau-weiß-rot",
+			"weiß-rot",
+			"grün-weiß-rot",
+			"schwarz-gold"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BE-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Berlin über politische Themen informieren?",
+		"options": [
+			"beim Ordnungsamt der Gemeinde",
+			"bei den Kirchen",
+			"bei der Verbraucherzentrale",
+			"bei der Landeszentrale für politische Bildung"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BE-7",
+		"part": "state",
+		"text": "Welches Bundesland ist ein Stadtstaat?",
+		"options": [
+			"Berlin",
+			"Saarland",
+			"Brandenburg",
+			"Hessen"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "BE-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Berlin?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 3,
+		"images": [
+			"BE-8-1.png"
+		]
+	},
+	{
+		"id": "BE-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Berlin?",
+		"options": [
+			"Ministerpräsidentin/Ministerpräsident",
+			"Oberbürgermeisterin/Oberbürgermeister",
+			"Präsidentin/Präsident des Senates",
+			"Regierende Bürgermeisterin/Regierender Bürgermeister"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BE-10",
+		"part": "state",
+		"text": "Welche Senatorin/welchen Senator hat Berlin nicht?",
+		"options": [
+			"Finanzsenatorin/Finanzsenator",
+			"Innensenatorin/Innensenator",
+			"Senatorin/Senator für Außenbeziehungen",
+			"Justizsenatorin/Justizsenator"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BB-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Brandenburg?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 0,
+		"images": [
+			"BB-1-1.png",
+			"BB-1-2.png",
+			"BB-1-3.png",
+			"BB-1-4.png"
+		]
+	},
+	{
+		"id": "BB-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Brandenburg?",
+		"options": [
+			"Prignitz",
+			"Rhein-Sieg-Kreis",
+			"Vogtlandkreis",
+			"Amberg-Sulzbach"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "BB-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Brandenburg gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BB-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Brandenburg bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BB-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Brandenburg?",
+		"options": [
+			"blau-weiß-rot",
+			"rot-weiß",
+			"grün-weiß-rot",
+			"schwarz-gelb"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "BB-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Brandenburg über politische Themen informieren?",
+		"options": [
+			"bei den Kirchen",
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Landeszentrale für politische Bildung",
+			"bei der Verbraucherzentrale"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "BB-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Brandenburg heißt …",
+		"options": [
+			"Potsdam.",
+			"Cottbus.",
+			"Brandenburg.",
+			"Frankfurt/Oder."
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "BB-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Brandenburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 3,
+		"images": [
+			"BB-8-1.png"
+		]
+	},
+	{
+		"id": "BB-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Brandenburg?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "BB-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Brandenburg nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zur Freien Hansestadt Bremen?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 2,
+		"images": [
+			"HB-1-1.png",
+			"HB-1-2.png",
+			"HB-1-3.png",
+			"HB-1-4.png"
+		]
+	},
+	{
+		"id": "HB-2",
+		"part": "state",
+		"text": "Welches ist ein Stadtteil von Bremen?",
+		"options": [
+			"Altona",
+			"Hemelingen",
+			"Pankow",
+			"Babelsberg"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird das Landesparlament in Bremen gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Bremen bei den Wahlen zur Bürgerschaft (Landtag) wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Bremen?",
+		"options": [
+			"blau-weiß-rot",
+			"rot-weiß",
+			"grün-weiß-rot",
+			"schwarz-gold"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Bremen über politische Themen informieren?",
+		"options": [
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Landeszentrale für politische Bildung",
+			"bei den Kirchen",
+			"bei der Verbraucherzentrale"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HB-7",
+		"part": "state",
+		"text": "Was ist ein deutscher Stadtstaat?",
+		"options": [
+			"Bremen",
+			"München",
+			"Frankfurt",
+			"Erfurt"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "HB-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Bremen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 0,
+		"images": [
+			"HB-8-1.png"
+		]
+	},
+	{
+		"id": "HB-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Bremen?",
+		"options": [
+			"Ministerpräsidentin/Ministerpräsident",
+			"Erste Bürgermeisterin/Erster Bürgermeister",
+			"Präsidentin/Präsident des Senates",
+			"Regierende Bürgermeisterin/Regierender Bürgermeister"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "HB-10",
+		"part": "state",
+		"text": "Welche Senatorin/welchen Senator hat Bremen nicht?",
+		"options": [
+			"Senatorin/Senator für Außenbeziehungen",
+			"Finanzsenatorin/Finanzsenator",
+			"Justizsenatorin/Justizsenator",
+			"Innensenatorin/Innensenator"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "HH-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zur Freien und Hansestadt Hamburg?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 1,
+		"images": [
+			"HH-1-1.png",
+			"HH-1-2.png",
+			"HH-1-3.png",
+			"HH-1-4.png"
+		]
+	},
+	{
+		"id": "HH-2",
+		"part": "state",
+		"text": "Welches ist ein Bezirk von Hamburg?",
+		"options": [
+			"Altona",
+			"Hemelingen",
+			"Pankow",
+			"Mecklenburgische Seenplatte"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "HH-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird das Landesparlament in Hamburg gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "HH-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Hamburg bei Kommunalwahlen (Wahl der Bezirksversammlungen) wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HH-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Hamburg?",
+		"options": [
+			"blau-weiß-rot",
+			"weiß-rot",
+			"grün-weiß-rot",
+			"schwarz-gelb"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HH-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Hamburg über politische Themen informieren?",
+		"options": [
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Verbraucherzentrale",
+			"bei den Kirchen",
+			"bei der Landeszentrale für politische Bildung"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "HH-7",
+		"part": "state",
+		"text": "Welches Bundesland ist ein Stadtstaat?",
+		"options": [
+			"Hamburg",
+			"Sachsen",
+			"Bayern",
+			"Thüringen"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "HH-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Hamburg?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 2,
+		"images": [
+			"HH-8-1.png"
+		]
+	},
+	{
+		"id": "HH-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef des Stadtstaates Hamburg?",
+		"options": [
+			"Ministerpräsidentin/Ministerpräsident",
+			"Erste Bürgermeisterin/Erster Bürgermeister",
+			"Regierende Senatorin/Regierender Senator",
+			"Oberbürgermeisterin/Oberbürgermeister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HH-10",
+		"part": "state",
+		"text": "Welche Senatorin/welchen Senator hat Hamburg nicht?",
+		"options": [
+			"Justizsenatorin/Justizsenator",
+			"Senatorin/Senator für Außenbeziehungen",
+			"Finanzsenatorin/Finanzsenator",
+			"Innensenatorin/Innensenator"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HE-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Hessen?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 0,
+		"images": [
+			"HE-1-1.png",
+			"HE-1-2.png",
+			"HE-1-3.png",
+			"HE-1-4.png"
+		]
+	},
+	{
+		"id": "HE-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Hessen?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Prignitz",
+			"Main-Taunus-Kreis"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "HE-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Hessen gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "HE-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Hessen bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "HE-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Hessen?",
+		"options": [
+			"blau-weiß-rot",
+			"rot-weiß",
+			"schwarz-gold",
+			"grün-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "HE-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Hessen über politische Themen informieren?",
+		"options": [
+			"bei der Landeszentrale für politische Bildung",
+			"bei der Verbraucherzentrale",
+			"beim Ordnungsamt der Gemeinde",
+			"bei den Kirchen"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "HE-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Hessen heißt …",
+		"options": [
+			"Kassel.",
+			"Darmstadt.",
+			"Frankfurt.",
+			"Wiesbaden."
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "HE-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Hessen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 2,
+		"images": [
+			"HE-8-1.png"
+		]
+	},
+	{
+		"id": "HE-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Hessen?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "HE-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Hessen nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "MV-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Mecklenburg-Vorpommern?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 2,
+		"images": [
+			"MV-1-1.png",
+			"MV-1-2.png",
+			"MV-1-3.png",
+			"MV-1-4.png"
+		]
+	},
+	{
+		"id": "MV-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Mecklenburg-Vorpommern?",
+		"options": [
+			"Prignitz",
+			"Mecklenburgische Seenplatte",
+			"Vogtlandkreis",
+			"Rhein-Sieg-Kreis"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "MV-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Mecklenburg-Vorpommern gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "MV-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Mecklenburg-Vorpommern bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "MV-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Mecklenburg-Vorpommern?",
+		"options": [
+			"schwarz-rot-gold",
+			"blau-weiß-gelb-rot",
+			"grün-weiß-rot",
+			"schwarz-gelb"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "MV-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Mecklenburg-Vorpommern über politische Themen informieren?",
+		"options": [
+			"bei der Landeszentrale für politische Bildung",
+			"bei den Kirchen",
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Verbraucherzentrale"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "MV-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Mecklenburg-Vorpommern heißt …",
+		"options": [
+			"Greifswald.",
+			"Schwerin.",
+			"Rostock.",
+			"Wismar."
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "MV-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Mecklenburg-Vorpommern?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 2,
+		"images": [
+			"MV-8-1.png"
+		]
+	},
+	{
+		"id": "MV-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Mecklenburg-Vorpommern?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "MV-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Mecklenburg-Vorpommern nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "NI-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Niedersachsen?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 2,
+		"images": [
+			"NI-1-1.png",
+			"NI-1-2.png",
+			"NI-1-3.png",
+			"NI-1-4.png"
+		]
+	},
+	{
+		"id": "NI-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Niedersachsen?",
+		"options": [
+			"Ammerland",
+			"Rhein-Sieg-Kreis",
+			"Nordfriesland",
+			"Vogtlandkreis"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "NI-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Niedersachsen gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "NI-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Niedersachsen bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "NI-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Niedersachsen?",
+		"options": [
+			"weiß-blau",
+			"schwarz-rot-gold",
+			"schwarz-gelb",
+			"blau-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "NI-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Niedersachsen über politische Themen informieren?",
+		"options": [
+			"bei der Landeszentrale für politische Bildung",
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Verbraucherzentrale",
+			"bei den Kirchen"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "NI-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Niedersachsen heißt …",
+		"options": [
+			"Hannover.",
+			"Braunschweig.",
+			"Wolfsburg.",
+			"Osnabrück."
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "NI-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Niedersachsen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 0,
+		"images": [
+			"NI-8-1.png"
+		]
+	},
+	{
+		"id": "NI-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Niedersachsen?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "NI-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Niedersachsen nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
 		"id": "NW-1",
 		"part": "state",
 		"text": "Welches Wappen gehört zum Bundesland Nordrhein-Westfalen?",
@@ -4064,6 +5297,828 @@
 		"id": "NW-10",
 		"part": "state",
 		"text": "Welche Ministerin/welchen Minister hat Nordrhein-Westfalen nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "RP-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Rheinland-Pfalz?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 0,
+		"images": [
+			"RP-1-1.png",
+			"RP-1-2.png",
+			"RP-1-3.png",
+			"RP-1-4.png"
+		]
+	},
+	{
+		"id": "RP-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Rheinland-Pfalz?",
+		"options": [
+			"Westerwaldkreis",
+			"Altötting",
+			"Emsland",
+			"Prignitz"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "RP-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Rheinland-Pfalz gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "RP-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Rheinland-Pfalz bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "RP-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Rheinland-Pfalz?",
+		"options": [
+			"weiß-rot",
+			"schwarz-rot-gold",
+			"schwarz-gelb",
+			"grün-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "RP-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Rheinland-Pfalz über politische Themen informieren?",
+		"options": [
+			"bei den Kirchen",
+			"bei der Verbraucherzentrale",
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Landeszentrale für politische Bildung"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "RP-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Rheinland-Pfalz heißt …",
+		"options": [
+			"Mainz.",
+			"Kaiserslautern.",
+			"Ludwigshafen.",
+			"Koblenz."
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "RP-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Rheinland-Pfalz?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 0,
+		"images": [
+			"RP-8-1.png"
+		]
+	},
+	{
+		"id": "RP-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Rheinland-Pfalz?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "RP-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Rheinland-Pfalz nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SL-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Saarland?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 3,
+		"images": [
+			"SL-1-1.png",
+			"SL-1-2.png",
+			"SL-1-3.png",
+			"SL-1-4.png"
+		]
+	},
+	{
+		"id": "SL-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis im Saarland?",
+		"options": [
+			"Mecklenburgische Seenplatte",
+			"Altötting",
+			"Neunkirchen",
+			"Rhein-Sieg-Kreis"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SL-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag des Saarlandes gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SL-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man im Saarland bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SL-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge des Saarlandes?",
+		"options": [
+			"weiß-blau",
+			"schwarz-rot-gold",
+			"schwarz-gelb",
+			"grün-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SL-6",
+		"part": "state",
+		"text": "Wo können Sie sich im Saarland über politische Themen informieren?",
+		"options": [
+			"bei den Kirchen",
+			"bei der Landeszentrale für politische Bildung",
+			"bei der Verbraucherzentrale",
+			"beim Ordnungsamt der Gemeinde"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SL-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt des Saarlandes heißt …",
+		"options": [
+			"Neunkirchen.",
+			"Homburg.",
+			"Saarbrücken.",
+			"Völklingen."
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SL-8",
+		"part": "state",
+		"text": "Welches Bundesland ist das Saarland?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 1,
+		"images": [
+			"SL-8-1.png"
+		]
+	},
+	{
+		"id": "SL-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef des Saarlandes?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "SL-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat das Saarland nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SN-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Freistaat Sachsen?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 3,
+		"images": [
+			"SN-1-1.png",
+			"SN-1-2.png",
+			"SN-1-3.png",
+			"SN-1-4.png"
+		]
+	},
+	{
+		"id": "SN-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Sachsen?",
+		"options": [
+			"Vogtlandkreis",
+			"Altötting",
+			"Uckermark",
+			"Nordfriesland"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "SN-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Sachsen gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SN-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Sachsen bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SN-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Sachsen?",
+		"options": [
+			"blau-weiß-rot",
+			"weiß-grün",
+			"grün-weiß-rot",
+			"schwarz-gelb"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SN-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Sachsen über politische Themen informieren?",
+		"options": [
+			"bei der Landeszentrale für politische Bildung",
+			"beim Ordnungsamt der Gemeinde",
+			"bei den Kirchen",
+			"bei der Verbraucherzentrale"
+		],
+		"correct": 0,
+		"images": []
+	},
+	{
+		"id": "SN-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Sachsen heißt …",
+		"options": [
+			"Leipzig.",
+			"Dresden.",
+			"Chemnitz.",
+			"Zwickau."
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SN-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Sachsen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 3,
+		"images": [
+			"SN-8-1.png"
+		]
+	},
+	{
+		"id": "SN-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "SN-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Sachsen nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "ST-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Sachsen-Anhalt?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 3,
+		"images": [
+			"ST-1-1.png",
+			"ST-1-2.png",
+			"ST-1-3.png",
+			"ST-1-4.png"
+		]
+	},
+	{
+		"id": "ST-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Sachsen-Anhalt?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Uckermark",
+			"Börde"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "ST-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Sachsen-Anhalt gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "ST-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Sachsen-Anhalt bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "ST-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Sachsen-Anhalt?",
+		"options": [
+			"blau-weiß-rot",
+			"gelb-schwarz",
+			"grün-weiß-rot",
+			"weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "ST-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Sachsen-Anhalt über politische Themen informieren?",
+		"options": [
+			"bei den Kirchen",
+			"bei der Landeszentrale für politische Bildung",
+			"beim Ordnungsamt der Gemeinde",
+			"bei der Verbraucherzentrale"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "ST-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Sachsen-Anhalt heißt …",
+		"options": [
+			"Halle.",
+			"Dessau.",
+			"Magdeburg.",
+			"Wittenberg."
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "ST-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Sachsen-Anhalt?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 2,
+		"images": [
+			"ST-8-1.png"
+		]
+	},
+	{
+		"id": "ST-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Sachsen-Anhalt?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "ST-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Sachsen-Anhalt nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SH-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Bundesland Schleswig-Holstein?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 2,
+		"images": [
+			"SH-1-1.png",
+			"SH-1-2.png",
+			"SH-1-3.png",
+			"SH-1-4.png"
+		]
+	},
+	{
+		"id": "SH-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Schleswig-Holstein?",
+		"options": [
+			"Ammerland",
+			"Mecklenburgische Seenplatte",
+			"Nordfriesland",
+			"Rhein-Sieg-Kreis"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SH-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Schleswig-Holstein gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SH-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Schleswig-Holstein bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SH-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Schleswig-Holstein?",
+		"options": [
+			"weiß-blau",
+			"blau-weiß-rot",
+			"weiß-rot",
+			"grün-weiß-rot"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "SH-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Schleswig-Holstein über politische Themen informieren?",
+		"options": [
+			"bei der Verbraucherzentrale",
+			"beim Ordnungsamt der Gemeinde",
+			"beim / bei der Landesbeauftragten für politische Bildung",
+			"bei den Kirchen"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "SH-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Schleswig-Holstein heißt …",
+		"options": [
+			"Husum.",
+			"Flensburg.",
+			"Lübeck.",
+			"Kiel."
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "SH-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Schleswig-Holstein?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 0,
+		"images": [
+			"SH-8-1.png"
+		]
+	},
+	{
+		"id": "SH-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Schleswig-Holstein?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "SH-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Schleswig-Holstein nicht?",
+		"options": [
+			"Justizministerin/Justizminister",
+			"Außenministerin/Außenminister",
+			"Finanzministerin/Finanzminister",
+			"Innenministerin/Innenminister"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "TH-1",
+		"part": "state",
+		"text": "Welches Wappen gehört zum Freistaat Thüringen?",
+		"options": [
+			"Bild 1",
+			"Bild 2",
+			"Bild 3",
+			"Bild 4"
+		],
+		"correct": 3,
+		"images": [
+			"TH-1-1.png",
+			"TH-1-2.png",
+			"TH-1-3.png",
+			"TH-1-4.png"
+		]
+	},
+	{
+		"id": "TH-2",
+		"part": "state",
+		"text": "Welches ist ein Landkreis in Thüringen?",
+		"options": [
+			"Ammerland",
+			"Altötting",
+			"Nordfriesland",
+			"Wartburgkreis"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "TH-3",
+		"part": "state",
+		"text": "Für wie viele Jahre wird der Landtag in Thüringen gewählt?",
+		"options": [
+			"3",
+			"4",
+			"5",
+			"6"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "TH-4",
+		"part": "state",
+		"text": "Ab welchem Alter darf man in Thüringen bei Kommunalwahlen wählen?",
+		"options": [
+			"14",
+			"16",
+			"18",
+			"20"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "TH-5",
+		"part": "state",
+		"text": "Welche Farben hat die Landesflagge von Thüringen?",
+		"options": [
+			"blau-weiß-rot",
+			"weiß-rot",
+			"grün-weiß-rot",
+			"schwarz-gold"
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "TH-6",
+		"part": "state",
+		"text": "Wo können Sie sich in Thüringen über politische Themen informieren?",
+		"options": [
+			"bei den Kirchen",
+			"bei der Verbraucherzentrale",
+			"bei der Landeszentrale für politische Bildung",
+			"beim Ordnungsamt der Gemeinde"
+		],
+		"correct": 2,
+		"images": []
+	},
+	{
+		"id": "TH-7",
+		"part": "state",
+		"text": "Die Landeshauptstadt von Thüringen heißt …",
+		"options": [
+			"Eisenach.",
+			"Erfurt.",
+			"Gera.",
+			"Jena."
+		],
+		"correct": 1,
+		"images": []
+	},
+	{
+		"id": "TH-8",
+		"part": "state",
+		"text": "Welches Bundesland ist Thüringen?",
+		"options": [
+			"1",
+			"2",
+			"3",
+			"4"
+		],
+		"correct": 1,
+		"images": [
+			"TH-8-1.png"
+		]
+	},
+	{
+		"id": "TH-9",
+		"part": "state",
+		"text": "Wie nennt man die Regierungschefin/den Regierungschef in Thüringen?",
+		"options": [
+			"Erste Ministerin/Erster Minister",
+			"Premierministerin/Premierminister",
+			"Bürgermeisterin/Bürgermeister",
+			"Ministerpräsidentin/Ministerpräsident"
+		],
+		"correct": 3,
+		"images": []
+	},
+	{
+		"id": "TH-10",
+		"part": "state",
+		"text": "Welche Ministerin/welchen Minister hat Thüringen nicht?",
 		"options": [
 			"Justizministerin/Justizminister",
 			"Außenministerin/Außenminister",

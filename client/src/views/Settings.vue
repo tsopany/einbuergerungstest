@@ -6,13 +6,23 @@
 			<p v-if="auth.user" class="muted account">{{ t('settings.account', {email: auth.user.email}) }}</p>
 			<p v-if="done" class="done" role="status">{{ t('settings.resetDone') }}</p>
 			<p v-if="failed" class="err" role="alert">{{ t('settings.failed') }}</p>
+			<label v-if="auth.user" class="state-select">
+				<span>{{ t('settings.state') }}</span>
+				<select :value="auth.user.state ?? ''" :disabled="!online" @change="changeState($event.target as HTMLSelectElement)">
+					<option v-for="state in STATES" :key="state.code" :value="state.code">{{ state.name }}</option>
+				</select>
+				<span class="muted">{{ t('settings.stateHint') }}</span>
+			</label>
 			<label class="shuffle">
 				<input type="checkbox" :checked="shuffleAnswers" @change="setShuffleAnswers(($event.target as HTMLInputElement).checked)" />
 				<span>{{ t('settings.shuffle') }}</span>
 				<span class="muted">{{ t('settings.shuffleHint') }}</span>
 			</label>
+			<p v-if="!online" class="muted offline-note">{{ t('settings.onlineOnly') }}</p>
 			<section v-for="action in actions" :key="action.name" class="action" :class="action.name">
-				<button v-if="asking !== action.name" class="ghost danger ask" type="button" @click="ask(action.name)">{{ t(`settings.${action.name}`) }}</button>
+				<button v-if="asking !== action.name" class="ghost danger ask" type="button" :disabled="!online" @click="ask(action.name)">
+					{{ t(`settings.${action.name}`) }}
+				</button>
 				<div v-else class="confirm" role="alertdialog">
 					<span>{{ t(`settings.${action.name}Warning`) }}</span>
 					<div class="row">
@@ -31,9 +41,11 @@
 	import {useRouter} from 'vue-router';
 
 	import AppHeader from '@/components/AppHeader.vue';
+	import {online} from '@/lib/online';
 	import {setShuffleAnswers, shuffleAnswers} from '@/lib/order';
 	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';
+	import {STATES, type StateCode} from '#shared/ids';
 
 	const {t} = useI18n();
 	const auth = useAuthStore();
@@ -59,6 +71,12 @@
 			asking.value = '';
 			return false;
 		}
+	}
+
+	async function changeState(select: HTMLSelectElement): Promise<void> {
+		failed.value = false;
+		done.value = false;
+		if (!(await attempt(() => auth.setState(select.value as StateCode)))) select.value = auth.user?.state ?? '';
 	}
 
 	async function reset(): Promise<void> {

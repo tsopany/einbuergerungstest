@@ -1,8 +1,9 @@
 import {config, flushPromises, mount, RouterLinkStub} from '@vue/test-utils';
 import {createMemoryHistory, createRouter} from 'vue-router';
 
-import {fail, serverAnswer, signedIn, stubApi} from '../_helpers/api';
+import {down, fail, serverAnswer, signedIn, stubApi} from '../_helpers/api';
 import i18n from '@/lib/i18n';
+import {readOutbox} from '@/lib/offline';
 import {setShuffleAnswers} from '@/lib/order';
 import {questionById} from '@/lib/questions';
 import {useProgressStore} from '@/stores/progress';
@@ -122,12 +123,21 @@ describe('Question', () => {
 		expect(calls.filter((call) => call.method === 'POST')).toHaveLength(1);
 	});
 
-	it('unlocks the options and says so when the answer could not be saved', async () => {
-		const {wrapper} = await mountQuestion('/p/frage/1', '1', {'POST /api/answers': fail(500)});
+	it('shows the verdict at once and keeps the answer for later when the network is down', async () => {
+		const {wrapper, progress} = await mountQuestion('/p/frage/1', '1', {'POST /api/answers': down});
+		await wrapper.findAll('.option')[0].trigger('click');
+		await flushPromises();
+		expect(wrapper.find('.verdict').exists()).toBe(true);
+		expect(readOutbox('u1')).toHaveLength(1);
+		expect(progress.answers.at(-1)).toMatchObject({questionId: '1'});
+	});
+
+	it('unlocks the options and says so when the answer cannot be recorded', async () => {
+		const {wrapper, progress} = await mountQuestion('/p/frage/1', '1');
+		vi.spyOn(progress, 'record').mockRejectedValue(new Error('no'));
 		await wrapper.findAll('.option')[0].trigger('click');
 		await flushPromises();
 		expect(wrapper.find('.err').text()).toContain('konnte nicht gespeichert werden');
-		expect(wrapper.find('.verdict').exists()).toBe(false);
 		expect(wrapper.findAll('.option')[0].attributes('disabled')).toBeUndefined();
 	});
 
@@ -143,6 +153,24 @@ describe('Question', () => {
 		expect(wrapper.find('.verdict').exists()).toBe(false);
 		expect(wrapper.findAll('.option').every((option) => option.attributes('disabled') === undefined)).toBe(true);
 		expect(wrapper.find('.question-text').text()).toBe(questionById.get('7')!.text);
+	});
+
+	it('keeps the picture options locked until all four pictures have loaded or failed, then sends the index that was clicked', async () => {
+		const {wrapper, calls} = await mountQuestion('/p/frage/21', '21', {'POST /api/answers': {correct: false, correctIndex: key('21')}});
+		const locked = () => wrapper.findAll('.option').map((option) => option.attributes('disabled') !== undefined);
+		expect(locked()).toEqual([true, true, true, true]);
+		const pictures = wrapper.findAll('.option img');
+		await pictures[0].trigger('load');
+		await pictures[1].trigger('error');
+		await pictures[2].trigger('load');
+		expect(locked()).toEqual([true, true, true, true]);
+		await wrapper.findAll('.option')[2].trigger('click');
+		expect(calls.some((call) => call.path === '/api/answers' && call.method === 'POST')).toBe(false);
+		await pictures[3].trigger('error');
+		expect(locked()).toEqual([false, false, false, false]);
+		await wrapper.findAll('.option')[2].trigger('click');
+		await flushPromises();
+		expect(calls.at(-1)).toMatchObject({method: 'POST', path: '/api/answers', body: {questionId: '21', chosen: 2}});
 	});
 
 	it('shows the four pictures as options with their credit', async () => {

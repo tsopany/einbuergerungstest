@@ -6,13 +6,16 @@ const FAIL = Symbol('fail');
 
 export const fail = (status: number, body: unknown = {message: 'No', code: 'no'}) => ({[FAIL]: true, status, body});
 
+export const down = (): never => {
+	throw new TypeError('Failed to fetch');
+};
+
 export interface Call {
 	method: string;
 	path: string;
 	body: any;
 }
 
-/** Answers fetch from a table of "METHOD /path" entries (a value, a function of the body, or fail(status)). */
 export function stubApi(routes: Record<string, unknown>) {
 	const calls: Call[] = [];
 	vi.stubGlobal(
@@ -34,7 +37,6 @@ export function stubApi(routes: Record<string, unknown>) {
 	return calls;
 }
 
-/** A fresh pinia with a signed-in user and a token, so requests go straight out. */
 export function signedIn() {
 	const pinia = createPinia();
 	setActivePinia(pinia);

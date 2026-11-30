@@ -1,4 +1,4 @@
-import {api, ApiError, apiUrl, errorText} from '@/lib/api';
+import {api, ApiError, apiUrl, errorText, unreachable} from '@/lib/api';
 import i18n from '@/lib/i18n';
 
 const respond = (status: number, body: unknown) =>
@@ -32,6 +32,17 @@ describe('api', () => {
 			headers: {'x-requested-with': 'einbuergerungstest', authorization: 'Bearer tok'},
 			body: undefined
 		});
+	});
+
+	it.each([
+		[new TypeError('Failed to fetch'), true],
+		[new ApiError(500, 'x'), true],
+		[new ApiError(408, 'x'), true],
+		[new ApiError(429, 'x'), true],
+		[new ApiError(401, 'x'), false],
+		[new ApiError(400, 'x'), false]
+	])('knows whether %s means the server cannot be reached', (error, expected) => {
+		expect(unreachable(error)).toBe(expected);
 	});
 
 	it('sends a json body', async () => {

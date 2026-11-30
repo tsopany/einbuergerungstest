@@ -9,6 +9,8 @@ const body = z.object({
 	questionId: z.string().refine(isQuestionId, "Unknown question id"),
 	chosen: z.number().int().min(0).max(3),
 	source: z.enum(["practice", "weak", "easy"]),
+	clientId: z.uuid().optional(),
+	answeredAt: z.number().int().optional(),
 });
 
 export default async function answerRoutes(app: FastifyInstance) {

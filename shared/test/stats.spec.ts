@@ -1,7 +1,9 @@
-import { QUESTION_IDS } from "../question";
+import { questionIds } from "../question";
 import { mulberry32 } from "../rng";
 import { deriveStates, type Answer } from "../state";
 import { accuracy, chanceOf, GUESS_CHANCE, readiness, summarize, weakest } from "../stats";
+
+const QUESTION_IDS = questionIds("NW");
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 100 * DAY;
@@ -89,6 +91,19 @@ describe("readiness", () => {
 		expect(result.probability).toBeLessThan(0.02);
 		expect(result.expectedScore).toBeGreaterThan(7.5);
 		expect(result.expectedScore).toBeLessThan(9);
+	});
+
+	it("computes the expected score from the per-question chances, so it does not move between runs", () => {
+		const answers = [answer("1", true), answer("2", false), answer("NW-1", true)];
+		const first = readiness(QUESTION_IDS, answers, mulberry32(1), 50);
+		const second = readiness(QUESTION_IDS, answers, mulberry32(99), 700);
+		expect(second.expectedScore).toBe(first.expectedScore);
+		expect(readiness(QUESTION_IDS, [], mulberry32(5), 10).expectedScore).toBeCloseTo(33 * 0.25, 10);
+		const general = (299 * 0.25 + 2 / 3) / 300;
+		const state = (9 * 0.25 + 2 / 3) / 10;
+		expect(
+			readiness(QUESTION_IDS, [answer("1", true), answer("NW-1", true)], mulberry32(5), 10).expectedScore,
+		).toBeCloseTo(general * 30 + state * 3, 10);
 	});
 
 	it("is near certain when everything was answered right many times", () => {

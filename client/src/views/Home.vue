@@ -9,6 +9,7 @@
 			</p>
 			<p v-else-if="!progress.loaded" class="muted loading">{{ t('loading') }}</p>
 			<template v-else>
+				<p v-if="stateName" class="state mono muted">{{ stateName }}</p>
 				<p class="phase mono">{{ summary.phase === 'coverage' ? t('home.phaseCoverage', {seen: summary.seen, total}) : t('home.phaseWeighted') }}</p>
 				<div class="row actions">
 					<router-link class="primary practice" to="/p/frage">{{ t('home.practice') }}</router-link>
@@ -17,7 +18,7 @@
 					<router-link class="primary exam" to="/p/pruefung">{{ t('home.exam') }}</router-link>
 				</div>
 				<section class="counts">
-					<div class="stats">
+					<div class="stats tiles">
 						<div class="stat">
 							<span class="muted">{{ t('home.mastered') }}</span><strong class="mastered">{{ summary.mastered }}</strong>
 						</div>
@@ -36,7 +37,7 @@
 				</section>
 				<section>
 					<h2>{{ t('home.accuracy') }}</h2>
-					<div class="stats">
+					<div class="stats tiles">
 						<div class="stat">
 							<span class="muted">{{ t('home.overall') }}</span><strong class="overall">{{ percent(rates.overall.rate) }}</strong>
 						</div>
@@ -47,10 +48,16 @@
 				</section>
 				<section>
 					<h2>{{ t('home.readiness') }}</h2>
-					<p class="readiness">
+					<p v-if="enoughData" class="readiness">
 						<strong>{{ t('home.readinessText', {percent: Math.round(readiness.probability * 100)}) }}</strong>
 					</p>
-					<p class="muted expected">{{ t('home.expected', {score: readiness.expectedScore.toFixed(1)}) }}</p>
+					<p v-if="enoughData" class="muted expected">{{ t('home.expected', {score: readiness.expectedScore.toFixed(1)}) }}</p>
+					<template v-else>
+						<p class="readiness little">
+							<strong>{{ t('home.readinessLittle') }}</strong>
+						</p>
+						<p class="muted little-hint">{{ t('home.readinessLittleHint', {n: MIN_ANSWERS}) }}</p>
+					</template>
 				</section>
 				<section>
 					<h2>{{ t('home.weakest') }}</h2>
@@ -88,18 +95,24 @@
 	import AppHeader from '@/components/AppHeader.vue';
 	import {formatDuration} from '@/lib/format';
 	import {questionById} from '@/lib/questions';
+	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';
-	import {QUESTION_COUNT as total} from '#shared/ids';
+	import {STATES} from '#shared/ids';
+	import {MIN_ANSWERS} from '#shared/stats';
 
 	const {t} = useI18n();
 	const progress = useProgressStore();
 	const failed = ref(false);
+	const auth = useAuthStore();
+	const total = computed(() => progress.ids.length);
+	const stateName = computed(() => STATES.find((state) => state.code === auth.user?.state)?.name ?? '');
 
 	const summary = computed(() => progress.summary);
 	const rates = computed(() => progress.rates());
 	const readiness = computed(() => progress.readinessNow());
+	const enoughData = computed(() => rates.value.overall.total >= MIN_ANSWERS);
 
-	const share = (count: number): string => `${(count / total) * 100}%`;
+	const share = (count: number): string => `${(count / total.value) * 100}%`;
 	const percent = (rate: number | null): string => (rate === null ? t('home.none') : `${Math.round(rate * 100)} %`);
 	const boxOf = (id: string): number => progress.states.get(id)?.box ?? 0;
 	const preview = (id: string): string => {

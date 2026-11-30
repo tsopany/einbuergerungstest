@@ -1,8 +1,17 @@
 import {createI18n} from 'vue-i18n';
 
 const de = {
-	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert'},
-	nav: {label: 'Navigation', legal: 'Rechtliches', settings: 'Einstellungen', questions: 'Fragen', signIn: 'Anmelden', signOut: 'Abmelden', theme: 'Design wechseln'},
+	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
+	nav: {
+		label: 'Navigation',
+		legal: 'Rechtliches',
+		settings: 'Einstellungen',
+		questions: 'Fragen',
+		menu: 'Menü',
+		signIn: 'Anmelden',
+		signOut: 'Abmelden',
+		theme: 'Design wechseln'
+	},
 	loading: 'Lädt …',
 	retry: 'Erneut versuchen',
 	home: {
@@ -19,6 +28,8 @@ const de = {
 		lastWeek: 'Letzte 7 Tage',
 		none: '–',
 		readiness: 'Prüfungsreife',
+		readinessLittle: 'Noch zu wenig Daten',
+		readinessLittleHint: 'Gib mindestens {n} Antworten ab, dann siehst du hier deine Bestehenswahrscheinlichkeit.',
 		readinessText: 'Bestehenswahrscheinlichkeit ~{percent} %',
 		expected: 'Erwartet: {score} von 33 Punkten (bestanden ab 17)',
 		weakest: 'Meine häufigsten Fehler',
@@ -47,7 +58,9 @@ const de = {
 		title: 'Probeprüfung',
 		intro: 'Die Prüfung hat 33 Fragen und dauert 60 Minuten. Du brauchst mindestens 17 richtige Antworten. Während der Prüfung siehst du kein Ergebnis, du kannst aber vor und zurück gehen und Antworten ändern. Mit „Gesamte Prüfung abgeben“ beendest du die ganze Prüfung.',
 		start: 'Prüfung starten',
+		again: 'Neue Probeprüfung starten',
 		startFailed: 'Die Prüfung konnte nicht gestartet werden.',
+		onlineOnly: 'Prüfung nur online',
 		progress: 'Frage {n} von {total}',
 		previous: 'Zurück',
 		next: 'Antwort abgeben',
@@ -75,6 +88,8 @@ const de = {
 	settings: {
 		title: 'Einstellungen',
 		account: 'Angemeldet als {email}',
+		state: 'Bundesland',
+		stateHint: 'Bestimmt die 10 Fragen zu deinem Bundesland. Deine bisherigen Antworten bleiben erhalten.',
 		shuffle: 'Antworten mischen',
 		shuffleHint: 'Aus: Die Reihenfolge bleibt wie im Fragenkatalog.',
 		reset: 'Fortschritt zurücksetzen',
@@ -85,7 +100,13 @@ const de = {
 		deleteWarning: 'Dein Konto und alle gespeicherten Daten werden gelöscht. Das lässt sich nicht rückgängig machen.',
 		deleteConfirm: 'Ja, Konto löschen',
 		cancel: 'Abbrechen',
-		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.'
+		failed: 'Das hat nicht geklappt. Bitte versuche es erneut.',
+		onlineOnly: 'Nur online möglich'
+	},
+	state: {
+		title: 'In welchem Bundesland legst du den Test ab?',
+		lead: 'Der Test enthält 300 allgemeine Fragen und 10 Fragen zu deinem Bundesland. Du kannst es später in den Einstellungen ändern.',
+		onlineOnly: 'Das Bundesland kann nur online gewählt werden.'
 	},
 	questions: {
 		title: 'Alle Fragen',
@@ -93,7 +114,11 @@ const de = {
 		count: '{shown} von {total} Fragen',
 		none: 'Keine Frage gefunden.',
 		id: 'Nr.',
-		question: 'Frage'
+		question: 'Frage',
+		showFor: 'Fragen anzeigen für',
+		answerHit: 'Treffer in Antworten',
+		stats: 'Dein Stand',
+		answer: 'Beantworten'
 	},
 	login: {
 		title: 'Anmelden',
@@ -101,7 +126,8 @@ const de = {
 		google: 'Mit Google anmelden',
 		agree: 'Mit der Anmeldung stimmst du der {privacy} zu.',
 		failed: 'Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.',
-		unverifiedEmail: 'Dein Google-Konto hat keine bestätigte E-Mail-Adresse.'
+		unverifiedEmail: 'Dein Google-Konto hat keine bestätigte E-Mail-Adresse.',
+		onlineOnly: 'Anmelden geht nur online.'
 	},
 	errors: {},
 	legal: {
@@ -112,7 +138,7 @@ const de = {
 			who: {title: 'Verantwortlich', body: 'Betrieben von Predrag Stojadinovic. Bei Fragen zu deinen Daten schreib an die Adresse unten.'},
 			data: {
 				title: 'Was gespeichert wird',
-				body: 'Deine E-Mail-Adresse und die Kennung deines Google-Kontos, deine Antworten mit Zeitpunkt, deine Probeprüfungen und der Stand deines Lernplans.'
+				body: 'Deine E-Mail-Adresse und die Kennung deines Google-Kontos, dein Bundesland, deine Antworten mit Zeitpunkt, deine Probeprüfungen und der Stand deines Lernplans.'
 			},
 			processors: {
 				title: 'Wer die Daten verarbeitet',

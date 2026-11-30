@@ -3,8 +3,9 @@ import {config, flushPromises, mount, RouterLinkStub} from '@vue/test-utils';
 import {fail, serverAnswer, signedIn, stubApi} from '../_helpers/api';
 import i18n from '@/lib/i18n';
 import {questions} from '@/lib/questions';
+import {useAuthStore} from '@/stores/auth';
 import Home from '@/views/Home.vue';
-import {QUESTION_IDS} from '#shared/ids';
+import {questionIds} from '#shared/ids';
 
 config.global.plugins = [];
 
@@ -41,8 +42,35 @@ describe('Home', () => {
 		expect(wrapper.find('.counts').text()).toContain('Unsicher');
 		expect(wrapper.find('.hint').text()).toContain('4× richtig in Folge');
 		expect(wrapper.find('.no-history').exists()).toBe(true);
-		expect(wrapper.find('.readiness').text()).toMatch(/Bestehenswahrscheinlichkeit ~\d+ %/);
-		expect(wrapper.find('.expected').text()).toMatch(/Erwartet: [\d.]+ von 33 Punkten/);
+		expect(wrapper.find('.readiness').text()).toBe('Noch zu wenig Daten');
+		expect(wrapper.find('.little-hint').text()).toContain('mindestens 30 Antworten');
+		expect(wrapper.find('.expected').exists()).toBe(false);
+	});
+
+	it('shows the pass chance and a steady expected score once there are 30 answers', async () => {
+		const answers = Array.from({length: 30}, (_, index) => serverAnswer(String(index + 1), index % 3 !== 0, 1000 + index));
+		const first = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(first.wrapper.find('.readiness').text()).toMatch(/Bestehenswahrscheinlichkeit ~\d+ %/);
+		expect(first.wrapper.find('.little').exists()).toBe(false);
+		const second = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(second.wrapper.find('.expected').text()).toMatch(/Erwartet: [\d.]+ von 33 Punkten/);
+		expect(second.wrapper.find('.expected').text()).toBe(first.wrapper.find('.expected').text());
+	});
+
+	it('gives 29 answers no percentage yet', async () => {
+		const answers = Array.from({length: 29}, (_, index) => serverAnswer(String(index + 1), true, 1000 + index));
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': answers});
+		expect(wrapper.find('.readiness').text()).toBe('Noch zu wenig Daten');
+	});
+
+	it('names the state and counts its questions', async () => {
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': [serverAnswer('NW-1', true)]});
+		expect(wrapper.find('.state').exists()).toBe(false);
+		expect(wrapper.find('.phase').text()).toBe('Phase 1: 1/310 Fragen gesehen');
+		useAuthStore().user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+		await flushPromises();
+		expect(wrapper.find('.state').text()).toBe('Bayern');
+		expect(wrapper.find('.phase').text()).toBe('Phase 1: 0/310 Fragen gesehen');
 	});
 
 	it('links to practising, weak questions and the exam', async () => {
@@ -98,7 +126,7 @@ describe('Home', () => {
 	});
 
 	it('is in phase 2 once every question has an answer', async () => {
-		const {wrapper} = await mountHome({...empty, 'GET /api/answers': QUESTION_IDS.map((id) => serverAnswer(id, true))});
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': questionIds('NW').map((id) => serverAnswer(id, true))});
 		expect(wrapper.find('.phase').text()).toBe('Phase 2: gezieltes Üben');
 		expect(wrapper.find('.unseen').text()).toBe('0');
 	});

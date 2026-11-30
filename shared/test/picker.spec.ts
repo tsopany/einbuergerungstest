@@ -13,9 +13,11 @@ import {
 	reviewPile,
 	weightOf,
 } from "../picker";
-import { QUESTION_IDS } from "../question";
+import { questionIds } from "../question";
 import { mulberry32 } from "../rng";
 import { deriveStates, type Answer } from "../state";
+
+const QUESTION_IDS = questionIds("NW");
 
 const HOUR = 60 * 60 * 1000;
 const NOW = 1_000 * HOUR;
@@ -92,6 +94,11 @@ describe("coverage phase", () => {
 		const unseen = pick([], always(0));
 		expect(IDS).toContain(unseen);
 		expect(pick([answer("1", true, NOW - HOUR)], always(0))).not.toBe("1");
+	});
+
+	it("never takes a review question from outside the questions on offer", () => {
+		const answers = [answer("NW-4", false, NOW - 5 * HOUR)];
+		for (let run = 0; run < 20; run += 1) expect(pick(answers, always(0))).not.toBe("NW-4");
 	});
 
 	it("goes on with unseen questions even when the review pile is not empty and the dice say no", () => {

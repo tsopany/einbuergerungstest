@@ -8,13 +8,10 @@ export const REVIEW_DELAY_MS = 2 * HOUR_MS;
 export const COOLDOWN_MS = 24 * HOUR_MS;
 export const COOLDOWN_FACTOR = 0.1;
 export const RECENT_COUNT = 10;
-/** Lowest Leitner box that counts as known well for `easy` mode. */
 export const EASY_MIN_BOX = 3;
-/** Weight by Leitner box; an unseen question weighs like box 0. */
 export const BOX_WEIGHTS = [16, 8, 4, 2, 0.5] as const;
 
 export type Phase = "coverage" | "weighted";
-/** `practice` follows the phases; `weak` always uses the weighted rules; `easy` serves questions already known well. */
 export type Mode = "practice" | "weak" | "easy";
 
 export type PickInput = {
@@ -29,10 +26,8 @@ export type PickInput = {
 export const phaseOf = (ids: readonly string[], states: ReadonlyMap<string, QuestionState>): Phase =>
 	ids.every((id) => states.has(id)) ? "weighted" : "coverage";
 
-/** The fixed order in which unseen questions are served, set once by the user's seed. */
 export const deckOrder = (ids: readonly string[], seed: number): string[] => shuffle(ids, mulberry32(seed));
 
-/** Questions last answered wrong at least two hours ago, oldest first. */
 export function reviewPile(states: ReadonlyMap<string, QuestionState>, now: number): string[] {
 	return [...states]
 		.filter(([, state]) => !state.lastResult && now - state.lastAnsweredAt >= REVIEW_DELAY_MS)
@@ -45,7 +40,6 @@ export function weightOf(state: QuestionState | undefined, now: number): number 
 	return state && now - state.lastAnsweredAt < COOLDOWN_MS ? weight * COOLDOWN_FACTOR : weight;
 }
 
-/** The ids of the last answers, newest first, that must not come up again right away. */
 export const recentIds = (answers: readonly Answer[]): Set<string> =>
 	new Set(
 		answers
@@ -73,7 +67,8 @@ function pickCoverage(
 	now: number,
 	rng: Rng,
 ): string {
-	const pile = reviewPile(states, now);
+	const own = new Set(ids);
+	const pile = reviewPile(states, now).filter((id) => own.has(id));
 	if (pile.length && rng() < REVIEW_CHANCE) return pile[0];
 	return deckOrder(ids, seed).find((id) => !states.has(id)) as string;
 }
