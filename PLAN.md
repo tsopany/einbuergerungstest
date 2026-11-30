@@ -234,14 +234,17 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
      unseen p = 0.25 (guessing). Show "Bestehenswahrscheinlichkeit ~84 %" and the expected score.
    - **Schwächste 10 Fragen** (lowest box, then highest error rate). Click → practice that question.
    - Buttons: **Üben**, **Schwache Fragen üben**, **Probeprüfung**, **Einstellungen**.
-3. **Probeprüfung** (mock exam)
+3. **Alle Fragen** (`/p/fragen`, header link "Fragen")
+   - Table of all questions (Nr., text), one search box over number, question and answer texts
+     (case, umlauts and ae/oe/ue/ss spellings ignored), each row opens the question page.
+4. **Probeprüfung** (mock exam)
    - 33 questions: 30 random general + 3 random NRW, shuffled. 60:00 countdown.
    - No feedback during the exam. She can move back and forth and change answers. "Abgeben" button.
    - At time-out, auto-submit.
    - Result: score /33, BESTANDEN (≥ 17) / NICHT BESTANDEN, list of wrong
      questions with the correct answer. History of past exams on the Übersicht.
    - Only the final answer per question is written to `answers` (source `exam`).
-4. **Anmelden** – Google button. **Einstellungen** – "Fortschritt zurücksetzen" (confirm dialog),
+5. **Anmelden** – Google button. **Einstellungen** – "Fortschritt zurücksetzen" (confirm dialog),
    "Konto löschen", logout. **Impressum/Datenschutz** page (board's `Legal.vue`, adapted: Google
    login, data stored in Postgres on the VM).
 

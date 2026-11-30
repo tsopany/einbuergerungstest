@@ -4,7 +4,7 @@
 		<main class="main wide">
 			<h1>{{ t('questions.title') }}</h1>
 			<input v-model="search" class="search" type="search" :placeholder="t('questions.search')" :aria-label="t('questions.search')" />
-			<p class="muted count mono">{{ t('questions.count', {shown: shown.length, total: QUESTION_IDS.length}) }}</p>
+			<p class="muted count mono" role="status">{{ t('questions.count', {shown: shown.length, total: QUESTION_IDS.length}) }}</p>
 			<p v-if="!shown.length" class="muted none">{{ t('questions.none') }}</p>
 			<table v-else class="question-list">
 				<thead>

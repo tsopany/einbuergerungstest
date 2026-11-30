@@ -35,6 +35,18 @@ describe('AppHeader', () => {
 		expect(wrapper.find('.signin').exists()).toBe(false);
 		expect(wrapper.find('.settings').exists()).toBe(true);
 		expect(wrapper.find('.questions').exists()).toBe(true);
+		expect(
+			wrapper
+				.findAllComponents(RouterLinkStub)
+				.find((link) => link.classes('questions'))
+				?.props('to')
+		).toBe('/p/fragen');
+		expect(
+			wrapper
+				.findAllComponents(RouterLinkStub)
+				.find((link) => link.classes('settings'))
+				?.props('to')
+		).toBe('/p/einstellungen');
 		expect(wrapper.find('.who').text()).toBe('me@example.com');
 		auth.user = {id: 'u1', email: 'me@example.com', name: 'Ada'};
 		await wrapper.vm.$nextTick();

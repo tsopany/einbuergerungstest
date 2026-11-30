@@ -53,6 +53,23 @@ describe('Questions', () => {
 		expect(ids(wrapper)).toEqual(composed);
 	});
 
+	it.each([
+		['strasse', '14'],
+		['Straße', '14'],
+		['laender', '64'],
+		['Länder', '64'],
+		['oeffentlich', '19'],
+		['Öffentlich', '19']
+	])('finds %s by the spelling with ss, ae or oe as well as with ß, ä or ö', async (term, id) => {
+		const wrapper = mountList();
+		await wrapper.find('.search').setValue(term);
+		expect(ids(wrapper)).toContain(id);
+	});
+
+	it('announces the result count', () => {
+		expect(mountList().find('.count').attributes('role')).toBe('status');
+	});
+
 	it('needs every word and says so when nothing matches', async () => {
 		const wrapper = mountList();
 		await wrapper.find('.search').setValue('meinungsfreiheit xyzzy');
