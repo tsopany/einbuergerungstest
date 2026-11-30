@@ -47,8 +47,9 @@ describe('Home', () => {
 	});
 
 	it('names the state and counts its questions', async () => {
-		const {wrapper} = await mountHome(empty);
+		const {wrapper} = await mountHome({...empty, 'GET /api/answers': [serverAnswer('NW-1', true)]});
 		expect(wrapper.find('.state').exists()).toBe(false);
+		expect(wrapper.find('.phase').text()).toBe('Phase 1: 1/310 Fragen gesehen');
 		useAuthStore().user = {id: 'u1', email: 'me@example.com', state: 'BY'};
 		await flushPromises();
 		expect(wrapper.find('.state').text()).toBe('Bayern');

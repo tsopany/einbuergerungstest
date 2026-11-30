@@ -38,6 +38,16 @@ describe("me route", () => {
 		expect((await app.inject({ url: "/api/me", headers })).json()).toMatchObject({ state: "BY" });
 	});
 
+	it("answers 404 when the account behind the token is gone", async () => {
+		const res = await app.inject({
+			method: "PUT",
+			url: "/api/me/state",
+			headers: bearer(app, "00000000-0000-0000-0000-000000000000"),
+			payload: { state: "BY" },
+		});
+		expect(res.statusCode).toBe(404);
+	});
+
 	it("needs a token to choose a state", async () => {
 		const res = await app.inject({ method: "PUT", url: "/api/me/state", payload: { state: "BY" } });
 		expect(res.statusCode).toBe(401);

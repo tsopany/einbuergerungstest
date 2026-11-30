@@ -67,7 +67,8 @@ function pickCoverage(
 	now: number,
 	rng: Rng,
 ): string {
-	const pile = reviewPile(states, now);
+	const own = new Set(ids);
+	const pile = reviewPile(states, now).filter((id) => own.has(id));
 	if (pile.length && rng() < REVIEW_CHANCE) return pile[0];
 	return deckOrder(ids, seed).find((id) => !states.has(id)) as string;
 }

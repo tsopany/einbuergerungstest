@@ -464,10 +464,14 @@ describe('progress store state', () => {
 		await progress.load();
 		expect(progress.ids).toEqual(questionIds('BY'));
 		expect(progress.summary.seen).toBe(1);
+		expect(progress.rates().overall.total).toBe(1);
 		for (let run = 0; run < 20; run += 1) expect(progress.next('practice').startsWith('NW-')).toBe(false);
 		const exam = await progress.startExam();
 		expect(exam.questionIds.filter((id) => idNumber(id)?.part === 'state').every((id) => id.startsWith('BY-'))).toBe(true);
 		auth.user = {id: 'u1', email: 'me@example.com', state: 'NW'};
 		expect(progress.summary.seen).toBe(2);
+		expect(progress.rates().overall.total).toBe(2);
+		await nextTick();
+		expect(loadSnapshot('u1')?.me.state).toBe('NW');
 	});
 });

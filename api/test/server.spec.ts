@@ -27,6 +27,16 @@ describe("server", () => {
 		expect(other.headers["access-control-allow-origin"]).toBe("http://localhost:3051");
 	});
 
+	it("lets the frontend origin use every method the api has", async () => {
+		app = await buildServer();
+		const res = await app.inject({
+			method: "OPTIONS",
+			url: "/api/me/state",
+			headers: { origin: "http://localhost:3051", "access-control-request-method": "PUT" },
+		});
+		expect(res.headers["access-control-allow-methods"]).toBe("GET, HEAD, POST, PUT, DELETE");
+	});
+
 	it("maps application, validation and unexpected errors", async () => {
 		app = await buildServer();
 		app.get("/boom/app", async () => {

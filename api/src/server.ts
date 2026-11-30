@@ -29,7 +29,11 @@ async function buildServer(
 		logger: options.logger ?? (config.NODE_ENV === "test" ? false : loggerOptions()),
 		trustProxy: config.TRUSTED_PROXIES ?? false,
 	});
-	await app.register(cors, { origin: new URL(config.FRONTEND_URL).origin, credentials: true });
+	await app.register(cors, {
+		origin: new URL(config.FRONTEND_URL).origin,
+		credentials: true,
+		methods: ["GET", "HEAD", "POST", "PUT", "DELETE"],
+	});
 	addRequestGuard(app, {
 		requireHttps: config.NODE_ENV === "production",
 		trustedHosts: config.TRUSTED_HOSTS,

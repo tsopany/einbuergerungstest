@@ -8,7 +8,7 @@ import {questionById} from '@/lib/questions';
 import {random} from '@/lib/random';
 import {useAuthStore} from '@/stores/auth';
 import {buildExam, scoreExam} from '#shared/exam';
-import {questionIds} from '#shared/ids';
+import {DEFAULT_STATE, questionIds} from '#shared/ids';
 import {pickNext, type Mode} from '#shared/picker';
 import {mulberry32} from '#shared/rng';
 import {deriveStates, type Answer} from '#shared/state';
@@ -54,7 +54,7 @@ export const useProgressStore = defineStore('progress', () => {
 	const seed = ref(0);
 	const exams = ref<ExamRow[]>([]);
 	const loaded = ref(false);
-	const ids = computed(() => questionIds(auth.user?.state ?? 'NW'));
+	const ids = computed(() => questionIds(auth.user?.state ?? DEFAULT_STATE));
 	let loading: Promise<void> | null = null;
 	let flushing: Promise<void> | null = null;
 
@@ -137,7 +137,13 @@ export const useProgressStore = defineStore('progress', () => {
 	const states = computed(() => deriveStates(answers.value));
 	const summary = computed(() => summarize(ids.value, states.value));
 	const weakestIds = computed(() => weakest(ids.value, states.value));
-	const rates = () => accuracy(answers.value, Date.now());
+	const rates = () => {
+		const own = new Set(ids.value);
+		return accuracy(
+			answers.value.filter((answer) => own.has(answer.questionId)),
+			Date.now()
+		);
+	};
 	const readinessNow = () => readiness(ids.value, answers.value, mulberry32(Math.floor(random() * 2 ** 32)));
 
 	const next = (mode: Mode): string => pickNext({ids: ids.value, answers: answers.value, seed: seed.value, now: Date.now(), rng: random, mode});

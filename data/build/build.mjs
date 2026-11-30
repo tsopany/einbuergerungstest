@@ -16,6 +16,8 @@ const GENERAL = 300;
 const PER_STATE = 10;
 const STATES = ["BW", "BY", "BE", "BB", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"];
 const TOTAL = GENERAL + STATES.length * PER_STATE;
+const GENERAL_PICTURES = ["21", "55", "70", "130", "176", "181", "187", "209", "216", "226", "235"];
+const PICTURES_PER_STATE = 2;
 const IMAGE_NAME = /^(?:[A-Z]{2}-)?\d{1,3}-[1-4]\.png$/;
 const pad = (n) => String(n).padStart(3, "0");
 
@@ -207,6 +209,13 @@ function check(questions) {
 	for (const q of questions) {
 		if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) throw new Error(`${q.id}: key ${q.correct}`);
 		if (q.options.length !== 4) throw new Error(`${q.id}: ${q.options.length} options`);
+	}
+	const pictured = questions.filter((q) => q.images.length);
+	const general = pictured.filter((q) => q.part === "general").map((q) => q.id).join();
+	if (general !== GENERAL_PICTURES.join()) throw new Error(`general picture questions differ: ${general}`);
+	for (const code of STATES) {
+		const own = pictured.filter((q) => q.id.startsWith(`${code}-`)).length;
+		if (own !== PICTURES_PER_STATE) throw new Error(`${code}: ${own} picture questions, expected ${PICTURES_PER_STATE}`);
 	}
 	for (const q of questions) {
 		const pictureOptions = q.options.every((option) => /^Bild \d$/.test(option));

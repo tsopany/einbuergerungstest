@@ -17,6 +17,7 @@ export default async function meRoutes(app: FastifyInstance) {
 
 	app.put("/me/state", { preHandler: authenticate }, async (request) => {
 		const { state } = z.object({ state: z.enum(STATE_CODES) }).parse(request.body);
+		if (!(await findUser(getEm(), request.user.id))) throw new NotFoundError("User not found");
 		await setState(getEm(), request.user.id, state);
 		return { state };
 	});

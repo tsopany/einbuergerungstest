@@ -96,6 +96,11 @@ describe("coverage phase", () => {
 		expect(pick([answer("1", true, NOW - HOUR)], always(0))).not.toBe("1");
 	});
 
+	it("never takes a review question from outside the questions on offer", () => {
+		const answers = [answer("NW-4", false, NOW - 5 * HOUR)];
+		for (let run = 0; run < 20; run += 1) expect(pick(answers, always(0))).not.toBe("NW-4");
+	});
+
 	it("goes on with unseen questions even when the review pile is not empty and the dice say no", () => {
 		const answers = [answer("1", false, NOW - 5 * HOUR)];
 		expect(pick(answers, always(0.99))).not.toBe("1");

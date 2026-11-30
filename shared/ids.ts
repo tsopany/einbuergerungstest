@@ -21,6 +21,8 @@ export const STATES = [
 	{ code: "TH", name: "Thüringen" },
 ] as const;
 
+export const DEFAULT_STATE = "NW";
+
 export type StateCode = (typeof STATES)[number]["code"];
 
 export const STATE_CODES = STATES.map((state) => state.code) as [StateCode, ...StateCode[]];

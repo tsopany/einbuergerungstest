@@ -45,7 +45,12 @@ function checkShape({ questionIds, answers }: ExamSubmission): void {
 		parts.filter((part) => part === "state").length === EXAM.state &&
 		questionIds.every((id) => questionById.has(id)) &&
 		new Set(questionIds.map(stateOf).filter(Boolean)).size === 1;
-	if (!valid) throw new AppError(400, "An exam is 30 general and 3 state questions, all different", "invalid_exam");
+	if (!valid)
+		throw new AppError(
+			400,
+			"An exam is 30 general and 3 state questions of one state, all different",
+			"invalid_exam",
+		);
 	const given = answers.map((answer) => answer.questionId);
 	if (new Set(given).size !== given.length || given.some((id) => !questionIds.includes(id)))
 		throw new AppError(400, "Answers must be for distinct questions of the exam", "invalid_exam_answers");

@@ -2,6 +2,7 @@ import {createPinia, setActivePinia} from 'pinia';
 import type {RouteLocationNormalized} from 'vue-router';
 
 import router, {requireAuth, routes, scrollBehavior} from '@/router';
+import {online} from '@/lib/online';
 import {useAuthStore} from '@/stores/auth';
 
 describe('router', () => {
@@ -56,6 +57,16 @@ describe('router', () => {
 			expect(await requireAuth(protectedRoute)).toEqual({path: '/p/bundesland', query: {next: '/'}});
 			expect(await requireAuth({meta: {auth: true, picker: true}, fullPath: '/p/bundesland'} as unknown as RouteLocationNormalized)).toBe(true);
 			auth.user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+			expect(await requireAuth(protectedRoute)).toBe(true);
+		});
+
+		it('does not trap a user without a state offline, and treats an unknown state as the default one', async () => {
+			const auth = useAuthStore();
+			auth.user = {id: 'u1', email: 'me@example.com', state: null};
+			online.value = false;
+			expect(await requireAuth(protectedRoute)).toBe(true);
+			online.value = true;
+			auth.user = {id: 'u1', email: 'me@example.com'};
 			expect(await requireAuth(protectedRoute)).toBe(true);
 		});
 

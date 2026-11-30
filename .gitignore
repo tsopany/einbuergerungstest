@@ -197,3 +197,4 @@ vite.config.ts.timestamp-*
 /.deployment/localhost/dump/*.sql
 
 .DS_Store
+.development/dev.md
