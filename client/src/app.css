@@ -171,6 +171,17 @@ a:focus-visible {
 .link:hover {
 	color: var(--fg);
 }
+.doc {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.doc + .doc {
+	margin-top: 24px;
+}
+.doc .section {
+	margin-top: 14px;
+}
 .app-footer {
 	display: flex;
 	justify-content: center;

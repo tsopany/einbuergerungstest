@@ -11,10 +11,21 @@ describe('Impressum', () => {
 	it('names the operator, its register numbers, its representative, the e-mail and the source of the questions', () => {
 		const text = mountPage().find('#impressum').text();
 		expect(text).toContain(`${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}`);
-		expect(text).toContain(`Matični broj ${COMPANY.registry}`);
-		expect(text).toContain(`PIB ${COMPANY.tax}`);
+		expect(text).toContain('Eingetragen im serbischen Handelsregister');
+		expect(text).toContain(`HRB ${COMPANY.registry}`);
+		expect(text).toContain(`St.-Nr. ${COMPANY.tax}`);
 		expect(text).toContain(`Vertreten durch: ${COMPANY.director} (Direktor)`);
 		expect(text).toContain('BAMF');
+	});
+
+	it('explains HRB and St.-Nr. in a tooltip', () => {
+		const titles = mountPage()
+			.findAll('#impressum abbr')
+			.map((abbr) => [abbr.text(), abbr.attributes('title')]);
+		expect(titles).toEqual([
+			['HRB', 'Handelsregisternummer'],
+			['St.-Nr.', 'Steuernummer']
+		]);
 	});
 
 	it('links the e-mail address in the Impressum', () => {

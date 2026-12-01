@@ -5,7 +5,12 @@
 			<h1>{{ t('impressum.title') }}</h1>
 			<section id="impressum" class="doc">
 				<p>{{ t('impressum.address', COMPANY) }}</p>
-				<p class="muted">{{ t('impressum.registry', COMPANY) }}</p>
+				<i18n-t keypath="impressum.registry" tag="p" class="muted">
+					<template #hrb><abbr :title="t('impressum.hrb')">HRB</abbr></template>
+					<template #registry>{{ COMPANY.registry }}</template>
+					<template #stnr><abbr :title="t('impressum.stnr')">St.-Nr.</abbr></template>
+					<template #tax>{{ COMPANY.tax }}</template>
+				</i18n-t>
 				<p class="muted">{{ t('impressum.represented', COMPANY) }}</p>
 				<p class="muted">
 					{{ t('impressum.email') }}
