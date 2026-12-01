@@ -46,7 +46,7 @@ describe('AppHeader', () => {
 		expect(wrapper.find('.impressum').exists()).toBe(false);
 	});
 
-	it('offers sign-out to a signed-in user and returns to the login page', async () => {
+	it('offers sign-out to a signed-in user and returns to the home page', async () => {
 		vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ok: true, status: 200, statusText: 'OK', json: async () => ({success: true})}));
 		const {wrapper, auth, router} = mountHeader();
 		auth.user = {id: 'u1', email: 'me@example.com'};
@@ -73,7 +73,7 @@ describe('AppHeader', () => {
 		await wrapper.find('.signout').trigger('click');
 		await flushPromises();
 		expect(auth.user).toBeNull();
-		expect(router.currentRoute.value.fullPath).toBe('/p/login');
+		expect(router.currentRoute.value.fullPath).toBe('/');
 	});
 
 	it('says so in the demo', () => {

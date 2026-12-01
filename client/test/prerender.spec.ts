@@ -16,7 +16,7 @@ describe('prerender', () => {
 		const {html, head, found} = await render('/');
 		expect(found).toBe(true);
 		expect(html).toContain('<h1>Einbürgerungstest online üben</h1>');
-		expect(html).toContain('href="/bundesland/nordrhein-westfalen"');
+		expect(html).toContain('href="/fragen"');
 		expect(head.canonical).toBe(`${ORIGIN}/`);
 	});
 

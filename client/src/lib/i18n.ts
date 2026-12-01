@@ -170,7 +170,6 @@ const de = {
 	},
 	public: {
 		start: 'Start',
-		states: 'Landesfragen',
 		crumbs: 'Pfad',
 		allQuestions: 'Alle Fragen',
 		landing: {
@@ -182,6 +181,7 @@ const de = {
 			how1: 'Melde dich kostenlos mit deinem Google-Konto an.',
 			how2: 'Übe die Fragen: Was du noch nicht kannst, siehst du öfter.',
 			how3: 'Mach Probeprüfungen mit {total} Fragen und {minutes} Minuten und sieh, ob du bestehen würdest.',
+			how4: 'Übe auch ohne Internet: Die App funktioniert offline, und dein Fortschritt wird später automatisch gespeichert.',
 			state: 'Dein Bundesland:',
 			choose: 'Auswählen',
 			show: 'Zeigen'

@@ -46,7 +46,9 @@ describe('Landing', () => {
 		expect(push).toHaveBeenCalledWith('/bundesland/bayern');
 	});
 
-	it('explains how the trainer works in three numbered steps', () => {
-		expect(mountPage().findAll('ol.how li')).toHaveLength(3);
+	it('explains how the trainer works in four numbered steps, the last about offline use', () => {
+		const steps = mountPage().findAll('ol.how li');
+		expect(steps).toHaveLength(4);
+		expect(steps[3].text()).toContain('offline');
 	});
 });

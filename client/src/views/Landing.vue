@@ -21,7 +21,7 @@
 			<section>
 				<h2>{{ t('public.landing.how') }}</h2>
 				<ol class="how steps">
-					<li v-for="step in [1, 2, 3]" :key="step">{{ t(`public.landing.how${step}`, numbers) }}</li>
+					<li v-for="step in [1, 2, 3, 4]" :key="step">{{ t(`public.landing.how${step}`, numbers) }}</li>
 				</ol>
 			</section>
 		</main>

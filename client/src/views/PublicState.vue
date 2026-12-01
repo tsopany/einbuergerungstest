@@ -28,9 +28,6 @@
 					</tr>
 				</tbody>
 			</table>
-			<div class="row cta">
-				<router-link class="primary start end" to="/p/login">{{ t('public.landing.start') }}</router-link>
-			</div>
 		</main>
 	</div>
 </template>

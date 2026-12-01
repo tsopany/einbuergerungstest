@@ -90,6 +90,6 @@
 
 	async function signOut(): Promise<void> {
 		await auth.signOut();
-		await router.push('/p/login');
+		await router.push('/');
 	}
 </script>

@@ -25,13 +25,10 @@ describe('PublicState', () => {
 		expect(mountPage('saarland').find('.lead').text()).toContain('Im Test für das Saarland kommen');
 	});
 
-	it('offers free practice under the intro and at the end, and no second link to all questions', () => {
+	it('offers free practice once, under the intro, and no second link to all questions', () => {
 		const wrapper = mountPage('bayern');
 		const starts = wrapper.findAllComponents<typeof RouterLinkStub>('.start');
-		expect(starts.map((link) => [link.text(), link.props('to')])).toEqual([
-			['Kostenlos üben', '/p/login'],
-			['Kostenlos üben', '/p/login']
-		]);
+		expect(starts.map((link) => [link.text(), link.props('to')])).toEqual([['Kostenlos üben', '/p/login']]);
 		expect(wrapper.find('.all').exists()).toBe(false);
 	});
 
