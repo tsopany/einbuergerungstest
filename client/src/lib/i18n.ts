@@ -130,6 +130,7 @@ const de = {
 		lead: 'Melde dich mit deinem Google-Konto an. Dein Lernfortschritt wird in deinem Konto gespeichert.',
 		google: 'Mit Google anmelden',
 		agree: 'Mit der Anmeldung stimmst du der {privacy} zu.',
+		privacy: 'Datenschutzerklärung',
 		failed: 'Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.',
 		unverifiedEmail: 'Dein Google-Konto hat keine bestätigte E-Mail-Adresse.',
 		onlineOnly: 'Anmelden geht nur online.'
@@ -169,6 +170,7 @@ const de = {
 	},
 	public: {
 		start: 'Start',
+		states: 'Landesfragen',
 		crumbs: 'Pfad',
 		allQuestions: 'Alle Fragen',
 		landing: {
@@ -180,7 +182,9 @@ const de = {
 			how1: 'Melde dich kostenlos mit deinem Google-Konto an.',
 			how2: 'Übe die Fragen: Was du noch nicht kannst, siehst du öfter.',
 			how3: 'Mach Probeprüfungen mit {total} Fragen und {minutes} Minuten und sieh, ob du bestehen würdest.',
-			states: 'Fragen für dein Bundesland'
+			state: 'Dein Bundesland:',
+			choose: 'Auswählen',
+			show: 'Zeigen'
 		},
 		catalogue: {
 			title: 'Alle {count} Fragen zum Einbürgerungstest',

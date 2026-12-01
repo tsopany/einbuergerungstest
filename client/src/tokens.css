@@ -32,21 +32,6 @@
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='light']) {
-		--bg: #0b0b0b;
-		--fg: #ededed;
-		--ink2: #9c9c9c;
-		--ink3: #505050;
-		--line: #232323;
-		--hover: #151515;
-		--acc: #45c07f;
-		--err: #f2766b;
-		--mark: #6b5a00;
-		--scrim: rgba(0, 0, 0, 0.72);
-		color-scheme: dark;
-	}
-}
 
 :root[data-theme='dark'] {
 	--bg: #0b0b0b;

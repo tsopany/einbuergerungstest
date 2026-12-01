@@ -4,6 +4,10 @@ import {createPinia} from 'pinia';
 import i18n from '@/lib/i18n';
 import Landing from '@/views/Landing.vue';
 
+const push = vi.fn();
+
+vi.mock('vue-router', async (original) => ({...(await original<typeof import('vue-router')>()), useRouter: () => ({push})}));
+
 const mountPage = () => mount(Landing, {global: {plugins: [createPinia(), i18n], stubs: {RouterLink: RouterLinkStub}}});
 
 describe('Landing', () => {
@@ -22,15 +26,27 @@ describe('Landing', () => {
 		expect(wrapper.findComponent<typeof RouterLinkStub>('.all').props('to')).toBe('/fragen');
 	});
 
-	it('links all 16 states', () => {
-		const links = mountPage().findAllComponents<typeof RouterLinkStub>('.states a');
-		expect(links).toHaveLength(16);
-		expect(links[0].props('to')).toBe('/bundesland/baden-wuerttemberg');
-		expect(links[0].text()).toBe('Baden-Württemberg');
-		expect(links[9].props('to')).toBe('/bundesland/nordrhein-westfalen');
+	it('keeps the show button off until a state is chosen', async () => {
+		const wrapper = mountPage();
+		expect(wrapper.find('.show').attributes('disabled')).toBeDefined();
+		await wrapper.find('.state-pick').setValue('/bundesland/bayern');
+		expect(wrapper.find('.show').attributes('disabled')).toBeUndefined();
 	});
 
-	it('explains how the trainer works in three steps', () => {
-		expect(mountPage().findAll('.how li')).toHaveLength(3);
+	it('lets the visitor pick a state and goes to its page', async () => {
+		const wrapper = mountPage();
+		expect(wrapper.find('.state-jump span').text()).toBe('Dein Bundesland:');
+		const options = wrapper.findAll('.state-pick option');
+		expect(options).toHaveLength(17);
+		expect([options[0].text(), options[0].attributes('value')]).toEqual(['Auswählen', '']);
+		expect([options[10].text(), options[10].attributes('value')]).toEqual(['Nordrhein-Westfalen', '/bundesland/nordrhein-westfalen']);
+		await wrapper.find('.state-pick').setValue('/bundesland/bayern');
+		expect(push).not.toHaveBeenCalled();
+		await wrapper.find('.state-jump').trigger('submit');
+		expect(push).toHaveBeenCalledWith('/bundesland/bayern');
+	});
+
+	it('explains how the trainer works in three numbered steps', () => {
+		expect(mountPage().findAll('ol.how li')).toHaveLength(3);
 	});
 });

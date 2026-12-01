@@ -25,7 +25,19 @@ describe('PublicState', () => {
 		expect(mountPage('saarland').find('.lead').text()).toContain('Im Test für das Saarland kommen');
 	});
 
-	it('links to the general questions', () => {
-		expect(mountPage('bayern').findComponent<typeof RouterLinkStub>('.all').props('to')).toBe('/fragen');
+	it('offers free practice under the intro and at the end, and no second link to all questions', () => {
+		const wrapper = mountPage('bayern');
+		const starts = wrapper.findAllComponents<typeof RouterLinkStub>('.start');
+		expect(starts.map((link) => [link.text(), link.props('to')])).toEqual([
+			['Kostenlos üben', '/p/login'],
+			['Kostenlos üben', '/p/login']
+		]);
+		expect(wrapper.find('.all').exists()).toBe(false);
+	});
+
+	it('shows the path from the start page to the state', () => {
+		const crumbs = mountPage('bayern').find('.crumbs');
+		expect(crumbs.findComponent<typeof RouterLinkStub>('a').props('to')).toBe('/');
+		expect(crumbs.find('[aria-current="page"]').text()).toBe('Bayern');
 	});
 });

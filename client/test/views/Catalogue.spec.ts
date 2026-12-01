@@ -29,9 +29,22 @@ describe('Catalogue', () => {
 
 	it('links every page, marks the current one and points the first page at /fragen', () => {
 		const wrapper = mountPage('3');
-		const links = wrapper.findAllComponents<typeof RouterLinkStub>('.pager a');
+		const links = wrapper.findAllComponents<typeof RouterLinkStub>('.pager.pages a');
 		expect(links).toHaveLength(15);
 		expect(links.map((link) => link.props('to')).slice(0, 3)).toEqual(['/fragen', '/fragen/seite/2', '/fragen/seite/3']);
 		expect(wrapper.findAll('.pager [aria-current="page"]').map((link) => link.text())).toEqual(['3']);
+	});
+
+	it('gives small screens a short pager with back, the page and next, and no back on the first or next on the last page', () => {
+		const middle = mountPage('3').find('.pager.compact');
+		expect(middle.findComponent<typeof RouterLinkStub>('.prev').props('to')).toBe('/fragen/seite/2');
+		expect(middle.findComponent<typeof RouterLinkStub>('.next').props('to')).toBe('/fragen/seite/4');
+		expect(middle.find('.mono').text()).toBe('Seite 3 von 15');
+		const first = mountPage('1').find('.pager.compact');
+		expect(first.find('.prev').classes()).toContain('off');
+		expect(first.find('.prev').element.tagName).toBe('SPAN');
+		const last = mountPage('15').find('.pager.compact');
+		expect(last.find('.next').classes()).toContain('off');
+		expect(last.findComponent<typeof RouterLinkStub>('.prev').props('to')).toBe('/fragen/seite/14');
 	});
 });

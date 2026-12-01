@@ -32,12 +32,15 @@ describe('Login', () => {
 	it('offers Google sign-in to a visitor', async () => {
 		const {wrapper, replace} = await mountAt('/p/login', false);
 		expect(wrapper.find('.google').attributes('href')).toBe('http://localhost:8115/api/auth/google');
+		expect(wrapper.find('.google').text()).toBe('Mit Google anmelden');
+		expect(wrapper.find('.google .g-logo').exists()).toBe(true);
 		expect(replace).not.toHaveBeenCalled();
 	});
 
 	it('links the consent text to the Datenschutz on the Impressum page', async () => {
 		const {wrapper} = await mountAt('/p/login', false);
 		expect(wrapper.findComponent<typeof RouterLinkStub>('.privacy').props('to')).toBe('/impressum#datenschutz');
+		expect(wrapper.find('.agree').text()).toBe('Mit der Anmeldung stimmst du der Datenschutzerklärung zu.');
 	});
 
 	it('sends a remembered sign-out before it goes to Google, and stays put when it cannot', async () => {

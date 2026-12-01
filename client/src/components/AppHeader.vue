@@ -5,13 +5,15 @@
 			<span v-if="!online" class="badge offline mono">{{ t('app.offline') }}</span>
 			<nav id="main-nav" class="mono" :class="{open: menuOpen}" :aria-label="t('nav.label')" @click="menuOpen = false">
 				<span v-if="auth.user && !demo" class="who mono">{{ auth.user.name || auth.user.email }}</span>
-				<router-link class="link impressum" to="/impressum">{{ t('nav.impressum') }}</router-link>
 				<template v-if="auth.user">
 					<router-link class="link questions" to="/p/fragen">{{ t('nav.questions') }}</router-link>
 					<router-link class="link settings" to="/p/einstellungen">{{ t('nav.settings') }}</router-link>
 					<button class="link signout" type="button" @click="signOut">{{ t('nav.signOut') }}</button>
 				</template>
-				<router-link v-else class="link signin" to="/p/login">{{ t('nav.signIn') }}</router-link>
+				<template v-else>
+					<router-link class="link catalogue" to="/fragen">{{ t('public.allQuestions') }}</router-link>
+					<router-link class="primary signin" to="/p/login">{{ t('nav.signIn') }}</router-link>
+				</template>
 			</nav>
 			<div class="tools">
 				<button class="tool theme" type="button" :aria-label="t('nav.theme')" :title="t('nav.theme')" @click="toggleTheme">
@@ -38,14 +40,15 @@
 				</button>
 			</div>
 		</div>
+		<div v-if="menuOpen" class="menu-scrim" aria-hidden="true" @click="menuOpen = false"></div>
 		<p v-if="demo" class="demo-banner mono">{{ t('app.demo') }}</p>
 	</header>
 </template>
 
 <script setup lang="ts">
-	import {onBeforeUnmount, onMounted, ref} from 'vue';
+	import {onBeforeUnmount, onMounted, ref, watch} from 'vue';
 	import {useI18n} from 'vue-i18n';
-	import {useRouter} from 'vue-router';
+	import {useRoute, useRouter} from 'vue-router';
 
 	import {isDemo} from '@/lib/demo';
 	import {online} from '@/lib/online';
@@ -56,6 +59,8 @@
 	const demo = isDemo();
 	const auth = useAuthStore();
 	const router = useRouter();
+	// Pages mounted without a router (specs) have no route to watch.
+	const route = useRoute() as ReturnType<typeof useRoute> | undefined;
 	const menuOpen = ref(false);
 	const bar = ref<HTMLElement | null>(null);
 	const toggle = ref<HTMLElement | null>(null);
@@ -67,6 +72,11 @@
 		menuOpen.value = false;
 		if (escape) toggle.value?.focus();
 	};
+
+	watch(
+		() => route?.fullPath,
+		() => (menuOpen.value = false)
+	);
 
 	onMounted(() => {
 		document.addEventListener('keydown', dismiss);

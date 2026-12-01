@@ -87,6 +87,7 @@ describe('headFor', () => {
 			expect(head.canonical).toBeUndefined();
 		}
 		expect(at('not-found', '/nope').title).toBe('Seite nicht gefunden | Einbürgerungstest');
+		expect(at('login', '/p/login').title).toBe('Anmelden | Einbürgerungstest');
 		expect(at('exam', '/p/pruefung').title).toBe('Einbürgerungstest');
 	});
 

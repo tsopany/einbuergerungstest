@@ -10,6 +10,8 @@ export const CATALOGUE_DATE = '2025-05-07';
 
 const SITE = 'Einbürgerungstest';
 
+const NAMED: Record<string, string> = {'not-found': 'Seite nicht gefunden', login: 'Anmelden'};
+
 export type Ld = Record<string, unknown>;
 
 export interface Head {
@@ -100,7 +102,10 @@ const breadcrumbs = (trail: [string, string][]): Ld => ({
 
 export function headFor(route: Located): Head {
 	const page = pageOf(route);
-	if (!page) return {title: route.name === 'not-found' ? `Seite nicht gefunden | ${SITE}` : SITE, robots: 'noindex', ld: []};
+	if (!page) {
+		const named = NAMED[String(route.name)];
+		return {title: named ? `${named} | ${SITE}` : SITE, robots: 'noindex', ld: []};
+	}
 	const trail = page.trail.length ? [breadcrumbs(page.trail)] : [];
 	return {
 		title: page.title,

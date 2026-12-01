@@ -37,7 +37,13 @@ describe('AppHeader', () => {
 		expect(wrapper.find('.signout').exists()).toBe(false);
 		expect(wrapper.find('.settings').exists()).toBe(false);
 		expect(wrapper.find('.questions').exists()).toBe(false);
-		expect(wrapper.findComponent<typeof RouterLinkStub>('.impressum').props('to')).toBe('/impressum');
+		const links = wrapper.findAllComponents(RouterLinkStub).filter((link) => !link.classes('brand'));
+		expect(links.map((link) => [link.text(), link.props('to')])).toEqual([
+			['Alle Fragen', '/fragen'],
+			['Anmelden', '/p/login']
+		]);
+		expect(wrapper.find('.signin').classes()).toContain('primary');
+		expect(wrapper.find('.impressum').exists()).toBe(false);
 	});
 
 	it('offers sign-out to a signed-in user and returns to the login page', async () => {
@@ -124,6 +130,19 @@ describe('AppHeader', () => {
 		expect(isOpen()).toBe(true);
 		await wrapper.find('.brand').trigger('click');
 		expect(isOpen()).toBe(false);
+	});
+
+	it('covers the page behind the open menu, closes on a tap on the cover and on a route change', async () => {
+		const {wrapper, router} = mountHeader();
+		const toggle = wrapper.find('.menu-toggle');
+		expect(wrapper.find('.menu-scrim').exists()).toBe(false);
+		await toggle.trigger('click');
+		await wrapper.find('.menu-scrim').trigger('click');
+		expect(wrapper.find('.menu-scrim').exists()).toBe(false);
+		await toggle.trigger('click');
+		await router.push('/fragen');
+		await flushPromises();
+		expect(wrapper.find('nav').classes()).not.toContain('open');
 	});
 
 	it('shows one demo note and not the demo user as well', async () => {

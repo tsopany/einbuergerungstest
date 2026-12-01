@@ -2,9 +2,17 @@
 	<div class="page">
 		<AppHeader />
 		<main class="main wide">
+			<nav class="crumbs mono muted" :aria-label="t('public.crumbs')">
+				<router-link class="link" to="/">{{ t('public.start') }}</router-link>
+				<span aria-hidden="true">›</span>
+				<span aria-current="page">{{ name }}</span>
+			</nav>
 			<h1>{{ t('public.state.title', {name}) }}</h1>
 			<p class="lead muted">{{ t('public.state.lead', {count: STATE_COUNT, name: forState(name ?? ''), exam: EXAM.state, general: EXAM.general}) }}</p>
-			<table class="question-list">
+			<div class="row cta">
+				<router-link class="primary start" to="/p/login">{{ t('public.landing.start') }}</router-link>
+			</div>
+			<table class="question-list public">
 				<thead>
 					<tr>
 						<th>{{ t('questions.id') }}</th>
@@ -20,8 +28,8 @@
 					</tr>
 				</tbody>
 			</table>
-			<div class="row">
-				<router-link class="ghost all" to="/fragen">{{ t('public.allQuestions') }}</router-link>
+			<div class="row cta">
+				<router-link class="primary start end" to="/p/login">{{ t('public.landing.start') }}</router-link>
 			</div>
 		</main>
 	</div>

@@ -33,7 +33,7 @@
 			</ul>
 			<p v-if="question.credit" class="credit">{{ question.credit }}</p>
 			<p class="answer">{{ t('public.question.answer', {answer: question.options[question.correct]}) }}</p>
-			<div class="row">
+			<div class="row practice-row">
 				<router-link class="primary practice" :to="`/p/frage/${question.id}`">{{ t('public.question.practice') }}</router-link>
 			</div>
 			<nav class="row neighbours" :aria-label="t('public.question.nav')">
