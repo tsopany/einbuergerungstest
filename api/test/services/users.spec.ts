@@ -1,6 +1,6 @@
 import { UniqueConstraintViolationException } from "@mikro-orm/core";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { Answers, Identities, Users } from "@/db/entities";
+import { Answers, Exams, Identities, RefreshTokens, UserMeta, Users } from "@/db/entities";
 import { getEm } from "@/db/orm";
 import { deleteUser, findUser, signIn, toProfile } from "@/services/users";
 import { closeOrm, initOrm, resetDatabase } from "#testdb";
@@ -83,7 +83,7 @@ describe("users service", () => {
 		);
 	});
 
-	it("deletes a user together with identities and answers", async () => {
+	it("deletes a user together with every row it owns", async () => {
 		const user = await signIn(getEm(), { provider: "google", externalId: "g-8", email: "bye@example.com" });
 		await getEm().insert(Answers, {
 			user_id: user.id,
@@ -92,9 +92,19 @@ describe("users service", () => {
 			correct: false,
 			source: "practice",
 		});
+		await getEm().insert(Exams, { user_id: user.id });
+		await getEm().insert(UserMeta, { user_id: user.id, key: "seed", value: 1 });
+		await getEm().insert(RefreshTokens, {
+			token_hash: "bye-hash",
+			user_id: user.id,
+			expires_at: new Date(Date.now() + 1000),
+		});
 		expect(await deleteUser(getEm(), user.id)).toBe(1);
 		expect(await getEm().count(Users, { id: user.id })).toBe(0);
 		expect(await getEm().count(Identities, { user_id: user.id })).toBe(0);
 		expect(await getEm().count(Answers, { user_id: user.id })).toBe(0);
+		expect(await getEm().count(Exams, { user_id: user.id })).toBe(0);
+		expect(await getEm().count(UserMeta, { user_id: user.id })).toBe(0);
+		expect(await getEm().count(RefreshTokens, { user_id: user.id })).toBe(0);
 	});
 });
