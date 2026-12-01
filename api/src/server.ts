@@ -82,7 +82,6 @@ async function buildServer(
 	return app;
 }
 
-/* v8 ignore start -- process bootstrap, exercised by the deployed container */
 async function start(): Promise<void> {
 	await applyDatabaseSetup();
 	const app = await buildServer();
@@ -102,6 +101,5 @@ async function start(): Promise<void> {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 	await start();
 }
-/* v8 ignore stop */
 
 export { buildServer, start };

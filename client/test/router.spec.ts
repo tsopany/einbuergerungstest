@@ -16,7 +16,7 @@ describe('router', () => {
 		['/p/einstellungen', 'settings'],
 		['/p/bundesland', 'state'],
 		['/p/fragen', 'questions'],
-		['/p/legal', 'legal'],
+		['/impressum', 'impressum'],
 		['/anything/else', 'not-found']
 	])('resolves %s to %s', (path, name) => {
 		expect(router.resolve(path).name).toBe(name);
@@ -28,9 +28,27 @@ describe('router', () => {
 		expect(router.resolve('/p/frage/NW-3').params).toEqual({id: 'NW-3'});
 	});
 
+	it('sends the old legal address to the Impressum and keeps the anchor', async () => {
+		await router.push('/p/legal#datenschutz');
+		expect(router.currentRoute.value.fullPath).toBe('/impressum#datenschutz');
+		await router.push('/p/legal');
+		expect(router.currentRoute.value.path).toBe('/impressum');
+	});
+
+	it('sends the old privacy anchor to the Datenschutz', async () => {
+		await router.push('/p/legal#privacy');
+		expect(router.currentRoute.value.fullPath).toBe('/impressum#datenschutz');
+	});
+
+	it('keeps the Impressum public', () => {
+		expect(router.resolve('/impressum').meta.auth).toBeUndefined();
+	});
+
 	it('scrolls to the anchor of a hash and to the top otherwise', () => {
-		expect(scrollBehavior({hash: '#privacy'} as RouteLocationNormalized)).toEqual({el: '#privacy'});
+		expect(scrollBehavior({hash: '#datenschutz'} as RouteLocationNormalized)).toEqual({el: '#datenschutz'});
 		expect(scrollBehavior({hash: ''} as RouteLocationNormalized)).toEqual({top: 0});
+		const page = (hash: string) => ({path: '/impressum', hash}) as RouteLocationNormalized;
+		expect(scrollBehavior(page(''), page('#datenschutz'))).toEqual({top: 0});
 		const saved = {left: 0, top: 480};
 		expect(scrollBehavior({hash: ''} as RouteLocationNormalized, {} as RouteLocationNormalized, saved)).toEqual(saved);
 	});

@@ -15,3 +15,16 @@ Impressum known: **Tsopany DOO**, Beograd, Srbija; MB 22166999; PIB 115501536; D
 - **Footer:** a one-line footer (Impressum · Datenschutz) on every page. German users and AdSense reviewers look for the link at the bottom, not only in the menu. Also needed by the public pages in [phase 7](07-seo.md).
 - **Specs:** `test/views/Impressum.spec.ts` (renamed), `router.spec.ts` covers the redirect.
 
+## Built
+
+- [x] `/impressum` route (public), `/p/legal` redirects there and keeps the hash.
+- [x] `Legal.vue` renamed `Impressum.vue`; i18n `legal` → `impressum`, nav says "Impressum"; Impressum block (Tsopany DOO, Beograd, Srbija, APR, MB, PIB, Direktor, e-mail, BAMF source) above Datenschutz at `#datenschutz`.
+- [x] `lib/legal.ts`: `CONTACT_EMAIL = 'contact@tsopany.com'` and `COMPANY`, one place.
+- [x] Datenschutz `who`: "Verantwortlich: Tsopany DOO, siehe Impressum". No EU representative (decided 2026-12-01). Ad paragraph waits for phase 8.
+- [x] `AppFooter.vue` (Impressum · Datenschutz) in `App.vue`, every page.
+- [x] Login consent link goes to `/impressum#datenschutz`.
+- [x] Specs: `Impressum.spec.ts`, `AppFooter.spec.ts`, `legal.spec.ts`, `router.spec.ts` (redirect, public), `App.spec.ts` (footer), `Login.spec.ts` (link).
+- [x] Review fixes: footer inside the full-height `#app` column (short pages no longer scroll), `/p/legal#privacy` maps to `#datenschutz`, footer links 44 px tall up to 1024 px, footer lifts above the update button, tapping Impressum from `#datenschutz` scrolls to the top.
+- [x] Council fixes: Datenschutz subsections are `h3`, footer Impressum link goes to `#impressum`, `100dvh`, footer hidden until the first route resolves, `who` text no longer repeats "Verantwortlich", only `{name}` passed to the Datenschutz texts, specs tightened, `.main section > h3` keeps the 8px gap.
+- [x] `pnpm check` green (api 177, client 411).
+- [ ] Open: street address and phone, add to `lib/legal.ts` and the Impressum when they exist.

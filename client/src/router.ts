@@ -7,7 +7,7 @@ import {useAuthStore} from '@/stores/auth';
 import Exam from './views/Exam.vue';
 import ExamReport from './views/ExamReport.vue';
 import Home from './views/Home.vue';
-import Legal from './views/Legal.vue';
+import Impressum from './views/Impressum.vue';
 import Login from './views/Login.vue';
 import NotFound from './views/NotFound.vue';
 import Question from './views/Question.vue';
@@ -24,7 +24,8 @@ export const routes: RouteRecordRaw[] = [
 	{path: '/p/einstellungen', name: 'settings', component: Settings, meta: {auth: true}},
 	{path: '/p/bundesland', name: 'state', component: State, meta: {auth: true, picker: true}},
 	{path: '/p/fragen', name: 'questions', component: Questions, meta: {auth: true}},
-	{path: '/p/legal', name: 'legal', component: Legal},
+	{path: '/impressum', name: 'impressum', component: Impressum},
+	{path: '/p/legal', redirect: (to) => ({path: '/impressum', hash: to.hash === '#privacy' ? '#datenschutz' : to.hash})},
 	{path: '/:pathMatch(.*)*', name: 'not-found', component: NotFound}
 ];
 
@@ -38,7 +39,7 @@ export async function requireAuth(to: RouteLocationNormalized): Promise<true | {
 
 export function scrollBehavior(to: RouteLocationNormalized, from?: RouteLocationNormalized, saved?: ScrollPosition | null): ScrollPosition | {el: string} | {top: number} | false {
 	const target: {el: string} | {top: number} = to.hash ? {el: to.hash} : {top: 0};
-	const stay = !to.hash && !!from && from.path === to.path;
+	const stay = !to.hash && !!from && from.path === to.path && !from.hash;
 	return saved ?? (stay ? false : target);
 }
 

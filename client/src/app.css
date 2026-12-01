@@ -1,3 +1,9 @@
+#app {
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+}
 body {
 	margin: 0;
 	background: var(--bg);
@@ -11,7 +17,7 @@ body {
 	box-sizing: border-box;
 }
 .page {
-	min-height: 100vh;
+	flex: 1 1 auto;
 	display: flex;
 	flex-direction: column;
 }
@@ -30,7 +36,8 @@ body {
 	font-size: 22px;
 	font-weight: 600;
 }
-.main h2 {
+.main h2,
+.main h3 {
 	margin: 0;
 	font-size: 15px;
 	font-weight: 600;
@@ -163,6 +170,16 @@ a:focus-visible {
 }
 .link:hover {
 	color: var(--fg);
+}
+.app-footer {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+	padding: 16px 20px;
+	font-size: var(--font-size);
+}
+.app-footer.lifted {
+	padding-bottom: calc(var(--tap) + 2rem);
 }
 .err {
 	border: 1px solid var(--fg);
@@ -368,7 +385,8 @@ a:focus-visible {
 .stats.tiles {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.main section > h2 {
+.main section > h2,
+.main section > h3 {
 	margin-bottom: 8px;
 }
 .actions {
@@ -591,6 +609,11 @@ a:focus-visible {
 	.main,
 	.main.wide {
 		max-width: none;
+	}
+	.app-footer .link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--tap);
 	}
 	button.link,
 	.question-link,

@@ -251,8 +251,7 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
      questions with the correct answer. History of past exams on the Übersicht.
    - Only the final answer per question is written to `answers` (source `exam`).
 5. **Anmelden** – Google button. **Einstellungen** – "Fortschritt zurücksetzen" (confirm dialog),
-   "Konto löschen", logout. **Impressum/Datenschutz** page (board's `Legal.vue`, adapted: Google
-   login, data stored in Postgres on the VM).
+   "Konto löschen", logout. **Impressum/Datenschutz** page at `/impressum` (`/p/legal` redirects there; footer on every page).
 
 ---
 
@@ -313,7 +312,7 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
 
 ## 9. Privacy / legal (it is public and takes Google accounts)
 
-Store only what is needed: Google subject id, email, her answers. Legal page states this and who to contact.
+Store only what is needed: Google subject id, email, her answers. The Impressum page states this and who to contact.
 "Konto löschen" removes all rows. No analytics, no third-party scripts (Google sign-in is a redirect via the api, no Google JS in the SPA).
 
 ---

@@ -4,7 +4,7 @@ const de = {
 	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
 	nav: {
 		label: 'Navigation',
-		legal: 'Rechtliches',
+		impressum: 'Impressum',
 		settings: 'Einstellungen',
 		questions: 'Fragen',
 		menu: 'Menü',
@@ -135,12 +135,17 @@ const de = {
 		onlineOnly: 'Anmelden geht nur online.'
 	},
 	errors: {},
-	legal: {
-		title: 'Rechtliches',
+	impressum: {
+		title: 'Impressum',
+		address: '{name}, {city}, {country}',
+		registry: 'Registriert bei der Agentur für Wirtschaftsregister (APR), Matični broj {registry}, PIB {tax}',
+		represented: 'Vertreten durch: {director} (Direktor)',
+		email: 'E-Mail:',
+		source: 'Fragen: Gesamtfragenkatalog des BAMF, Stand 07.05.2025',
 		privacy: {
 			title: 'Datenschutz',
 			intro: 'Dieser Trainer speichert deinen Lernfortschritt. Hier steht, was gespeichert wird und wie du es löschen kannst.',
-			who: {title: 'Verantwortlich', body: 'Betrieben von Predrag Stojadinovic. Bei Fragen zu deinen Daten schreib an die Adresse unten.'},
+			who: {title: 'Verantwortlich', body: '{name}, siehe Impressum oben. Bei Fragen zu deinen Daten schreib an die Adresse unten.'},
 			data: {
 				title: 'Was gespeichert wird',
 				body: 'Deine E-Mail-Adresse und die Kennung deines Google-Kontos, dein Bundesland, deine Antworten mit Zeitpunkt, deine Probeprüfungen und der Stand deines Lernplans.'

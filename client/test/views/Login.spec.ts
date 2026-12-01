@@ -35,6 +35,11 @@ describe('Login', () => {
 		expect(replace).not.toHaveBeenCalled();
 	});
 
+	it('links the consent text to the Datenschutz on the Impressum page', async () => {
+		const {wrapper} = await mountAt('/p/login', false);
+		expect(wrapper.findComponent<typeof RouterLinkStub>('.privacy').props('to')).toBe('/impressum#datenschutz');
+	});
+
 	it('sends a remembered sign-out before it goes to Google, and stays put when it cannot', async () => {
 		const assign = vi.fn();
 		vi.stubGlobal('location', {assign});
@@ -51,8 +56,8 @@ describe('Login', () => {
 	});
 
 	it('moves a signed-in user on to where they were going', async () => {
-		const {replace} = await mountAt('/p/login?next=/p/legal', true);
-		expect(replace).toHaveBeenCalledWith('/p/legal');
+		const {replace} = await mountAt('/p/login?next=/impressum', true);
+		expect(replace).toHaveBeenCalledWith('/impressum');
 	});
 
 	it.each([['https://evil.example'], ['//evil.example'], ['']])('does not follow the foreign target %j', async (next) => {

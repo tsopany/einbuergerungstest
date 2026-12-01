@@ -73,6 +73,6 @@ The api image and the SPA must exist before the stack starts, and the stack must
 
 ## 9. Before telling anyone
 
-- [ ] Replace the placeholder contact address in `client/src/lib/legal.ts` (`privacy@tsopany.com` was made up) and add an Impressum (operator name and address) - a public German site needs one.
+- [ ] Add the street address and phone of Tsopany DOO to `client/src/lib/legal.ts` and the Impressum (`client/src/views/Impressum.vue`); an Impressum without a street address is incomplete.
 - [ ] Picture credits are shown under the options of the 6 credited questions; check one on the live site.
 - [ ] Optional: `pnpm nexus` (GitNexus index; `gitnexus setup` changes tool config, so run it yourself).

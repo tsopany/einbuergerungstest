@@ -37,7 +37,7 @@ describe('AppHeader', () => {
 		expect(wrapper.find('.signout').exists()).toBe(false);
 		expect(wrapper.find('.settings').exists()).toBe(false);
 		expect(wrapper.find('.questions').exists()).toBe(false);
-		expect(wrapper.find('.legal').exists()).toBe(true);
+		expect(wrapper.findComponent<typeof RouterLinkStub>('.impressum').props('to')).toBe('/impressum');
 	});
 
 	it('offers sign-out to a signed-in user and returns to the login page', async () => {

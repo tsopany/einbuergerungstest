@@ -1,6 +1,6 @@
 # Phase 7: SEO
 
-Ships before phase 8 (one ad slot): AdSense reviews a site by crawling it, and today every route except `/p/login` and `/p/legal` is behind sign-in (`meta.auth`) while the SPA ships an empty `<div id="app">`. A site whose content is all behind a Google login is rejected as "low value / no content". The public pages below are what gets the site approved.
+Ships before phase 8 (one ad slot): AdSense reviews a site by crawling it, and today every route except `/p/login` and `/impressum` is behind sign-in (`meta.auth`) while the SPA ships an empty `<div id="app">`. A site whose content is all behind a Google login is rejected as "low value / no content". The public pages below are what gets the site approved.
 
 ## Open question
 

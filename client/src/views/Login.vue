@@ -11,7 +11,7 @@
 			</div>
 			<i18n-t keypath="login.agree" tag="p" class="muted agree">
 				<template #privacy
-					><router-link class="link privacy" to="/p/legal#privacy">{{ t('legal.privacy.title') }}</router-link></template
+					><router-link class="link privacy" to="/impressum#datenschutz">{{ t('impressum.privacy.title') }}</router-link></template
 				>
 			</i18n-t>
 		</main>

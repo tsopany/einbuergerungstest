@@ -5,7 +5,7 @@
 			<span v-if="!online" class="badge offline mono">{{ t('app.offline') }}</span>
 			<nav id="main-nav" class="mono" :class="{open: menuOpen}" :aria-label="t('nav.label')" @click="menuOpen = false">
 				<span v-if="auth.user && !demo" class="who mono">{{ auth.user.name || auth.user.email }}</span>
-				<router-link class="link legal" to="/p/legal">{{ t('nav.legal') }}</router-link>
+				<router-link class="link impressum" to="/impressum">{{ t('nav.impressum') }}</router-link>
 				<template v-if="auth.user">
 					<router-link class="link questions" to="/p/fragen">{{ t('nav.questions') }}</router-link>
 					<router-link class="link settings" to="/p/einstellungen">{{ t('nav.settings') }}</router-link>

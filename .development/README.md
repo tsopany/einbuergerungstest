@@ -9,7 +9,7 @@ Work after the first build (`PLAN.md`). Each phase ships on its own: `pnpm check
 | 3 | [Search highlighting](03-search.md) | built |
 | 4 | [Mobile and tablet layout](04-layout.md) | built, checked at 375, 390 and 768 px |
 | 5 | [Question list paging](05-paging.md) | built (20 per page, state questions in a second table) |
-| 6 | [Impressum instead of Rechtliches](06-impressum.md) | planned, needs address |
+| 6 | [Impressum instead of Rechtliches](06-impressum.md) | built; street address and phone still missing |
 | 7 | [SEO: public, prerendered catalogue pages](07-seo.md) | planned |
 | 8 | [One ad slot](08-ad.md) | planned, after 6 and 7 |
 
