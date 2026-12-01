@@ -12,6 +12,7 @@ Work after the first build (`PLAN.md`). Each phase ships on its own: `pnpm check
 | 6 | [Impressum instead of Rechtliches](06-impressum.md) | built; street address and phone still missing |
 | 7 | [SEO: public, prerendered catalogue pages](07-seo.md) | built; Caddy 404 and `/p/*` shell rules and the post-deploy checks open |
 | 8 | [One ad slot](08-ad.md) | planned, after 6 and 7 |
+| 9 | [Update button instead of forced reload](09-update-button.md) | planned |
 
 Phase 1 comes first because phase 2 makes the catalogue bigger (460 questions, more pictures), and the offline cache must cover all of it. Phase 2 then only adds files to an offline cache that already works.
 
