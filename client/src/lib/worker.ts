@@ -1,21 +1,18 @@
 import {ref} from 'vue';
 
-export const waiting = ref<ServiceWorker | null>(null);
+// A new build took over this page: reload to run it (App.vue holds the reload while an exam runs).
+export const outdated = ref(false);
 
 const CHECK_EVERY_MS = 60 * 60 * 1000;
 
 export async function registerWorker(): Promise<void> {
-	if (!globalThis.navigator?.serviceWorker) return;
-	const registration = await navigator.serviceWorker.register('/sw.js');
-	const check = (): void => {
-		waiting.value = navigator.serviceWorker.controller ? registration.waiting : null;
-	};
-	check();
-	registration.addEventListener('updatefound', () => registration.installing?.addEventListener('statechange', check));
+	const sw = globalThis.navigator?.serviceWorker;
+	if (!sw) return;
+	let current = sw.controller;
+	sw.addEventListener('controllerchange', () => {
+		if (current) outdated.value = true;
+		current = sw.controller;
+	});
+	const registration = await sw.register('/sw.js');
 	setInterval(() => void registration.update().catch(() => undefined), CHECK_EVERY_MS);
-}
-
-export function applyUpdate(): void {
-	navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {once: true});
-	waiting.value?.postMessage('skipWaiting');
 }

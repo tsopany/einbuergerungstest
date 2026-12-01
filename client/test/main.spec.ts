@@ -6,7 +6,7 @@ describe('main', () => {
 	});
 
 	it('mounts app into #app and leaves the service worker alone outside production', async () => {
-		const register = vi.fn(async () => ({waiting: null, addEventListener: vi.fn()}));
+		const register = vi.fn(async () => ({update: vi.fn()}));
 		vi.stubGlobal('navigator', {serviceWorker: {register}});
 		await import('@/main');
 		expect(document.querySelector('#app')).not.toBeNull();
@@ -47,8 +47,8 @@ describe('main', () => {
 	});
 
 	it('registers the service worker in production', async () => {
-		const register = vi.fn(async () => ({waiting: null, addEventListener: vi.fn()}));
-		vi.stubGlobal('navigator', {serviceWorker: {register}});
+		const register = vi.fn(async () => ({update: vi.fn()}));
+		vi.stubGlobal('navigator', {serviceWorker: {register, addEventListener: vi.fn()}});
 		vi.stubEnv('PROD', true);
 		await import('@/main');
 		expect(register).toHaveBeenCalledWith('/sw.js');

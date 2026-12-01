@@ -5,12 +5,13 @@ import {createMemoryHistory, createRouter} from 'vue-router';
 
 import App from '@/App.vue';
 import i18n from '@/lib/i18n';
-import {waiting} from '@/lib/worker';
+import {outdated} from '@/lib/worker';
 import {useAuthStore} from '@/stores/auth';
 
 config.global.plugins = [];
 
 const view = {template: '<p class="view" />'};
+const mounted: {unmount: () => void}[] = [];
 
 async function mountAt(path: string) {
 	const router = createRouter({
@@ -24,19 +25,21 @@ async function mountAt(path: string) {
 	await router.push(path);
 	const pinia = createPinia();
 	setActivePinia(pinia);
-	return Object.assign(mount(App, {global: {plugins: [router, i18n, pinia]}}), {router});
+	const wrapper = mount(App, {global: {plugins: [router, i18n, pinia]}});
+	mounted.push(wrapper);
+	return Object.assign(wrapper, {router});
 }
 
 describe('App', () => {
 	afterEach(() => {
-		waiting.value = null;
+		mounted.splice(0).forEach((wrapper) => wrapper.unmount());
+		outdated.value = false;
 		vi.unstubAllGlobals();
 	});
 
 	it('renders the routed page', async () => {
 		const wrapper = await mountAt('/');
 		expect(wrapper.find('.view').exists()).toBe(true);
-		expect(wrapper.find('.update').exists()).toBe(false);
 	});
 
 	it('shows the footer on every page', async () => {
@@ -48,20 +51,9 @@ describe('App', () => {
 		const router = createRouter({history: createMemoryHistory(), routes: [{path: '/', component: view}]});
 		const pinia = createPinia();
 		setActivePinia(pinia);
-		expect(
-			mount(App, {global: {plugins: [router, i18n, pinia]}})
-				.find('footer')
-				.exists()
-		).toBe(false);
-	});
-
-	it('lifts the footer above the update button while an update waits', async () => {
-		vi.stubGlobal('navigator', {serviceWorker: {addEventListener: vi.fn()}});
-		const wrapper = await mountAt('/');
-		expect(wrapper.find('footer').classes()).not.toContain('lifted');
-		waiting.value = {postMessage: vi.fn()} as unknown as ServiceWorker;
-		await nextTick();
-		expect(wrapper.find('footer').classes()).toContain('lifted');
+		const wrapper = mount(App, {global: {plugins: [router, i18n, pinia]}});
+		mounted.push(wrapper);
+		expect(wrapper.find('footer').exists()).toBe(false);
 	});
 
 	it('sends her to sign in when the session ends on a page that needs it', async () => {
@@ -75,19 +67,23 @@ describe('App', () => {
 		expect(wrapper.router.currentRoute.value.query.next).toBe('/');
 	});
 
-	it('offers to reload when a new version is waiting, but never on the exam page', async () => {
-		const sw = {postMessage: vi.fn()};
+	it('reloads into the new build as soon as it takes over, but waits until the exam is left', async () => {
 		const reload = vi.fn();
 		vi.stubGlobal('location', {reload});
-		vi.stubGlobal('navigator', {serviceWorker: {addEventListener: vi.fn()}});
-		waiting.value = sw as unknown as ServiceWorker;
-		const wrapper = await mountAt('/');
-		await nextTick();
-		expect(wrapper.find('.update').text()).toBe('Neue Version – neu laden');
-		await wrapper.find('.update').trigger('click');
-		expect(sw.postMessage).toHaveBeenCalledWith('skipWaiting');
 		const exam = await mountAt('/p/pruefung');
-		expect(exam.find('.update').exists()).toBe(false);
-		expect(exam.find('footer').classes()).not.toContain('lifted');
+		outdated.value = true;
+		await nextTick();
+		expect(reload).not.toHaveBeenCalled();
+		await exam.router.push('/p/login');
+		await nextTick();
+		expect(reload).toHaveBeenCalledTimes(1);
+	});
+
+	it('reloads at once when the page is already outdated outside the exam', async () => {
+		const reload = vi.fn();
+		vi.stubGlobal('location', {reload});
+		outdated.value = true;
+		await mountAt('/p/login');
+		expect(reload).toHaveBeenCalled();
 	});
 });

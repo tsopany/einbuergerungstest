@@ -33,11 +33,12 @@ function precache(cache) {
 }
 
 self.addEventListener('install', (event) => {
-	event.waitUntil(caches.open(cacheName()).then(precache));
-});
-
-self.addEventListener('message', (event) => {
-	if (event.data === 'skipWaiting') self.skipWaiting();
+	event.waitUntil(
+		caches
+			.open(cacheName())
+			.then(precache)
+			.then(() => self.skipWaiting())
+	);
 });
 
 self.addEventListener('activate', (event) => {

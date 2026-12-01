@@ -197,9 +197,6 @@ a:focus-visible {
 .app-footer .link {
 	white-space: nowrap;
 }
-.app-footer.lifted {
-	padding-bottom: calc(var(--tap) + 2rem);
-}
 .err {
 	border: 1px solid var(--fg);
 	padding: 6px 10px;
@@ -636,14 +633,6 @@ p.answer {
 .danger {
 	border-color: var(--err);
 	color: var(--err);
-}
-
-.update {
-	position: fixed;
-	bottom: 1rem;
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 10;
 }
 
 .option.right::after,

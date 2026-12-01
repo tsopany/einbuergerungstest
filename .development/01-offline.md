@@ -33,7 +33,7 @@
   - **Fetch:** a navigation request falls back to the cached `shell.html`. A static request is served from the cache first. **`/api/*` is never cached** (network only).
   - **Activate:** delete caches from older commits.
 - Register the worker in `main.ts` in production only (not in dev, demo or tests).
-- **Updates:** a new worker waits. The app shows "Neue Version – neu laden" when `registration.waiting` is set, never in the middle of an exam.
+- **Updates:** one version only. A new worker takes over as soon as its precache is complete (`skipWaiting` in `install`), deletes the caches of older builds, and every open page reloads itself into the new build. During an exam the reload waits until the exam page is left (the run is in `localStorage`, but a reload mid-question would still be jarring). No update button. (Changed 2026-12-01; before, a new worker waited for a "Neue Version – neu laden" click, and pages could stay on an old build for days.)
 - **Check before deploying:** the live CSP (checked on einbuergerung.schule) has `default-src 'self'` and no `worker-src` or `manifest-src`, so both fall back to `'self'` and nothing needs to change. Still open, in the `tsopany-vm-setup` repo: Caddy serves static files with `max-age=14400`, so `sw.js` should get `Cache-Control: no-cache` (browsers revalidate the worker script anyway, so this is belt and braces). Verify after the first deploy with `curl -sI https://einbuergerung.schule/sw.js`. The api's CSP in `api/src/plugins/security-headers.ts` covers only `/api` and is not affected.
 - **Tests:** the precache-list plugin (lists every built asset and every picture), and the fetch routing as pure functions (`api` → network, navigation → shell).
 
@@ -91,7 +91,7 @@
 - Reset waits for the queue lock, so a send in flight cannot outlive it. The worker precaches with `cache: 'reload'`, and a file that cannot be fetched fails the install.
 
 - Signing out offline queues the logout (`offline:logout`) and sends it before the next sign-in and when the device is back online, so the refresh cookie cannot sign the previous user back in.
-- One outbox item that always fails with a server error is skipped, not blocking: later answers still sync. `/sw.js` is looked for again every hour while the app stays open, and the update banner never shows on the first install.
+- One outbox item that always fails with a server error is skipped, not blocking: later answers still sync. `/sw.js` is looked for again every hour while the app stays open, and the first install never triggers a reload.
 - The exam finish time is reported on the server's clock (server start plus time elapsed on the device), so a device clock that is off cannot make a hand-in look late.
 - A session that ends for good (a 401 the refresh cannot recover) signs her out in the app and sends her to login; the queue stays and syncs after she signs in. The Google button drops a remembered sign-out. Exam answers are dated with the device clock, and a failed history reload after a hand-in no longer hides the score.
 - Known, left: two tabs loading while a third syncs can show an answer twice or miss one until the next reload.
@@ -103,5 +103,5 @@ The site sits behind Cloudflare, which caches `/sw.js` (today the app's HTML fal
 ## Risks
 
 - **iOS Safari** may evict storage of a site that isn't installed after about 7 days without use. Encourage "Zum Home-Bildschirm" so the data stays. The outbox is sent at each start, so only answers that were never synced are at risk.
-- **A stale service worker serving an old build** is the classic PWA failure. That is why the cache is named after the commit, `sw.js` is sent with no-cache, and an update needs one reload.
+- **A stale service worker serving an old build** is the classic PWA failure. That is why the cache is named after the commit, `sw.js` is sent with no-cache, and a new build takes over by itself.
 - **Two tabs flushing the same outbox:** the unique `clientId` keeps the server correct. Use `navigator.locks` (already used for refresh) around `flush()`.

@@ -1,7 +1,7 @@
 import {createI18n} from 'vue-i18n';
 
 const de = {
-	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline', update: 'Neue Version – neu laden'},
+	app: {name: 'Einbürgerungstest', requestFailed: 'Anfrage fehlgeschlagen', demo: 'Demo: nichts wird gespeichert', offline: 'Offline'},
 	nav: {
 		label: 'Navigation',
 		impressum: 'Impressum',

@@ -70,16 +70,13 @@ describe('service worker', () => {
 		expect(await fetchOf(worker, request('https://test.example/assets/b.js'))).toBe('network');
 	});
 
-	it('precaches into a cache named after the build and waits until the app asks to take over', async () => {
+	it('precaches into a cache named after the build and takes over at once', async () => {
 		const worker = await load([], new Map(), ['/index.html', '/assets/a.js']);
 		let done: Promise<unknown> | undefined;
 		worker.handlers.install({waitUntil: (value: Promise<unknown>) => (done = value)});
 		await done;
 		expect(worker.added).toEqual(['/index.html', '/assets/a.js']);
 		expect(worker.fetchMock.mock.calls.map(([asked]) => (asked as {init: {cache: string}}).init.cache)).toEqual(['reload', 'reload']);
-		worker.handlers.message({data: 'other'});
-		expect(worker.self.skipWaiting).not.toHaveBeenCalled();
-		worker.handlers.message({data: 'skipWaiting'});
 		expect(worker.self.skipWaiting).toHaveBeenCalled();
 	});
 
@@ -89,6 +86,7 @@ describe('service worker', () => {
 		worker.handlers.install({waitUntil: (value: Promise<unknown>) => (done = value)});
 		await expect(done).rejects.toThrow('/index.html');
 		expect(worker.added).toEqual([]);
+		expect(worker.self.skipWaiting).not.toHaveBeenCalled();
 	});
 
 	it('deletes the caches of older builds only and takes the open pages over', async () => {

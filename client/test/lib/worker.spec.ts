@@ -1,10 +1,10 @@
-import {applyUpdate, registerWorker, waiting} from '@/lib/worker';
+import {outdated, registerWorker} from '@/lib/worker';
 
-function stubWorker(registration: Record<string, unknown>) {
+function stubWorker(registration: Record<string, unknown>, controller: object | null = {}) {
 	const listeners: Record<string, () => void> = {};
 	const serviceWorker = {
 		register: vi.fn(async () => registration),
-		controller: {} as ServiceWorker | null,
+		controller,
 		addEventListener: vi.fn((type: string, handler: () => void) => (listeners[type] = handler))
 	};
 	vi.stubGlobal('navigator', {serviceWorker});
@@ -13,68 +13,52 @@ function stubWorker(registration: Record<string, unknown>) {
 
 describe('worker', () => {
 	beforeEach(() => {
-		waiting.value = null;
+		outdated.value = false;
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
 	});
 
 	it('does nothing in a browser without service workers', async () => {
 		vi.stubGlobal('navigator', {});
 		await registerWorker();
-		expect(waiting.value).toBeNull();
+		expect(outdated.value).toBe(false);
 	});
 
-	it('registers the worker and reports a new version that is already waiting', async () => {
-		const sw = {postMessage: vi.fn()};
-		const {serviceWorker} = stubWorker({waiting: sw, addEventListener: vi.fn()});
+	it('registers the worker', async () => {
+		const {serviceWorker} = stubWorker({update: vi.fn()});
 		await registerWorker();
 		expect(serviceWorker.register).toHaveBeenCalledWith('/sw.js');
-		expect(waiting.value).toEqual(sw);
+		expect(outdated.value).toBe(false);
 	});
 
-	it('reports a new version once it has been installed', async () => {
-		const sw = {postMessage: vi.fn()};
-		const installing = {addEventListener: vi.fn()};
-		const registration: Record<string, any> = {waiting: null, installing, addEventListener: vi.fn()};
-		stubWorker(registration);
+	it('marks the page outdated when a new build takes it over from an old one', async () => {
+		const {listeners} = stubWorker({update: vi.fn()});
 		await registerWorker();
-		expect(waiting.value).toBeNull();
-		registration.addEventListener.mock.calls[0][1]();
-		registration.waiting = sw;
-		installing.addEventListener.mock.calls[0][1]();
-		expect(waiting.value).toEqual(sw);
-		registration.installing = null;
-		registration.addEventListener.mock.calls[0][1]();
+		listeners.controllerchange();
+		expect(outdated.value).toBe(true);
 	});
 
-	it('does not offer an update on the very first install, when no worker controls the page yet', async () => {
-		const sw = {postMessage: vi.fn()};
-		const {serviceWorker} = stubWorker({waiting: sw, addEventListener: vi.fn()});
-		serviceWorker.controller = null;
+	it('does not mark the page outdated on the very first install, then does on the next build', async () => {
+		const {serviceWorker, listeners} = stubWorker({update: vi.fn()}, null);
 		await registerWorker();
-		expect(waiting.value).toBeNull();
+		serviceWorker.controller = {};
+		listeners.controllerchange();
+		expect(outdated.value).toBe(false);
+		listeners.controllerchange();
+		expect(outdated.value).toBe(true);
 	});
 
 	it('looks for a new version every hour while the app stays open, and shrugs off a failed look', async () => {
 		vi.useFakeTimers();
 		const update = vi.fn().mockRejectedValue(new Error('offline'));
-		stubWorker({waiting: null, addEventListener: vi.fn(), update});
+		stubWorker({update});
 		await registerWorker();
 		await vi.advanceTimersByTimeAsync(60 * 60 * 1000);
 		expect(update).toHaveBeenCalledTimes(1);
 		await vi.advanceTimersByTimeAsync(60 * 60 * 1000);
 		expect(update).toHaveBeenCalledTimes(2);
 		vi.useRealTimers();
-	});
-
-	it('tells the waiting worker to take over and reloads once it has', () => {
-		const sw = {postMessage: vi.fn()};
-		const {serviceWorker, listeners} = stubWorker({});
-		const reload = vi.fn();
-		vi.stubGlobal('location', {reload});
-		waiting.value = sw as unknown as ServiceWorker;
-		applyUpdate();
-		expect(sw.postMessage).toHaveBeenCalledWith('skipWaiting');
-		expect(serviceWorker.addEventListener).toHaveBeenCalledWith('controllerchange', expect.any(Function), {once: true});
-		listeners.controllerchange();
-		expect(reload).toHaveBeenCalled();
 	});
 });
