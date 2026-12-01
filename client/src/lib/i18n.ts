@@ -138,9 +138,7 @@ const de = {
 	impressum: {
 		title: 'Impressum',
 		address: '{name}, {city}, {country}',
-		registry: 'Eingetragen im serbischen Handelsregister (Agentur für Wirtschaftsregister, APR): {hrb} {registry}, {stnr} {tax}',
-		hrb: 'Handelsregisternummer',
-		stnr: 'Steuernummer',
+		registry: 'Eingetragen im serbischen Handelsregister (Agentur für Wirtschaftsregister, APR): Matični broj (Handelsregisternummer) {registry}, PIB (Steuernummer) {tax}',
 		represented: 'Vertreten durch: {director} (Direktor)',
 		email: 'E-Mail:',
 		source: 'Fragen: Gesamtfragenkatalog des BAMF, Stand 07.05.2025',
