@@ -8,6 +8,12 @@
 				<router-link class="primary start" to="/p/login">{{ t('public.landing.start') }}</router-link>
 				<router-link class="ghost all" to="/fragen">{{ t('public.landing.all') }}</router-link>
 			</div>
+			<section>
+				<h2>{{ t('public.landing.how') }}</h2>
+				<ol class="how steps">
+					<li v-for="step in [1, 2, 3, 4]" :key="step">{{ t(`public.landing.how${step}`, numbers) }}</li>
+				</ol>
+			</section>
 			<form class="state-jump" @submit.prevent="jump">
 				<label class="state-select">
 					<span>{{ t('public.landing.state') }}</span>
@@ -18,12 +24,6 @@
 				</label>
 				<button class="ghost show" type="submit" :disabled="!chosen">{{ t('public.landing.show') }}</button>
 			</form>
-			<section>
-				<h2>{{ t('public.landing.how') }}</h2>
-				<ol class="how steps">
-					<li v-for="step in [1, 2, 3, 4]" :key="step">{{ t(`public.landing.how${step}`, numbers) }}</li>
-				</ol>
-			</section>
 		</main>
 	</div>
 </template>
