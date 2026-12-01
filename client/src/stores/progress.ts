@@ -57,6 +57,15 @@ export const useProgressStore = defineStore('progress', () => {
 	const ids = computed(() => questionIds(auth.user?.state ?? DEFAULT_STATE));
 	let loading: Promise<void> | null = null;
 	let flushing: Promise<void> | null = null;
+	const running = ref(0);
+	const syncing = computed(() => running.value > 0);
+
+	const track = <T>(work: Promise<T>): Promise<T> => {
+		running.value += 1;
+		return work.finally(() => {
+			running.value -= 1;
+		});
+	};
 
 	const userId = (): string => auth.user?.id ?? '';
 	const keepsOnRetry = (error: unknown): boolean => unreachable(error) || (error instanceof ApiError && error.status === 401);
@@ -104,7 +113,7 @@ export const useProgressStore = defineStore('progress', () => {
 	}
 
 	function flush(): Promise<void> {
-		flushing ??= exclusive(OUTBOX_LOCK, drain).finally(() => {
+		flushing ??= track(exclusive(OUTBOX_LOCK, drain)).finally(() => {
 			flushing = null;
 		});
 		return flushing;
@@ -192,7 +201,7 @@ export const useProgressStore = defineStore('progress', () => {
 		return result;
 	}
 
-	async function reset(): Promise<void> {
+	async function wipe(): Promise<void> {
 		await flushing?.catch(() => undefined);
 		await exclusive(OUTBOX_LOCK, async () => {
 			await auth.request('/api/progress', {method: 'DELETE'});
@@ -203,6 +212,8 @@ export const useProgressStore = defineStore('progress', () => {
 		seed.value = (await auth.request<{seed: number}>('/api/seed')).seed;
 		persist();
 	}
+
+	const reset = (): Promise<void> => track(wipe());
 
 	watch(
 		() => auth.user?.state,
@@ -215,5 +226,5 @@ export const useProgressStore = defineStore('progress', () => {
 		if (now && loaded.value) void flush();
 	});
 
-	return {answers, seed, exams, loaded, ids, load, states, summary, weakestIds, rates, readinessNow, next, record, startExam, finishExam, reset, flush};
+	return {answers, seed, exams, loaded, ids, load, states, summary, weakestIds, rates, readinessNow, next, record, startExam, finishExam, reset, flush, syncing};
 });

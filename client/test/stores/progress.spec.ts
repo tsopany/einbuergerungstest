@@ -396,6 +396,29 @@ describe('progress store retries', () => {
 		for (const pinia of pinias.splice(0)) disposePinia(pinia);
 	});
 
+	it('says it is syncing while the queue is being sent or the progress is being reset', async () => {
+		const gate = {release: (_response: unknown): void => undefined};
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((url: string, init?: RequestInit) => {
+				if (init?.method === 'DELETE') return new Promise((resolve) => (gate.release = resolve));
+				return Promise.resolve({ok: true, status: 200, statusText: 'OK', json: async () => (new URL(url).pathname === '/api/seed' ? {seed: 1} : {})});
+			})
+		);
+		const progress = store();
+		expect(progress.syncing).toBe(false);
+		enqueue('u1', {id: 'a1', path: '/api/answers', body: {clientId: 'a1', questionId: '1', chosen: 0, source: 'practice', answeredAt: 1}});
+		const sending = progress.flush();
+		expect(progress.syncing).toBe(true);
+		await sending;
+		expect(progress.syncing).toBe(false);
+		const resetting = progress.reset();
+		expect(progress.syncing).toBe(true);
+		await vi.waitFor(() => expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/api/progress'), expect.objectContaining({method: 'DELETE'})));
+		gate.release({ok: true, status: 200, statusText: 'OK', json: async () => ({})});
+		await resetting;
+		expect(progress.syncing).toBe(false);
+	});
 	it('keeps sending the answers behind one that always fails with a server error', async () => {
 		const delivered: string[] = [];
 		stubApi({

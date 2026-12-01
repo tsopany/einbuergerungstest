@@ -7,6 +7,7 @@ import App from '@/App.vue';
 import i18n from '@/lib/i18n';
 import {outdated} from '@/lib/worker';
 import {useAuthStore} from '@/stores/auth';
+import {useProgressStore} from '@/stores/progress';
 
 config.global.plugins = [];
 
@@ -75,6 +76,32 @@ describe('App', () => {
 		await nextTick();
 		expect(reload).not.toHaveBeenCalled();
 		await exam.router.push('/p/login');
+		await nextTick();
+		expect(reload).toHaveBeenCalledTimes(1);
+	});
+
+	it('holds the reload while the progress is being sent or reset, and reloads when that is done', async () => {
+		const reload = vi.fn();
+		vi.stubGlobal('location', {reload});
+		const gate = {release: (_response: unknown): void => undefined};
+		vi.stubGlobal(
+			'fetch',
+			vi.fn((url: string, init?: RequestInit) => {
+				if (init?.method === 'DELETE') return new Promise((resolve) => (gate.release = resolve));
+				return Promise.resolve({ok: true, status: 200, statusText: 'OK', json: async () => (new URL(url).pathname === '/api/seed' ? {seed: 1} : {})});
+			})
+		);
+		await mountAt('/p/login');
+		const auth = useAuthStore();
+		auth.token = 'tok';
+		auth.user = {id: 'u1', email: 'me@example.com'};
+		const resetting = useProgressStore().reset();
+		outdated.value = true;
+		await nextTick();
+		expect(reload).not.toHaveBeenCalled();
+		await vi.waitFor(() => expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/api/progress'), expect.objectContaining({method: 'DELETE'})));
+		gate.release({ok: true, status: 200, statusText: 'OK', json: async () => ({})});
+		await resetting;
 		await nextTick();
 		expect(reload).toHaveBeenCalledTimes(1);
 	});

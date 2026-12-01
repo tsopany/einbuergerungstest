@@ -10,10 +10,12 @@
 	import AppFooter from '@/components/AppFooter.vue';
 	import {outdated} from '@/lib/worker';
 	import {useAuthStore} from '@/stores/auth';
+	import {useProgressStore} from '@/stores/progress';
 
 	const route = useRoute();
 	const router = useRouter();
 	const auth = useAuthStore();
+	const progress = useProgressStore();
 
 	watch(
 		() => auth.user,
@@ -23,9 +25,9 @@
 	);
 
 	watch(
-		[outdated, () => route.name],
-		([old, name]) => {
-			if (old && name !== 'exam') location.reload();
+		[outdated, () => route.name, () => progress.syncing],
+		([old, name, busy]) => {
+			if (old && name !== 'exam' && !busy) location.reload();
 		},
 		{immediate: true}
 	);

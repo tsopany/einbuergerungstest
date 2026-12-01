@@ -1,6 +1,5 @@
 import {ref} from 'vue';
 
-// A new build took over this page: reload to run it (App.vue holds the reload while an exam runs).
 export const outdated = ref(false);
 
 const CHECK_EVERY_MS = 60 * 60 * 1000;
