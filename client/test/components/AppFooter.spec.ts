@@ -8,7 +8,8 @@ describe('AppFooter', () => {
 		const links = mount(AppFooter, {global: {plugins: [i18n], stubs: {RouterLink: RouterLinkStub}}}).findAllComponents(RouterLinkStub);
 		expect(links.map((link) => [link.text(), link.props('to')])).toEqual([
 			['Impressum', '/impressum#impressum'],
-			['Datenschutz', '/impressum#datenschutz']
+			['Datenschutz', '/impressum#datenschutz'],
+			['Alle Fragen', '/fragen']
 		]);
 	});
 });

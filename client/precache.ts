@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SKIPPED = new Set(['sw.js', 'version.json', 'index.html']);
+const SKIPPED = new Set(['sw.js', 'version.json', '404.html', 'robots.txt', 'sitemap.xml']);
+
+const skipped = (file: string): boolean => SKIPPED.has(file) || file.endsWith('index.html') || file === 'shell.html' || file.endsWith('.woff');
 
 function walk(dir: string, base = dir): string[] {
 	return fs.readdirSync(dir, {withFileTypes: true}).flatMap((entry) => {
@@ -11,7 +13,11 @@ function walk(dir: string, base = dir): string[] {
 }
 
 export function precacheList(dir: string): string[] {
-	return ['/index.html', ...walk(dir).filter((file) => !SKIPPED.has(file) && !file.endsWith('.woff')).map((file) => `/${file}`)].sort((a, b) => a.localeCompare(b));
+	return ['/shell.html', ...walk(dir).filter((file) => !skipped(file)).map((file) => `/${file}`)].sort((a, b) => a.localeCompare(b));
+}
+
+export function writeShell(dir: string): void {
+	fs.copyFileSync(path.join(dir, 'index.html'), path.join(dir, 'shell.html'));
 }
 
 export function writeWorker(dir: string, commit: string): void {
@@ -22,5 +28,8 @@ export function writeWorker(dir: string, commit: string): void {
 
 export const precachePlugin = (commit: string) => ({
 	name: 'precache',
-	writeBundle: (options: {dir?: string}) => writeWorker(options.dir ?? '', commit)
+	writeBundle: (options: {dir?: string}) => {
+		writeShell(options.dir ?? '');
+		writeWorker(options.dir ?? '', commit);
+	}
 });

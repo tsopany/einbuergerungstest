@@ -60,7 +60,7 @@ describe('service worker', () => {
 	});
 
 	it('answers a navigation with the cached shell, whatever the path', async () => {
-		const worker = await load([], new Map([['/index.html', 'shell']]));
+		const worker = await load([], new Map([['/shell.html', 'shell']]));
 		expect(await fetchOf(worker, request('https://test.example/p/frage/5', {mode: 'navigate'}))).toBe('shell');
 	});
 

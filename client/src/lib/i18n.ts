@@ -138,7 +138,9 @@ const de = {
 	impressum: {
 		title: 'Impressum',
 		address: '{name}, {city}, {country}',
-		registry: 'Eingetragen im serbischen Handelsregister (Agentur für Wirtschaftsregister, APR): Matični broj (Handelsregisternummer) {registry}, PIB (Steuernummer) {tax}',
+		registry: 'Eingetragen im serbischen Handelsregister APR (Agentur für Wirtschaftsregister):',
+		registryNumber: 'Matični broj (Handelsregisternummer) {registry}',
+		taxNumber: 'PIB (Steuernummer) {tax}',
 		represented: 'Vertreten durch: {director} (Direktor)',
 		email: 'E-Mail:',
 		source: 'Fragen: Gesamtfragenkatalog des BAMF, Stand 07.05.2025',
@@ -163,6 +165,40 @@ const de = {
 				body: 'Du kannst deinen Fortschritt zurücksetzen und dein Konto löschen. Du kannst außerdem Auskunft, Berichtigung oder Löschung verlangen und dich bei deiner Datenschutzbehörde beschweren.'
 			},
 			contact: {title: 'Kontakt', body: 'Fragen oder Anfragen zu deinen Daten:'}
+		}
+	},
+	public: {
+		start: 'Start',
+		crumbs: 'Pfad',
+		allQuestions: 'Alle Fragen',
+		landing: {
+			title: 'Einbürgerungstest online üben',
+			lead: 'Der Einbürgerungstest hat {total} Fragen, dauert {minutes} Minuten und ist mit {passMark} richtigen Antworten bestanden. Der Katalog hat {general} allgemeine Fragen und {state} Fragen für jedes Bundesland.',
+			start: 'Kostenlos üben',
+			all: 'Alle Fragen ansehen',
+			how: 'So funktioniert der Trainer',
+			how1: 'Melde dich kostenlos mit deinem Google-Konto an.',
+			how2: 'Übe die Fragen: Was du noch nicht kannst, siehst du öfter.',
+			how3: 'Mach Probeprüfungen mit {total} Fragen und {minutes} Minuten und sieh, ob du bestehen würdest.',
+			states: 'Fragen für dein Bundesland'
+		},
+		catalogue: {
+			title: 'Alle {count} Fragen zum Einbürgerungstest',
+			lead: 'Die allgemeinen Fragen des Einbürgerungstests. Jede Frage hat eine eigene Seite mit der richtigen Antwort.',
+			pager: 'Seiten'
+		},
+		question: {
+			title: 'Frage {id}',
+			image: 'Abbildung zu Frage {id}',
+			answer: 'Richtige Antwort: {answer}',
+			practice: 'Diese Frage üben',
+			prev: 'Vorherige Frage',
+			next: 'Nächste Frage',
+			nav: 'Weitere Fragen'
+		},
+		state: {
+			title: 'Einbürgerungstest {name}',
+			lead: 'Im Test für {name} kommen {exam} Fragen aus dieser Liste und {general} allgemeine Fragen dran. Hier stehen alle {count} Landesfragen.'
 		}
 	},
 	notFound: {title: 'Nicht gefunden', home: 'Zur Übersicht'}

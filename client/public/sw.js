@@ -1,6 +1,6 @@
 const VERSION = 'dev';
 const PRECACHE = [];
-const SHELL = '/index.html';
+const SHELL = '/shell.html';
 const cacheName = () => `einbuergerungstest-${VERSION}`;
 
 function routeOf(request, origin) {

@@ -22,6 +22,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 | Login | Google OAuth started at the api, **open to any Google account**, no allowlist |
 | Storage | Progress in **Postgres**, per user. Questions are static JSON in `shared/` (not in the DB) |
 | Pings / notifications | **None.** She opens the app herself |
+| Public pages | Read-only catalogue pages, prerendered at build time: `/`, `/fragen`, `/fragen/:nr-:slug`, `/bundesland/:slug`, `/impressum`, with the right answers shown (`.development/07-seo.md`) |
 | Offline | After one online visit the app and practice work offline; answers queue on the device and are sent when the network is back (`.development/01-offline.md`) |
 | Selection logic | Two phases: coverage first, then weighting (see §3). Pure functions in `shared/` |
 | Mock exam | **Included** (33 questions, 60 min, pass ≥ 17) |

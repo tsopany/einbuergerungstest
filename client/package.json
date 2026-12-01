@@ -13,7 +13,8 @@
 	"scripts": {
 		"demo": "VITE_DEMO=true VITE_API_BASE_URL=http://localhost:8115 vite serve --port 3051 --open",
 		"serve": "infisical run --env=dev --recursive -- vite serve --port 3051 --open",
-		"build": "vue-tsc && vite build",
+		"sizes": "node sizes.ts",
+		"build": "vue-tsc && vite build && node prerender.ts",
 		"typecheck": "vue-tsc --noEmit",
 		"quick": "vitest run",
 		"test": "vitest run --coverage",

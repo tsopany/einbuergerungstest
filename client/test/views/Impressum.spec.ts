@@ -9,11 +9,14 @@ const mountPage = () => mount(Impressum, {global: {plugins: [createPinia(), i18n
 
 describe('Impressum', () => {
 	it('names the operator, its register numbers, its representative, the e-mail and the source of the questions', () => {
-		const text = mountPage().find('#impressum').text();
+		const wrapper = mountPage();
+		const text = wrapper.find('#impressum').text();
 		expect(text).toContain(`${COMPANY.name}, ${COMPANY.city}, ${COMPANY.country}`);
-		expect(text).toContain('Eingetragen im serbischen Handelsregister');
-		expect(text).toContain(`Matični broj (Handelsregisternummer) ${COMPANY.registry}`);
-		expect(text).toContain(`PIB (Steuernummer) ${COMPANY.tax}`);
+		expect(text).toContain('Eingetragen im serbischen Handelsregister APR (Agentur für Wirtschaftsregister):');
+		expect(wrapper.findAll('#impressum li').map((item) => item.text())).toEqual([
+			`Matični broj (Handelsregisternummer) ${COMPANY.registry}`,
+			`PIB (Steuernummer) ${COMPANY.tax}`
+		]);
 		expect(text).toContain(`Vertreten durch: ${COMPANY.director} (Direktor)`);
 		expect(text).toContain('BAMF');
 	});

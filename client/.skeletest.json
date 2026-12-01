@@ -17,6 +17,8 @@
     "test/_setup/vitest.setup.ts",
     "test/_helpers/api.ts",
     "test/_build/precache.spec.ts",
-    "test/_build/sw.spec.ts"
+    "test/_build/sw.spec.ts",
+    "test/_build/prerender.spec.ts",
+    "test/_build/sizes.spec.ts"
   ]
 }

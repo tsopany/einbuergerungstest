@@ -2,6 +2,7 @@
 	<footer class="app-footer mono">
 		<router-link class="link" to="/impressum#impressum">{{ t('nav.impressum') }}</router-link>
 		<router-link class="link" to="/impressum#datenschutz">{{ t('impressum.privacy.title') }}</router-link>
+		<router-link class="link" to="/fragen">{{ t('public.allQuestions') }}</router-link>
 	</footer>
 </template>
 

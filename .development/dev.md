@@ -1,16 +1,16 @@
-/ponytail implement .development/07-seo.md
+/ponytail implement .development/08-ad.md
 I do not want any comments!!! if you see comments in code - remove them!
 use TDD where possible and reasonable make sure completed steps are marked in the plan files
 I WANT code review to come back empty!
 
-/code-review code review .development/07-seo.md
+/code-review code review .development/08-ad.md
 ONLY REVIEW and REPORT ONLY OPEN ISSUES!
 NEVER REVIEW STALE CODE!
 IGNORE .development/dev.md
 DO NOT TELL ME FILES ARE STAGED OR UNSTAGED IN GIT!!!
 YOU ARE ONLY THE REVIEWER!!!
 
-/review-council:review-council code review ONLY changes for .development/07-seo.md
+/review-council:review-council code review ONLY changes for .development/08-ad.md
 YOU ARE ONLY THE REVIEWER!!!
 
-whats the plan for tackling .development/07-seo.md
+whats the plan for tackling .development/08-ad.md

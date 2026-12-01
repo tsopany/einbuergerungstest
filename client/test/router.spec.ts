@@ -3,6 +3,8 @@ import type {RouteLocationNormalized} from 'vue-router';
 
 import router, {requireAuth, routes, scrollBehavior} from '@/router';
 import {online} from '@/lib/online';
+import {questionPath} from '@/lib/paths';
+import {questionById} from '@/lib/questions';
 import {useAuthStore} from '@/stores/auth';
 
 describe('router', () => {
@@ -17,6 +19,10 @@ describe('router', () => {
 		['/p/bundesland', 'state'],
 		['/p/fragen', 'questions'],
 		['/impressum', 'impressum'],
+		['/fragen', 'catalogue'],
+		['/fragen/seite/2', 'catalogue-page'],
+		['/fragen/21-welches-ist-das-wappen-der-bundesrepublik-deutschland', 'public-question'],
+		['/bundesland/nordrhein-westfalen', 'public-state'],
 		['/anything/else', 'not-found']
 	])('resolves %s to %s', (path, name) => {
 		expect(router.resolve(path).name).toBe(name);
@@ -24,7 +30,7 @@ describe('router', () => {
 
 	it('keeps the catch-all last and the trainer pages protected', () => {
 		expect(routes.at(-1)?.name).toBe('not-found');
-		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['home', 'question', 'exam', 'exam-report', 'settings', 'state', 'questions']);
+		expect(routes.filter((route) => route.meta?.auth).map((route) => route.name)).toEqual(['question', 'exam', 'exam-report', 'settings', 'state', 'questions']);
 		expect(router.resolve('/p/frage/NW-3').params).toEqual({id: 'NW-3'});
 	});
 
@@ -38,6 +44,46 @@ describe('router', () => {
 	it('sends the old privacy anchor to the Datenschutz', async () => {
 		await router.push('/p/legal#privacy');
 		expect(router.currentRoute.value.fullPath).toBe('/impressum#datenschutz');
+	});
+
+	it('lets the start page open for visitors and keeps every public page free of the sign-in', () => {
+		expect(router.resolve('/').meta.optional).toBe(true);
+		for (const path of ['/fragen', '/fragen/seite/2', '/fragen/7-in-deutschland', '/bundesland/bayern']) expect(router.resolve(path).meta.auth).toBeUndefined();
+	});
+
+	it.each([
+		['/fragen/seite/15', '/fragen/seite/15'],
+		['/fragen/seite/16', '/fragen/seite/16'],
+		['/fragen/seite/0', '/fragen/seite/0'],
+		['/fragen/unbekannt', '/fragen/unbekannt'],
+		['/bundesland/atlantis', '/bundesland/atlantis'],
+		['/bundesland/bayern', '/bundesland/bayern'],
+		[questionPath(questionById.get('1')!), questionPath(questionById.get('1')!)]
+	])('opens %s at %s', async (path, shown) => {
+		await router.push(path);
+		expect(router.currentRoute.value.path).toBe(shown);
+	});
+
+	it.each([
+		['/fragen/seite/1', 'not-found'],
+		['/fragen/seite/16', 'not-found'],
+		['/fragen/seite/0', 'not-found'],
+		['/fragen/unbekannt', 'not-found'],
+		['/bundesland/atlantis', 'not-found'],
+		['/fragen/seite/15', 'catalogue-page'],
+		['/bundesland/bayern', 'public-state'],
+		[questionPath(questionById.get('1')!), 'public-question']
+	])('answers %s with %s', async (path, name) => {
+		await router.push(path);
+		expect(router.currentRoute.value.name).toBe(name);
+	});
+
+	it('can be loaded where there is no window, as the prerender does', async () => {
+		vi.resetModules();
+		vi.stubGlobal('window', undefined);
+		const server = await import('@/router');
+		vi.unstubAllGlobals();
+		expect(server.default.resolve('/fragen').name).toBe('catalogue');
 	});
 
 	it('keeps the Impressum public', () => {
@@ -100,6 +146,24 @@ describe('router', () => {
 		it('restores a session before deciding', async () => {
 			vi.spyOn(useAuthStore(), 'signIn').mockResolvedValue({id: 'u1', email: 'me@example.com'});
 			expect(await requireAuth(protectedRoute)).toBe(true);
+		});
+
+		it('lets a visitor onto the optional start page, and sends a signed-in user without a state to choose one', async () => {
+			const optional = {meta: {optional: true}, fullPath: '/'} as unknown as RouteLocationNormalized;
+			const auth = useAuthStore();
+			vi.spyOn(auth, 'signIn').mockResolvedValue(null);
+			expect(await requireAuth(optional)).toBe(true);
+			auth.user = {id: 'u1', email: 'me@example.com', state: null};
+			expect(await requireAuth(optional)).toEqual({path: '/p/bundesland', query: {next: '/'}});
+			auth.user = {id: 'u1', email: 'me@example.com', state: 'BY'};
+			expect(await requireAuth(optional)).toBe(true);
+		});
+
+		it('treats a failed sign-in check on the optional start page as a visitor, but not on a protected page', async () => {
+			const optional = {meta: {optional: true}, fullPath: '/'} as unknown as RouteLocationNormalized;
+			vi.spyOn(useAuthStore(), 'signIn').mockRejectedValue(new Error('server down'));
+			expect(await requireAuth(optional)).toBe(true);
+			await expect(requireAuth(protectedRoute)).rejects.toThrow('server down');
 		});
 
 		it('sends visitors without a session to the login page and remembers where they were going', async () => {

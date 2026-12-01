@@ -5,7 +5,11 @@
 			<h1>{{ t('impressum.title') }}</h1>
 			<section id="impressum" class="doc">
 				<p>{{ t('impressum.address', COMPANY) }}</p>
-				<p class="muted">{{ t('impressum.registry', COMPANY) }}</p>
+				<p class="muted">{{ t('impressum.registry') }}</p>
+				<ul class="muted register">
+					<li>{{ t('impressum.registryNumber', COMPANY) }}</li>
+					<li>{{ t('impressum.taxNumber', COMPANY) }}</li>
+				</ul>
 				<p class="muted">{{ t('impressum.represented', COMPANY) }}</p>
 				<p class="muted">
 					{{ t('impressum.email') }}

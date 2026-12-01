@@ -29,8 +29,8 @@
 
 - `client/public/manifest.webmanifest` (name, `start_url: "/"`, `display: "standalone"`, icons) and a `<link rel="manifest">` in `index.html`.
 - `sw.js`:
-  - **Precache:** `index.html`, the hashed assets from the build manifest, fonts, `/images/*`, `theme-init.js`, in a cache named after `__BUILD_COMMIT__`.
-  - **Fetch:** a navigation request falls back to the cached `index.html`. A static request is served from the cache first. **`/api/*` is never cached** (network only).
+  - **Precache:** `shell.html` (the built `index.html`, kept apart since phase 7 prerenders `index.html` as the landing page), the hashed assets from the build manifest, fonts, `/images/*`, `theme-init.js`, in a cache named after `__BUILD_COMMIT__`.
+  - **Fetch:** a navigation request falls back to the cached `shell.html`. A static request is served from the cache first. **`/api/*` is never cached** (network only).
   - **Activate:** delete caches from older commits.
 - Register the worker in `main.ts` in production only (not in dev, demo or tests).
 - **Updates:** a new worker waits. The app shows "Neue Version – neu laden" when `registration.waiting` is set, never in the middle of an exam.

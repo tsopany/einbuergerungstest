@@ -89,7 +89,7 @@
 
 	import AppHeader from '@/components/AppHeader.vue';
 	import Highlight from '@/components/Highlight.vue';
-	import {imageUrl, isPictureOptions, questionById} from '@/lib/questions';
+	import {imageUrl, isPictureOptions, PAGE_SIZE, questionById} from '@/lib/questions';
 	import {fold, hiddenHit, queryWords} from '@/lib/search';
 	import {useAuthStore} from '@/stores/auth';
 	import {useProgressStore} from '@/stores/progress';
@@ -106,7 +106,6 @@
 	const listPath = route.path;
 	const here = (): boolean => route.path === listPath;
 	const asked = (name: string): string => (typeof route.query[name] === 'string' ? (route.query[name] as string) : '');
-	const PAGE_SIZE = 20;
 
 	function read() {
 		const chosen = isStateCode(asked('s')) ? (asked('s') as StateCode) : own;
