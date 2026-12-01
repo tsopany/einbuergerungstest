@@ -27,10 +27,10 @@
 		"commit": "commit"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.2.4",
-		"@commitlint/config-conventional": "^21.2.4",
-		"@commitlint/prompt-cli": "^21.2.4",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@commitlint/prompt-cli": "^21.3.0",
 		"gitnexus": "^1.6.12"
 	},
-	"packageManager": "pnpm@12.23.0"
+	"packageManager": "pnpm@12.25.1"
 }

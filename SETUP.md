@@ -1,7 +1,7 @@
 # Setup checklist
 
 Everything that cannot be done from code, in the order it has to happen. Code is finished through the VM stack (see `PLAN.md` §7); nothing below is done yet.
-Names: app `einbuergerungstest`, domain `test.tsopany.com`, api port `8115`, client port `3051`, Infisical project `einbuergerungstest` (envs `dev`, `prd`).
+Names: app `einbuergerungstest`, domain `einbuergerung.schule`, api port `8115`, client port `3051`, Infisical project `einbuergerungstest` (envs `dev`, `prd`).
 
 ## 1. Repositories
 
@@ -13,7 +13,7 @@ Names: app `einbuergerungstest`, domain `test.tsopany.com`, api port `8115`, cli
 Google Cloud Console > APIs & Services > Credentials. The consent screen must be published (not "testing") or only listed test users can sign in.
 
 - [ ] OAuth client **dev**: authorized origin `http://localhost:3051`, redirect URI `http://localhost:8115/api/auth/google/callback`.
-- [ ] OAuth client **prod**: authorized origin `https://test.tsopany.com`, redirect URI `https://test.tsopany.com/api/auth/google/callback` (byte-exact).
+- [ ] OAuth client **prod**: authorized origin `https://einbuergerung.schule`, redirect URI `https://einbuergerung.schule/api/auth/google/callback` (byte-exact).
 - [ ] Keep both client id/secret pairs for step 3.
 
 ## 3. Infisical (`https://secrets.tsopany.com`)
@@ -35,14 +35,14 @@ Google Cloud Console > APIs & Services > Credentials. The consent screen must be
 
 ## 5. DNS
 
-- [ ] A record `test.tsopany.com` -> the VM IP (same IP as `stage.tsopany.app`). Caddy fetches the certificate by itself once the host resolves.
+- [ ] A record `einbuergerung.schule` -> the VM IP (same IP as `stage.tsopany.app`). Caddy fetches the certificate by itself once the host resolves.
 
 ## 6. GitHub settings
 
 In `tsopany/einbuergerungstest`, Settings > Environments > **production**:
 
 - [ ] Secrets: `SSH_PRIVATE_KEY`, `GHCR_PAT` (read:packages), `SONAR_TOKEN`, `SONAR_HOST_URL` (same values the other apps use).
-- [ ] Variables: `SSH_HOST`, `SSH_USERNAME` (`deploy`), `VITE_API_BASE_URL` = `https://test.tsopany.com`.
+- [ ] Variables: `SSH_HOST`, `SSH_USERNAME` (`deploy`), `VITE_API_BASE_URL` = `https://einbuergerung.schule`.
 
 In `tsopany/tsopany-vm-setup`, Settings > Secrets and variables > Actions > Variables:
 
@@ -62,7 +62,7 @@ The api image and the SPA must exist before the stack starts, and the stack must
   If the render fails, read the error: a missing Infisical secret renders empty and the workflow checks the healthcheck escaping only.
 - [ ] On the VM check nothing rendered empty: `cd /var/deploy/einbuergerungstest && grep -nE '^[A-Z0-9_]+=$' api.env` (only `TRUSTED_ORIGINS=` may be empty) and `docker compose ps` (both healthy).
 - [ ] Run **Deploy caddy** (it now joins `einbuergerungstest_einbuergerungstest_network` and mounts the client folder).
-- [ ] `curl -I https://test.tsopany.com` and `curl https://test.tsopany.com/api/health` -> `{"status":"ok"}`.
+- [ ] `curl -I https://einbuergerung.schule` and `curl https://einbuergerung.schule/api/health` -> `{"status":"ok"}`.
 
 ## 8. After it is up
 

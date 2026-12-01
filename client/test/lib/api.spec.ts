@@ -7,8 +7,8 @@ const respond = (status: number, body: unknown) =>
 describe('api', () => {
 	it('builds urls from the api origin and strips a trailing slash', () => {
 		expect(apiUrl('/api/health')).toBe('http://localhost:8115/api/health');
-		vi.stubEnv('VITE_API_BASE_URL', 'https://test.tsopany.com/');
-		expect(apiUrl('/api/health')).toBe('https://test.tsopany.com/api/health');
+		vi.stubEnv('VITE_API_BASE_URL', 'https://einbuergerung.schule/');
+		expect(apiUrl('/api/health')).toBe('https://einbuergerung.schule/api/health');
 		vi.stubEnv('VITE_API_BASE_URL', 'http://localhost:8115');
 	});
 

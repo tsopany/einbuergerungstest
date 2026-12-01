@@ -1,6 +1,6 @@
 # Einbürgerungstest-Trainer – Build Plan
 
-A small web app at **https://test.tsopany.com** for practising the official naturalisation
+A small web app at **https://einbuergerung.schule** for practising the official naturalisation
 test catalogue. Google sign-in (open to any account), progress stored per user in Postgres.
 Performance-based weighting shows weak questions more often than strong ones. It also has
 a mock exam mode.
@@ -26,7 +26,7 @@ Stack is copied from the **board** app (`~/code/github/tsopany/board`); infrastr
 | Selection logic | Two phases: coverage first, then weighting (see §3). Pure functions in `shared/` |
 | Mock exam | **Included** (33 questions, 60 min, pass ≥ 17) |
 | Environments | **Prod only**, no stage. Push to `main` deploys. Infisical env `prd` (+ `dev` locally) |
-| Domain / layout | `test.tsopany.com`, single origin: Caddy sends `/api/*` and `/.well-known/*` to the api, everything else is the SPA |
+| Domain / layout | `einbuergerung.schule`, single origin: Caddy sends `/api/*` and `/.well-known/*` to the api, everything else is the SPA |
 | App id | `einbuergerungstest` (repo, DB, DB user, folders, image) |
 | Ports | api **8115**, client dev **3051** |
 | Image | `ghcr.io/tsopany/einbuergerungstest-api` |
@@ -298,14 +298,14 @@ Account deletion (board has `deleteAccount`) stays: it is the user's data.
   `check-main-analyze.yml` (tests with coverage + Sonar).
 - Secrets in Infisical project `einbuergerungstest` (`dev`, `prd`): `DB_USER`, `DB_PASSWORD`, `DB_DATABASE` (`einbuergerungstest` / generated), `JWT_SECRET`, `AUTH_GOOGLE_CLIENT_ID`,
   `AUTH_GOOGLE_CLIENT_SECRET`, plus `VITE_API_BASE_URL` in `dev` only (the client's `serve` runs through `infisical run`). The URLs, `TRUSTED_HOSTS` and `TRUSTED_PROXIES` are fixed in the templates, not secrets.
-- Google Cloud Console: OAuth client for prod (origin `https://test.tsopany.com`, redirect = `GOOGLE_CALLBACK_URL` byte-exact) and one for dev.
+- Google Cloud Console: OAuth client for prod (origin `https://einbuergerung.schule`, redirect = `GOOGLE_CALLBACK_URL` byte-exact) and one for dev.
 
 ### In `tsopany-vm-setup`
 - `einbuergerungstest/`: `docker-compose.yaml.template` (postgres 17 + api, one bridge network, **no redis, no vector**),
   `api.env.template`, `secrets.sh`, `backup.sh`, `restore.sh`, `verify-restore.sh`, `pg_hba.conf`, `SECRETS.md`.
-- `caddy/Caddyfile`: `test.tsopany.com` block copied from "board STG" (same CSP, headers, `/api/*` + `/.well-known/*` → `einbuergerungstest-api:8115`, SPA from `/var/deploy/einbuergerungstest/client`). Caddy joins the new stack's network.
+- `caddy/Caddyfile`: `einbuergerung.schule` block copied from "board STG" (same CSP, headers, `/api/*` + `/.well-known/*` → `einbuergerungstest-api:8115`, SPA from `/var/deploy/einbuergerungstest/client`). Caddy joins the new stack's network.
 - `.github/workflows/deploy-einbuergerungstest.yml` calling `deploy-stack.yml` (`render: true`, project id var `INFISICAL_PROJECT_ID_EINBUERGERUNGSTEST`); update README stack list and the Docker Compose ALL section.
-- VM: `/var/deploy/einbuergerungstest/{client,postgres_data,temp_backup}`, `chown 70:70 postgres_data`; DNS A record `test.tsopany.com` → VM.
+- VM: `/var/deploy/einbuergerungstest/{client,postgres_data,temp_backup}`, `chown 70:70 postgres_data`; DNS A record `einbuergerung.schule` → VM.
 - Backups: nightly `backup.sh` to the Storage Box, cron `30 3 * * *`, retention 30. **Restore drill before telling anyone the app is live.**
 - After first render: check nothing rendered empty (`grep -nE '^[A-Z0-9_]+=$' api.env`) and `pg_isready` keeps `$$POSTGRES_USER`.
 
@@ -327,7 +327,7 @@ Store only what is needed: Google subject id, email, her answers. Legal page sta
 - [ ] Unit test: derived question state is rebuilt purely from `answers`
 - [ ] Unit test: exam = 30 general + 3 NRW, no duplicates; pass threshold 17
 - [ ] api rejects unknown question ids and `chosen` outside 0–3; `correct` is computed server-side; one user can never read or write another user's rows
-- [ ] Any Google account can sign in at `https://test.tsopany.com`; progress survives logout, login and a new device
+- [ ] Any Google account can sign in at `https://einbuergerung.schule`; progress survives logout, login and a new device
 - [ ] Reset progress and delete account both work and are confirmed in the UI
 - [ ] No English text in the built client or api image; `questions_en.json` not in `shared/` or `client/`
 - [ ] `pnpm check` green at the root and in CI; push to `main` redeploys api and client without manual steps

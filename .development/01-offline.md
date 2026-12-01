@@ -34,7 +34,7 @@
   - **Activate:** delete caches from older commits.
 - Register the worker in `main.ts` in production only (not in dev, demo or tests).
 - **Updates:** a new worker waits. The app shows "Neue Version – neu laden" when `registration.waiting` is set, never in the middle of an exam.
-- **Check before deploying:** the live CSP (checked on test.tsopany.com) has `default-src 'self'` and no `worker-src` or `manifest-src`, so both fall back to `'self'` and nothing needs to change. Still open, in the `tsopany-vm-setup` repo: Caddy serves static files with `max-age=14400`, so `sw.js` should get `Cache-Control: no-cache` (browsers revalidate the worker script anyway, so this is belt and braces). Verify after the first deploy with `curl -sI https://test.tsopany.com/sw.js`. The api's CSP in `api/src/plugins/security-headers.ts` covers only `/api` and is not affected.
+- **Check before deploying:** the live CSP (checked on einbuergerung.schule) has `default-src 'self'` and no `worker-src` or `manifest-src`, so both fall back to `'self'` and nothing needs to change. Still open, in the `tsopany-vm-setup` repo: Caddy serves static files with `max-age=14400`, so `sw.js` should get `Cache-Control: no-cache` (browsers revalidate the worker script anyway, so this is belt and braces). Verify after the first deploy with `curl -sI https://einbuergerung.schule/sw.js`. The api's CSP in `api/src/plugins/security-headers.ts` covers only `/api` and is not affected.
 - **Tests:** the precache-list plugin (lists every built asset and every picture), and the fetch routing as pure functions (`api` → network, navigation → shell).
 
 ### 1.2 Reading progress offline (done)

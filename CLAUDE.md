@@ -1,6 +1,6 @@
 # Einbürgerungstest
 
-Tsopany web app (test.tsopany.com). Build plan: `PLAN.md`. Deployment: `.deployment/README.md`.
+Tsopany web app (einbuergerung.schule). Build plan: `PLAN.md`. Deployment: `.deployment/README.md`.
 
 - `api/` Fastify + TypeScript + MikroORM, port 8115. `client/` Vue 3 + Vite + Pinia, port 3051. `shared/` zod + pure TypeScript (`shared/test` runs with the client's vitest).
 - Root: `pnpm check` (format, lint, typecheck, skeletest, build, tests for shared, api and client), `pnpm fix`, `pnpm test`, `pnpm quick`, `pnpm real` (api specs on a real Postgres, needs `REAL_DATABASE_URL`), `pnpm schema`, `pnpm commit` (commitlint prompt).

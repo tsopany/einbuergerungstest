@@ -1,11 +1,11 @@
 # Einbürgerungstest Deployment
 
-One origin on **https://test.tsopany.com**, production only (no stage): the reverse proxy forwards `/api/*` and `/.well-known/*` unchanged to the api, which serves all its
+One origin on **https://einbuergerung.schule**, production only (no stage): the reverse proxy forwards `/api/*` and `/.well-known/*` unchanged to the api, which serves all its
 routes under `/api`; everything else is the SPA. No path rewriting.
 
 - `localhost/` - local development on the shared podman postgres, see `localhost/README.md`
 - `INFISICAL.md` - how templates are rendered with Infisical
-- The VM stack (Postgres 17 + api, no redis, no vector) lives in `tsopany-vm-setup/einbuergerungstest/`, with its `SECRETS.md`; the shared `caddy` stack serves `test.tsopany.com`.
+- The VM stack (Postgres 17 + api, no redis, no vector) lives in `tsopany-vm-setup/einbuergerungstest/`, with its `SECRETS.md`; the shared `caddy` stack serves `einbuergerung.schule`.
 
 ## How a change ships
 
@@ -17,7 +17,7 @@ A push to `main` is a deploy:
 - Branches other than `main` only run `check-dev-client.yml` / `check-dev-server.yml` (`pnpm check`, and the specs on a real Postgres).
 
 GitHub environment `production` needs the secrets `SSH_PRIVATE_KEY`, `GHCR_PAT`, `SONAR_TOKEN`, `SONAR_HOST_URL` and the variables `SSH_HOST`, `SSH_USERNAME`,
-`VITE_API_BASE_URL` (`https://test.tsopany.com`).
+`VITE_API_BASE_URL` (`https://einbuergerung.schule`).
 
 Compose changes and secrets are deployed from `tsopany-vm-setup`, not from here.
 
@@ -27,4 +27,4 @@ The site sits behind Cloudflare. Do these before pushing, or the worker may not 
 
 - Cloudflare: a Cache Rule that bypasses the cache for `/sw.js` and `/index.html`. Purge the cache once right after the deploy.
 - Caddy (`tsopany-vm-setup`): `Cache-Control: no-cache` for `/sw.js`.
-- After the deploy: `curl -sI https://test.tsopany.com/sw.js` shows `text/javascript` and `cf-cache-status` DYNAMIC or BYPASS; `curl -sI https://test.tsopany.com/index.html` is a 200, not a redirect.
+- After the deploy: `curl -sI https://einbuergerung.schule/sw.js` shows `text/javascript` and `cf-cache-status` DYNAMIC or BYPASS; `curl -sI https://einbuergerung.schule/index.html` is a 200, not a redirect.

@@ -59,7 +59,7 @@ describe("secure cookies", () => {
 	it("adds Secure in production", async () => {
 		expect(secureAttribute()).toBe("");
 		vi.stubEnv("NODE_ENV", "production");
-		vi.stubEnv("TRUSTED_HOSTS", "test.tsopany.com");
+		vi.stubEnv("TRUSTED_HOSTS", "einbuergerung.schule");
 		vi.resetModules();
 		const refresh = await import("@/auth/refresh-cookie");
 		expect(refresh.secureAttribute()).toBe("; Secure");

@@ -46,10 +46,10 @@ describe("config", () => {
 	it("reads the trusted hosts and origins as lowercase lists, and insists on hosts in production", async () => {
 		expect(config.TRUSTED_HOSTS).toEqual([]);
 		expect(config.TRUSTED_ORIGINS).toEqual([]);
-		vi.stubEnv("TRUSTED_HOSTS", " Test.Tsopany.com , www.test.tsopany.com,,");
+		vi.stubEnv("TRUSTED_HOSTS", " Einbuergerung.Schule , www.einbuergerung.schule,,");
 		vi.stubEnv("TRUSTED_ORIGINS", "https://a.test/, HTTPS://B.test");
 		const { config: listed } = await import("../src/config");
-		expect(listed.TRUSTED_HOSTS).toEqual(["test.tsopany.com", "www.test.tsopany.com"]);
+		expect(listed.TRUSTED_HOSTS).toEqual(["einbuergerung.schule", "www.einbuergerung.schule"]);
 		expect(listed.TRUSTED_ORIGINS).toEqual(["https://a.test", "https://b.test"]);
 		vi.resetModules();
 		vi.stubEnv("TRUSTED_HOSTS", "");

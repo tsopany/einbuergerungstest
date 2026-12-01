@@ -1,6 +1,6 @@
 # Einbürgerungstest
 
-Trainer for the official naturalisation test catalogue (300 general + 10 questions of the chosen Bundesland; all 16 are in the catalogue) at **https://test.tsopany.com**. German UI, Google sign-in, progress per user in Postgres.
+Trainer for the official naturalisation test catalogue (300 general + 10 questions of the chosen Bundesland; all 16 are in the catalogue) at **https://einbuergerung.schule**. German UI, Google sign-in, progress per user in Postgres.
 
 The build plan is in `PLAN.md`. Stack: `api/` (Fastify + TypeScript + MikroORM + Postgres 17), `client/` (Vue 3 + Vite + Pinia + vue-router + vue-i18n), `shared/` (zod, pure TypeScript used by both).
 
